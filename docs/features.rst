@@ -602,6 +602,18 @@ Unshape a word
     >>> print(unshaping_word(word).encode('utf8'))
     ةيبرعلا
 
+-  تحويل أشكال العرض (الحروف المنسوخة من PDF) إلى حروف عادية
+
+Convert glyphs (presentation forms, e.g. text copied from PDF files)
+into standard letters, keeping the text order
+
+.. code:: python
+
+    >>> from pyarabic.unshape import glyphs_to_letters
+    >>> word = u'\ufee3\ufeb4\ufe8e\ufee3\ufecc\ufeec\ufee2'
+    >>> print(glyphs_to_letters(word))
+    مسامعهم
+
 وظائف نقل حرفي
 ^^^^^^^^^^^^^^
 
