@@ -125,5 +125,17 @@ class ArabyTestCase(unittest.TestCase):
         sentences =['العربية لغة جميلة.', 'والبلاد بعيدة،', 'والشوق زائد']
         self.assertEqual(ar.sentence_tokenize(text1), sentences)        
 
+    def test_is_arabicword_unicode_variants(self):
+        """Words with alef wasla, superscript alef, or NFD-decomposed hamza/madda are still Arabic words"""
+        import unicodedata
+        for word in (u"ٱللَّهِ", u"الرَّحْمَٰنِ", unicodedata.normalize("NFD", u"أحمد"),
+                     unicodedata.normalize("NFD", u"آمن"), unicodedata.normalize("NFD", u"إسلام")):
+            self.assertTrue(ar.is_arabicword(word), word)
+            self.assertTrue(ar.is_arabicstring(word), word)
+
+    def test_is_arabicword_still_rejects_other_scripts(self):
+        for word in (u"abc", u"كتابb", u"١٢٣x"):
+            self.assertFalse(ar.is_arabicword(word), word)
+
 if __name__ == '__main__':
     unittest.main()

@@ -278,8 +278,11 @@ TOKEN_PATTERN_SPLIT = re.compile(u"([\w\u0670\u064b-\u0652']+)", re.UNICODE)
 TOKEN_REPLACE = re.compile(u'\t|\r|\f|\v| ')
 
 # Arabic string
-ARABIC_STRING = re.compile(u"([^\u0600-\u0652%s%s%s\s\d])" \
-                           % (LAM_ALEF, LAM_ALEF_HAMZA_ABOVE, LAM_ALEF_MADDA_ABOVE), re.UNICODE)
+# standard letters and marks: U+0600-U+0652, plus the combining madda/hamza marks that NFD produces
+# (U+0653-U+0655), the superscript alef (U+0670) and alef wasla (U+0671)
+STANDARD_RANGE = u"\u0600-\u0652\u0653-\u0655\u0670\u0671"
+ARABIC_STRING = re.compile(u"([^%s%s%s%s\s\d])" \
+                           % (STANDARD_RANGE, LAM_ALEF, LAM_ALEF_HAMZA_ABOVE, LAM_ALEF_MADDA_ABOVE), re.UNICODE)
 # Arabic range
 ARABIC_RANGE = re.compile(
     u"([^\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff\u0750-\u077f])", re.UNICODE)
@@ -622,8 +625,8 @@ def is_arabicword(word):
     """
     if len(word) == 0:
         return False
-    elif re.search(u"([^\u0600-\u0652%s%s%s])" \
-                   % (LAM_ALEF, LAM_ALEF_HAMZA_ABOVE, LAM_ALEF_MADDA_ABOVE), word):
+    elif re.search(u"([^%s%s%s%s])" \
+                   % (STANDARD_RANGE, LAM_ALEF, LAM_ALEF_HAMZA_ABOVE, LAM_ALEF_MADDA_ABOVE), word):
         return False
     elif is_haraka(word[0]) or word[0] in (WAW_HAMZA, YEH_HAMZA):
         return False
