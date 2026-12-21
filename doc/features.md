@@ -178,7 +178,7 @@ ARABIC LETTER LAM, ARABIC FATHA, ARABIC LETTER ALEF, ARABIC LETTER HAH, ARABIC L
 التماثل في الحركات بين كلمتين يون صحيحا 
 إذا كان للكلمتين نفس الحروف، ونفس الحركات، ولو كانت الحركات ناقصة 
 
-if the two words has the same letters and the same harakats, this fuction return True. The two words can be full vocalized, or partial vocalized
+if the two words has the same letters and the same harakats, this function returns True. The two words can be full vocalized, or partial vocalized
 
 ```python
 >>> from pyarabic import araby
@@ -204,7 +204,7 @@ True
  * تتماثل كلمتان في الشدة إذ كانت لهما نفس المكان، والحركات أيضا
 وقد يكون التشكيل غير كامل
 
-If the two words has the same letters and the same harakats, this fuction return True. The first word is partially vocalized, the second is fully if the partially contians a shadda, it must be at the same place in the fully
+If the two words has the same letters and the same harakats, this function returns True. The first word is partially vocalized, the second is fully if the partially contains a shadda, it must be at the same place in the fully
 
 ```python
 >>> from pyarabic import araby
