@@ -45,7 +45,15 @@ SOUNDEX_CODE = {
 }
 
 SOUNDEX_TRANSLATION = {
-    u'\u0627' : "A", # أ
+    u'\u0621' : "A", # ء
+    u'\u0622' : "A", # آ
+    u'\u0623' : "A", # أ
+    u'\u0624' : "W", # ؤ
+    u'\u0625' : "A", # إ
+    u'\u0626' : "Y", # ئ
+    u'\u0627' : "A", # ا
+    u'\u0629' : "T", # ة
+    u'\u0649' : "Y", # ى
     u'\u0628' : "B", # ب
     u'\u062a' : "T", # ت
     u'\u062b' : "T", # ث
@@ -107,9 +115,11 @@ def soundex_trim_rep(word: str):
 
 
 def soundex(word:str , length:int = 6) -> str:
+    if not word:
+        return ""
 
     soundex = word[0]
-    soundex = SOUNDEX_TRANSLATION[soundex]
+    soundex = SOUNDEX_TRANSLATION.get(soundex, soundex)
     rest = word[1:]
 
     encoded_rest = soundex_map_code(rest)
