@@ -23,8 +23,6 @@ THAOUSAND_MULTIPLE = ()
 NUMBER_TEN_MASCULIN_UNITS = (
     u'اثني',
     u'اثنا',
-    u'إثني',
-    u'إثنا',
     u'أحد',
     u'ثلاثة',
     u'أربعة',
@@ -33,6 +31,10 @@ NUMBER_TEN_MASCULIN_UNITS = (
     u'سبعة',
     u'ثمانية',
     u'تسعة',
+    # incorrect spelling, used to recognize number words (words to number)
+    u'إثني',
+    u'إثنا',
+    u'اربعة',
 )
 NUMBER_TEN_FEMININ_UNITS = (
     u'إحدى',
@@ -46,6 +48,8 @@ NUMBER_TEN_FEMININ_UNITS = (
     u'ثمان',
     u'ثماني',
     u'تسع',
+# incorrect spelling, used to recognize number words (words to number)
+    u'اربع',
 )
 NUMBER_WORDS = {
     u'صفر': 0,
@@ -105,13 +109,11 @@ NUMBER_WORDS = {
     u'إحدى': 1,
 
     u'اثنين': 2,
-    u'إثنين': 2,
-    u'إثنان': 2,
+
 
     u'اثني': 2,
     u'اثنا': 2,
-    u'إثني': 2,
-    u'إثنا': 2,
+
     u'ثلاث': 3,
     u'أربع': 4,
     u'خمس': 5,
@@ -142,6 +144,40 @@ NUMBER_WORDS = {
     u'آلاف': 1000,
     u'ملايين': 1000000,
     u'مليارات': 1000000000,
+    u'بلايين': 1000000000,
+    u'ترليون': 1000000000000,
+    u'تريليون': 1000000000000,
+    u'ترليونات': 1000000000000,
+    u'تريليونات': 1000000000000,
+
+
+# incorrect spelling, used to recognize number words (words to number)
+    u'احد': 1,
+    u'احدى': 1,
+
+    u'إثنين': 2,
+    u'إثنان': 2,
+    u'إثني': 2,
+    u'إثنا': 2,
+
+    u'اربع': 4,
+    u'اربعا': 4,
+    u'اربعة': 4,
+
+    u'اربعين': 40,
+    u'اربعون': 40,
+
+    u'اربعمائة': 400,
+    u'اربعمئة': 400,
+
+    u'الف': 1000,
+    u'الفا': 1000,
+
+    u'الفان': 2000,
+    u'الفين': 2000,
+
+    u'الاف': 1000,
+    u'ألاف': 1000,
 }
 
 VOCALIZED_NUMBER_WORDS = {
@@ -515,10 +551,10 @@ INDIVIDUALS[10][2] = u'عشر'
 INDIVIDUALS[11][1] = u'أحد عشر'
 INDIVIDUALS[11][2] = u'إحدى عشرة'
 
-INDIVIDUALS[12][1][1] = u'إثنا عشر'
-INDIVIDUALS[12][1][2] = u'إثني عشر'
-INDIVIDUALS[12][2][1] = u'إثنتا عشرة'
-INDIVIDUALS[12][2][2] = u'إثنتي عشرة'
+INDIVIDUALS[12][1][1] = u'اثنا عشر'
+INDIVIDUALS[12][1][2] = u'اثني عشر'
+INDIVIDUALS[12][2][1] = u'اثنتا عشرة'
+INDIVIDUALS[12][2][2] = u'اثنتي عشرة'
 
 INDIVIDUALS[13][1] = u'ثلاثة عشر'
 INDIVIDUALS[14][1] = u'أربعة عشر'
