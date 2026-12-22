@@ -159,6 +159,6 @@ def normalize_searchtext(text):
     text = strip_tashkeel(text)
     text = strip_tatweel(text)
     text = normalize_lamalef(text)
-    text = normalize_hamza(text)
     text = normalize_spellerrors(text)
+    text = normalize_hamza(text)
     return text
