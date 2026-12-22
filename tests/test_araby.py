@@ -61,6 +61,16 @@ class ArabyTestCase(unittest.TestCase):
         self.assertTrue(ar.vocalizedlike(word1, word2))
         self.assertNotEqual(ar.vocalized_similarity(word1, word2), -2)
         self.assertTrue(ar.vocalized_similarity(word1, word2))
+
+    def test_vocalized_similarity_extra_letters(self):
+        """Test that extra leading letters are differences"""
+        for word1, word2 in ((u"مكتب", u"كتب"), (u"", u"كتب")):
+            self.assertFalse(ar.vocalizedlike(word1, word2))
+            self.assertFalse(ar.vocalizedlike(word2, word1))
+        self.assertEqual(ar.vocalized_similarity(u"مكتب", u"كتب"), -1)
+        self.assertEqual(ar.vocalized_similarity(u"كاتب", u"كتب"), -1)
+        # leftover harakat are not differences
+        self.assertTrue(ar.vocalizedlike(ar.FATHA, u""))
         
     def test_vocalizedlike(self):
         """Test vocalizedlike function ?"""
