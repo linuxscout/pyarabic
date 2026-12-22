@@ -37,7 +37,8 @@ except ImportError:
     from . import named_const as nmconst
     from . import arabrepr
 
-
+# WAW_JOINER = u' و '
+WAW_JOINER = u' و'
 class ArNumbers(object):
     '''
     Arabic number class
@@ -53,7 +54,7 @@ class ArNumbers(object):
         self._individual = nbconst.INDIVIDUALS
         self.complications = nbconst.COMPLICATIONS
 
-    def set_feminine(self, value):
+    def set_feminine(self, value=2):
         """
          Set feminine flag of the counted object
          @param value: value Counted object feminine (1 for masculine & 2 for feminine)
@@ -154,7 +155,8 @@ class ArNumbers(object):
             i = blocks_num
             while i >= 0:  # (i = blocks_num i > = 0 i--):
                 number = math.floor(int(blocks[i]))
-                text = self._written_block(number)
+                gender = 1 if i!=0 else self.get_feminine()
+                text = self._written_block(number, gender)
                 if text:
                     if number == 1 and i != 0:
                         text = self.complications[i][4]
@@ -166,12 +168,13 @@ class ArNumbers(object):
                         text += u' ' + self.complications[i][4]
                     items.append(text)
                 i -= 1
-            string = u' و '.join(items)
+            string = WAW_JOINER.join(items)
         else:
             string = u'صفر'
         return string
 
-    def _written_block(self, number):
+
+    def _written_block(self, number, gender=1):
         """
         Spell sub block number of three digits max in Arabic idiom
         @param number: number Sub block number of three digits max you want to spell in Arabic idiom
@@ -179,6 +182,7 @@ class ArNumbers(object):
         @return: The Arabic idiom that spells inserted sub block
         @rtype: String
         """
+        # gender = self._feminine
         items = []
         string = u''
         number = int(number)
@@ -191,9 +195,9 @@ class ArNumbers(object):
             else:
                 items.append(self._individual[hundred])
         if number == 2 or number == 12:
-            items.append(self._individual[number][self._feminine][self._format])
+            items.append(self._individual[number][gender][self._format])
         elif number < 20:
-            items.append(self._individual[int(number)][self._feminine])
+            items.append(self._individual[int(number)][gender])
         else:
             ones = number % 10
             tens = math.floor(number / 10) * 10
@@ -201,14 +205,14 @@ class ArNumbers(object):
 
             if ones == 2:
                 items.append( \
-                    self._individual[ones][self._feminine][self._format])
+                    self._individual[ones][gender][self._format])
             elif ones > 0:
-                items.append(self._individual[ones][self._feminine])
+                items.append(self._individual[ones][gender])
             items.append(self._individual[tens][self._format])
 
         if u'' in items:
             items.remove(u'')
-        string = u' و '.join(items)
+        string = WAW_JOINER.join(items)
         return string
 
 
