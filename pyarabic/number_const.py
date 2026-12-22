@@ -603,17 +603,17 @@ COMPLICATIONS = {1: {}, 2: {}, 3: {}}
 COMPLICATIONS[1][1] = u'ألفان'
 COMPLICATIONS[1][2] = u'ألفين'
 COMPLICATIONS[1][3] = u'آلاف'
-COMPLICATIONS[1][4] = u'ألف'
+COMPLICATIONS[1][4] = u'ألفا'
 
 COMPLICATIONS[2][1] = u'مليونان'
 COMPLICATIONS[2][2] = u'مليونين'
 COMPLICATIONS[2][3] = u'ملايين'
-COMPLICATIONS[2][4] = u'مليون'
+COMPLICATIONS[2][4] = (u'مليونا')
 
 COMPLICATIONS[3][1] = u'ملياران'
 COMPLICATIONS[3][2] = u'مليارين'
 COMPLICATIONS[3][3] = u'مليارات'
-COMPLICATIONS[3][4] = u'مليار'
+COMPLICATIONS[3][4] = u'مليارا'
 
 UNITS_ORDINAL_WORDS={
 u'ثمان' : u'ثامن',
