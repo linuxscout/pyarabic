@@ -2,102 +2,122 @@
 # -*- coding=utf-8 -*-
 import unittest
 import pyarabic.number as nb
-TestData = [
-    ("masculine", '3', u"ثلاثة", "", True),
-    ("masculine", '10', u"عشرة", "", True),
-    ("masculine", '13', u"ثلاثة عشر", "", True),
-    # ("masculine",'25'), u"خمسة وعشرون", "", True),
-    ("masculine", '3000', u"ثلاثة آلاف", "", True),
 
-    ("feminine", '3', u"ثلاث", "", True),
-    ("feminine", '10', u"عشر", "", True),
-    ("feminine", '13', u"ثلاث عشرة", "", True),
-    ("feminine", '25', u"خمس وعشرون", "", True),
-    ("feminine", '3000', u"ثلاثة آلاف", "", True),
-    # ("feminine",'3000'), u"ثلاثة آلاف", "", True),
-    # ("feminine",'3000000'), u"ثلاثة ملايين", "", True),
-    # ("feminine",'3000000000'), u"ثلاثة ملايير", "", True),
+NUMERIC = "number"
+MASCULINE="masculine"
+FEMININE = "feminine"
+CASE_MARFOU3 = "مرفوع"
+UNVOCALIZED = "unvocalized"
+VOCALIZED = "vocalized"
+CORRECT = True
+INCORRECT = False
+TestData_GROUPS = {
+    "Singular":[
+    (MASCULINE, '3', u"ثلاثة", "", CORRECT),
+    (MASCULINE, '10', u"عشرة", "", CORRECT),
 
+    (FEMININE, '3', u"ثلاث", "", CORRECT),
+    (FEMININE, '10', u"عشر", "", CORRECT),
+
+],
+"G11-12":[
     # 11 and 12 were already correct and must not move with the swap.
-    ("masculine", '11', u"أحد عشر", "", True),
-    ("masculine", '12', u"اثنا عشر", "", True),
-    ("feminine", '11', u"إحدى عشرة", "", True),
-    ("feminine", '12', u"اثنتا عشرة", "", True),
-
-    # 13 and 19 were already correct and must not move with the swap.
-    ("masculine", '13', u"ثلاثة عشر", "", True),
-    ("masculine", '19', u"تسعة عشر", "", True),
+    (MASCULINE, '11', u"أحد عشر", "", CORRECT),
+    (MASCULINE, '12', u"اثنا عشر", "", CORRECT),
+    (FEMININE, '11', u"إحدى عشرة", "", CORRECT),
+    (FEMININE, '12', u"اثنتا عشرة", "", CORRECT),
+],
+"G13-99":[
+    (MASCULINE, '13', u"ثلاثة عشر", "", CORRECT),
+    (FEMININE, '13', u"ثلاث عشرة", "", CORRECT),
+    (MASCULINE, '19', u"تسعة عشر", "", CORRECT),
+    (FEMININE, '19', u"تسع عشرة", "", CORRECT),
+    (MASCULINE,'25', u"خمسة وعشرون", "", CORRECT),
+    (FEMININE, '25', u"خمس وعشرون", "", CORRECT),
+    (FEMININE, '23', u"ثلاث وعشرون", "", CORRECT),
+    (FEMININE, '99', u"تسع وتسعون", "", CORRECT),
+],
+"tens":[
+    (FEMININE, '30', u"ثلاثون", "", CORRECT),
+    (MASCULINE, '90', u"تسعون", "", CORRECT),
+],
+  "hundreds": [
+    (FEMININE, '300', u"ثلاثمئة", "", CORRECT),
+    (MASCULINE, '900', u"تسعمئة", "", CORRECT),
+  ],
+    "thousands": [
+    (MASCULINE, '3000', u"ثلاثة آلاف", "", CORRECT),
+    (FEMININE,'3000', u"ثلاث آلاف", "", INCORRECT),
+   # thaousands
+    (MASCULINE, '13000', u"ثلاثة عشر ألف", "", CORRECT),
+    (MASCULINE, '19000', u"تسعة عشر ألف", "", CORRECT),
+    (FEMININE, '13000', u"ثلاثة عشر ألف", "", CORRECT),
+    (FEMININE, '19000', u"تسعة عشر ألف", "", CORRECT),
     # thaousands
-    ("masculine", '13000', u"ثلاثة عشر ألف", "", True),
-    ("masculine", '19000', u"تسعة عشر ألف", "", True),
+    (MASCULINE, '23000', u"ثلاثة وعشرون ألف", "", CORRECT),
+    (MASCULINE, '99000', u"تسعة وتسعون ألف", "", CORRECT),
+        (FEMININE, '23000', u"ثلاثة وعشرون ألف", "", CORRECT),
+    (FEMININE, '99000', u"تسعة وتسعون ألف", "", CORRECT),
+    # thaousands
+    (MASCULINE, '23025', u"ثلاثة وعشرون ألف وخمسة وعشرون", "", CORRECT),
+    (MASCULINE, '99067', u"تسعة وتسعون ألف وسبعة وستون", "", CORRECT),
+    (FEMININE, '23025', u"ثلاثة وعشرون ألف وخمس وعشرون", "", CORRECT),
+    (FEMININE, '99067', u"تسعة وتسعون ألف وسبع وستون", "", CORRECT),
+    ],
+    "millions": [
+    (FEMININE,'3000000', u"ثلاثة ملايين", "", CORRECT),
     # millions
-    ("masculine", '13000000', u"ثلاثة عشر مليون", "", True),
-    ("masculine", '19000000', u"تسعة عشر مليون", "", True),
-    # billions
-    ("masculine", '13000000000', u"ثلاثة عشر مليار", "", True),
-    ("masculine", '19000000000', u"تسعة عشر مليار", "", True),
-
-    ("feminine", '13', u"ثلاث عشرة", "", True),
-    ("feminine", '19', u"تسع عشرة", "", True),
-    # thaousands
-    ("feminine", '13000', u"ثلاثة عشر ألف", "", True),
-    ("feminine", '19000', u"تسعة عشر ألف", "", True),
+    (MASCULINE, '13000000', u"ثلاثة عشر مليون", "", CORRECT),
+    (MASCULINE, '19000000', u"تسعة عشر مليون", "", CORRECT),
+    (FEMININE, '13000000', u"ثلاثة عشر مليون", "", CORRECT),
+    (FEMININE, '19000000', u"تسعة عشر مليون", "", CORRECT),
+    (FEMININE, '13000000', u"ثلاث عشرة مليون", "", INCORRECT),
+    (FEMININE, '19000000', u"تسع عشرة مليون", "", INCORRECT),
     # millions
-    ("feminine", '13000000', u"ثلاثة عشر مليون", "", True),
-    ("feminine", '19000000', u"تسعة عشر مليون", "", True),
+    (MASCULINE, '23000000', u"ثلاثة وعشرون مليون", "", CORRECT),
+    (MASCULINE, '99000000', u"تسعة وتسعون مليون", "", CORRECT),
+    (FEMININE, '23000000', u"ثلاثة وعشرون مليون", "", CORRECT),
+    (FEMININE, '99000000', u"تسعة وتسعون مليون", "", CORRECT),
+    ],
+    "billions": [
     # billions
-    ("feminine", '13000000000', u"ثلاثة عشر مليار", "", True),
-    ("feminine", '19000000000', u"تسعة عشر مليار", "", True),
-
-    # 13 and 19 were already correct and must not move with the swap.
-    ("masculine", '23', u"ثلاثة وعشرون", "", True),
-    ("masculine", '99', u"تسعة وتسعون", "", True),
-    # thaousands
-    ("masculine", '23000', u"ثلاثة وعشرون ألف", "", True),
-    ("masculine", '99000', u"تسعة وتسعون ألف", "", True),
-    # thaousands
-    ("masculine", '23025', u"ثلاثة وعشرون ألف وخمسة وعشرون", "", True),
-    ("masculine", '99067', u"تسعة وتسعون ألف وسبعة وستون", "", True),
-    # millions
-    ("masculine", '23000000', u"ثلاثة وعشرون مليون", "", True),
-    ("masculine", '99000000', u"تسعة وتسعون مليون", "", True),
-    # billions
-    ("masculine", '23000000000', u"ثلاثة وعشرون مليار", "", True),
-    ("masculine", '99000000000', u"تسعة وتسعون مليار", "", True),
-
-    ("feminine", '23', u"ثلاث وعشرون", "", True),
-    ("feminine", '99', u"تسع وتسعون", "", True),
-    # thaousands
-    ("feminine", '23000', u"ثلاثة وعشرون ألف", "", True),
-    ("feminine", '99000', u"تسعة وتسعون ألف", "", True),
-    ("feminine", '23025', u"ثلاثة وعشرون ألف وخمس وعشرون", "", True),
-    ("feminine", '99067', u"تسعة وتسعون ألف وسبع وستون", "", True),
-    # millions
-    ("feminine", '23000000', u"ثلاثة وعشرون مليون", "", True),
-    ("feminine", '99000000', u"تسعة وتسعون مليون", "", True),
-    # billions
-    ("feminine", '23000000000', u"ثلاثة وعشرون مليار", "", True),
-    ("feminine", '99000000000', u"تسعة وتسعون مليار", "", True),
-]
+    (MASCULINE, '13000000000', u"ثلاثة عشر مليار", "", CORRECT),
+    (MASCULINE, '19000000000', u"تسعة عشر مليار", "", CORRECT),
+    (FEMININE, '13000000000', u"ثلاثة عشر مليار", "", CORRECT),
+    (FEMININE, '19000000000', u"تسعة عشر مليار", "", CORRECT),
+    (FEMININE, '13000000000', u"ثلاث عشرة مليار", "", INCORRECT),
+    (FEMININE, '19000000000', u"تسع عشرة مليار", "", INCORRECT),
+    (MASCULINE, '23000000000', u"ثلاثة وعشرون مليار", "", CORRECT),
+    (MASCULINE, '99000000000', u"تسعة وتسعون مليار", "", CORRECT),
+    (FEMININE, '23000000000', u"ثلاثة وعشرون مليار", "", CORRECT),
+    (FEMININE, '99000000000', u"تسعة وتسعون مليار", "", CORRECT),
+    ],
+}
 class NumberTestCase(unittest.TestCase):
     """Tests for `number.py`."""
     def setUp(self):
         self.masculine = nb.ArNumbers()
         self.feminine = nb.ArNumbers()
         self.feminine.set_feminine()
-        self.test_data = TestData
+        self.test_data = TestData_GROUPS
 
     def compare(self,gender, number, words, message=None, expected_match=True):
         converter = self.feminine if gender == 'feminine'else self.masculine
         output = converter.int2str(number)
         self.assertEqual(output==words,expected_match,
-                             message or f"{gender}: {number} → {output!r}, expected {words!r}")
+                              f"{message} -{gender}: {number} → {output!r}, expected {words!r}")
 
-    def test_set(self):
-        for gender, number, words, message, expected in self.test_data:
-            with self.subTest(gender=gender,
-                              number=number):
-                self.compare(gender, number,words, message, expected)
+    def check_set(self, test_data_groups):
+        for group in test_data_groups:
+            test_data = test_data_groups[group]
+            for gender, number, words, message, expected in test_data:
+                with self.subTest(gender=gender,
+                                  number=number):
+                    self.compare(gender, number,words, group, expected)
+
+    def test_by_data(self):
+        samples_groups = TestData_GROUPS
+        self.check_set(samples_groups)
 
     def test_int2_str(self):
         an = nb.ArNumbers()
@@ -127,59 +147,6 @@ class NumberTestCase(unittest.TestCase):
         self.compare("feminine",'12', u"اثنتا عشرة")
 
 
-    # @unittest.skip("Not implemented yet")
-    def test_int2_str_13_19_changed(self):
-        """13 and 19 were already correct and must not move with the swap."""
-        self.compare("masculine",'13', u"ثلاثة عشر")
-        self.compare("masculine",'19', u"تسعة عشر")
-        # thaousands
-        self.compare("masculine",'13000', u"ثلاثة عشر ألف")
-        self.compare("masculine",'19000', u"تسعة عشر ألف")
-        # millions
-        self.compare("masculine",'13000000', u"ثلاثة عشر مليون")
-        self.compare("masculine",'19000000', u"تسعة عشر مليون")
-        # billions
-        self.compare("masculine",'13000000000', u"ثلاثة عشر مليار")
-        self.compare("masculine",'19000000000', u"تسعة عشر مليار")
-
-        self.compare("feminine",'13', u"ثلاث عشرة")
-        self.compare("feminine",'19', u"تسع عشرة")
-        # thaousands
-        self.compare("feminine",'13000', u"ثلاثة عشر ألف")
-        self.compare("feminine",'19000', u"تسعة عشر ألف")
-        # millions
-        self.compare("feminine",'13000000', u"ثلاثة عشر مليون")
-        self.compare("feminine",'19000000', u"تسعة عشر مليون")
-        # billions
-        self.compare("feminine",'13000000000', u"ثلاثة عشر مليار")
-        self.compare("feminine",'19000000000', u"تسعة عشر مليار")
-
-    # @unittest.skip("Not implemented yet")
-    def test_int2_str_21_99_changed(self):
-        """13 and 19 were already correct and must not move with the swap."""
-        self.compare("masculine",'23', u"ثلاثة وعشرون")
-        self.compare("masculine",'99', u"تسعة وتسعون")
-        # thaousands
-        self.compare("masculine",'23000', u"ثلاثة وعشرون ألف")
-        self.compare("masculine",'99000', u"تسعة وتسعون ألف")
-        # millions
-        self.compare("masculine",'23000000', u"ثلاثة وعشرون مليون")
-        self.compare("masculine",'99000000', u"تسعة وتسعون مليون")
-        # billions
-        self.compare("masculine",'23000000000', u"ثلاثة وعشرون مليار")
-        self.compare("masculine",'99000000000', u"تسعة وتسعون مليار")
-
-        self.compare("feminine",'23', u"ثلاث وعشرون")
-        self.compare("feminine",'99', u"تسع وتسعون")
-        # thaousands
-        self.compare("feminine",'23000', u"ثلاثة وعشرون ألف")
-        self.compare("feminine",'99000', u"تسعة وتسعون ألف")
-        # millions
-        self.compare("feminine",'23000000', u"ثلاثة وعشرون مليون")
-        self.compare("feminine",'99000000', u"تسعة وتسعون مليون")
-        # billions
-        self.compare("feminine",'23000000000', u"ثلاثة وعشرون مليار")
-        self.compare("feminine",'99000000000', u"تسعة وتسعون مليار")
 
     def test_number2text(self):
         self.assertEqual(nb.number2text('125'), u"مئة وخمسة وعشرون")

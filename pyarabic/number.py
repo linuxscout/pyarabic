@@ -39,6 +39,7 @@ except ImportError:
 
 # WAW_JOINER = u' و '
 WAW_JOINER = u' و'
+
 class ArNumbers(object):
     '''
     Arabic number class
@@ -47,10 +48,15 @@ class ArNumbers(object):
     _feminine = 1
     _format = 1
 
+
     ##"""
     ##     * Loads initialize values
     ##"""
-    def __init__(self):
+    def __init__(self, gender=1, case=1, type="number"):
+        self._format = case
+        self._type = type
+        self._gender = gender
+        self._feminine = gender
         self._individual = nbconst.INDIVIDUALS
         self.complications = nbconst.COMPLICATIONS
 
