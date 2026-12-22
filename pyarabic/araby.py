@@ -989,10 +989,14 @@ def separate(word, extract_shadda=False):
         elif last1 == SHADDA:
             # is the element is a Shadda,
             # the previous letter must have a sukun as mark,
-            # and the shadda take the indefinate  mark
-            marks.pop()
+            # and the shadda takes the vowel written before it,
+            # or the indefinate mark
+            mark = marks.pop()
             marks.push(SUKUN)
-            marks.push(NOT_DEF_HARAKA)
+            if mark in vowels and mark != SUKUN:
+                marks.push(mark)
+            else:
+                marks.push(NOT_DEF_HARAKA)
             letters.push(SHADDA)
         else:
             marks.push(NOT_DEF_HARAKA)
