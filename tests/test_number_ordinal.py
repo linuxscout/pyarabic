@@ -139,6 +139,35 @@ class NumberTestCase(unittest.TestCase):
     def test_gender_unvocalized_marfou3(self):
         samples_groups = TestData_GROUPS
         self.check_set(samples_groups)
+
+
+    def test_number2ordinal(self):
+        self.assertEqual(nb.number2ordinal(25), "الخامس والعشرون")
+
+    def test_number2ordinal_mcolley(self):
+        test_data = [
+            (1, False, "الأول", CORRECT),
+            (1, False, "الحادي", INCORRECT),
+            ("1", False, "الأول", CORRECT),
+            (1, True, "الأولى", CORRECT),
+            (1, True, "الحادية", INCORRECT),
+            (11, True, "الحادية عشرة", CORRECT),
+            (11, True, "الحادية عشر", INCORRECT),
+            (12, True, "الثانية عشر", INCORRECT),
+            (12, True, "الثانية عشرة", CORRECT),
+            (19, True, "التاسعة عشر",  INCORRECT),
+            (19, True, "التاسعة عشرة",  CORRECT),
+            (101, False, "المئة والحادي", INCORRECT),
+            (101, False, "المئة والأول", CORRECT),
+            (101, True, "المئة والأولى", CORRECT),
+            (25, False, "الخامس والعشرون", CORRECT),
+        ]
+
+        for number, feminin, expected, is_correct in test_data:
+            with self.subTest(number=number, feminin=feminin):
+                result = nb.number2ordinal(number, feminin)
+                self.assertEqual(result == expected, is_correct)
+
 if __name__ == '__main__':
     unittest.main()
 

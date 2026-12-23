@@ -886,67 +886,31 @@ def number2ordinal(anumber, feminin=False):
         items = [START, *tokens, END]
         for previous, current, next_ in zip(items, items[1:], items[2:]):
             new_tok = ""
-            next_value = (
-                arbn.get_word_value(next_)
-                if next_ is not END else None
-            )
-            previous_value = (
-                arbn.get_word_value(previous)
-                if previous is not START else None
-            )
-            if previous is START:
-                tmp_tok = current
-            elif current.startswith(araby.WAW):
-                tmp_tok = current[1:]
-            else:
-                tmp_tok = current
-            if previous is START:
-                if  (next_ is not END
-                      and 3<= arbn.get_word_value(current) <= 9
-                      and next_value in (1000, 1000000, 1000000000)):
-                    new_tok = current
-                else:
-                # if tok in ordinal_words:
-                    # ثلاث = ثالث
-                    new_tok = ordinal_words.get(current, current)
-                #add definite article
-                # new_tok = u"ال"+new_tok
-            elif current.startswith(araby.WAW):
-                    # strip waw
-                tmp_tok = current[1:]
-                if arbn.get_word_value(tmp_tok) == 1 and next_ is END:
-                    new_tok = "أول" if not feminin else "أولى"
-                elif (next_ is not END
-                      and 3<= arbn.get_word_value(tmp_tok) <= 9
-                      and next_value in (1000, 1000000, 1000000000)):
-                    new_tok = tmp_tok
-                else:
-                    new_tok = ordinal_words.get(tmp_tok, tmp_tok)
-                # new_tok = u"وال"+new_tok
-            elif (previous is not START
-                  and current in ("عشر","عشرة")
-                  and 1<= previous_value <= 9):
-                    # print("Previous ", previous, get_word_value(previous), "Current", tok)
-                new_tok = "عشرة" if feminin else "عشر"
-            else:
-                new_tok = ordinal_words.get(current, current)
+            next_value = arbn.get_word_value(next_) if next_ is not END else 0
+            previous_value = arbn.get_word_value(previous) if previous is not START else 0
+
+            tmp_tok = current[1:] if current.startswith(araby.WAW) else current
+            # prepare prefix
             if previous is START:
                 prefix = u"ال"
             elif current.startswith(araby.WAW):
                 prefix = "وال"
             else:
                 prefix = ""
+            # if previous is START:
+            if  (3<= arbn.get_word_value(tmp_tok) <= 9
+                  and next_value in (1000, 1000000, 1000000000)):
+                new_tok = tmp_tok
+            elif arbn.get_word_value(tmp_tok) == 1 and next_ is END:
+                    new_tok = "أول" if not feminin else "أولى"
+            elif current in ("عشر","عشرة")   and 1<= previous_value <= 9:
+                new_tok = "عشرة" if feminin else "عشر"
+            else:
+                new_tok = ordinal_words.get(tmp_tok, tmp_tok)
+            # add prefix
             new_tok = prefix + new_tok
             new_list.append(new_tok)
-        #
-        #
-        # # ajust الواحد at the end
-        # if new_list[-1:] == u"الحادي":
-        #     new_list.pop()
-        #     new_list.append(u"الأول")
-        # elif new_list[-1:] == u"الحادية":
-        #     new_list.pop()
-        #     new_list.append(u"الأولى")
+
     ordinal_string = u" ".join(new_list)
     return ordinal_string
 
