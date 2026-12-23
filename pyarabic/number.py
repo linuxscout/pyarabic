@@ -862,17 +862,13 @@ def number2ordinal(anumber, feminin=False, case=1):
     # if the given type is str/unicode, test if it's a valid number
     elif type(anumber) is str or type(anumber) is unicode:
         try:
-            a = int(anumber);
+            _ = int(anumber)
         except ValueError:
-            return u"صفر"
+            return u"الصفر"
     # if the given number not a valid return 0
     else:
         return u"الصفر"
-    if a == 1:
-        if feminin:
-            return u"الأولى"
-        else:
-            return u"الأول"
+
     arbn = ArNumbers()
     arbn.set_format(case)
     arbn_str = arbn.int2str(anumber)
