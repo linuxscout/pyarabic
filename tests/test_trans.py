@@ -14,6 +14,16 @@ import pyarabic.trans as trans
 class ArabyTestCase(unittest.TestCase):
     """Tests for `trans.py`."""
 
+    def test_empty_sampa_input(self):
+        self.assertEqual(trans.tim2sampa(u""), u"")
+        self.assertEqual(trans.convert(u"", "tim", "sampa"), u"")
+        self.assertEqual(trans.convert(u"", "utf8", "sampa"), u"")
+
+    def test_shadda_at_word_boundaries(self):
+        self.assertEqual(trans.convertShadda(u"~~b"), u"b")
+        self.assertEqual(trans.convertShadda(u"~b"), u"b")
+        self.assertEqual(trans.convertShadda(u"b~"), u"bb")
+
     def test_encode_tashkeel(self):
         """Test  encode/decode tashkeel"""
         word1 = u"هَارِبًا"
