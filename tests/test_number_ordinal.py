@@ -57,6 +57,7 @@ TestData_GROUPS = {
     (MASCULINE, '2000', u"الألفان", "", CORRECT),
     (MASCULINE, '3000', u"الثلاثة آلاف", "", CORRECT),
     (FEMININE,'3000', u"الثلاثة آلاف", "", CORRECT),
+    (FEMININE, '1003000', u"المليون والثلاثة آلاف", "", CORRECT),
    # thaousands
     (MASCULINE, '13000', u"الثالث عشر ألفا", "", CORRECT),
     (MASCULINE, '19000', u"التاسع عشر ألفا", "", CORRECT),
@@ -82,6 +83,7 @@ TestData_GROUPS = {
     (FEMININE,'1000000', u"المليون", "", CORRECT),
     (FEMININE,'2000000', u"المليونان", "", CORRECT),
     (FEMININE,'3000000', u"الثلاثة ملايين", "", CORRECT),
+
     # millions
     (MASCULINE, '13000000', u"الثالث عشر مليونا", "", CORRECT),
     (MASCULINE, '19000000', u"التاسع عشر مليونا", "", CORRECT),

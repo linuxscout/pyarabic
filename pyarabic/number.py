@@ -755,10 +755,90 @@ def pre_tashkeel_number(wordlist):
     return vocalized_list
 
 
+# def number2ordinal_old(anumber, feminin=False):
+#     """
+#     Convert number to arabic words in ordinal form, for example convert 25 --> الخامس والعشرون
+#
+#       Example:
+#         >>> number2text(523)
+#         الخمسمئة والثالث والعشرون
+#     @param anumber: input number
+#     @type anumber: int
+#     @return: number words
+#     @rtype: unicode
+#     """
+#     # test if the given type is numeric(float or int
+#     # if ok, convert it to string
+#     a = 0
+#     if type(anumber) is int:
+#         anumber = str(anumber)
+#     # if the given type is str/unicode, test if it's a valid number
+#     elif type(anumber) is str or type(anumber) is unicode:
+#         try:
+#             a = int(anumber);
+#         except ValueError:
+#             return u"صفر"
+#     # if the given number not a valid return 0
+#     else:
+#         return u"الصفر"
+#     if a == 1:
+#         if feminin:
+#             return u"الأولى"
+#         else:
+#             return u"الأول"
+#     arbn = ArNumbers()
+#     arbn_str = arbn.int2str(anumber)
+#     # substitute numeral words to ordinal words
+#     # normalize waw
+#     arbn_str = arbn_str.replace(u"و ", u"و")
+#     tokens = arbn_str.split(" ")
+#     # the first token:
+#     # if it's  unit, change it to ordinal
+#     # and add definate article
+#     new_list = []
+#     if feminin:
+#         ordinal_words = nbconst.UNITS_ORDINAL_WORDS_FEMININ
+#     else:
+#         ordinal_words = nbconst.UNITS_ORDINAL_WORDS
+#     if tokens:
+#         tok = tokens[0]
+#         # if tok in ordinal_words:
+#         # ثلاث = ثالث
+#         new_tok = ordinal_words.get(tok, tok)
+#         #add definite article
+#         new_tok = u"ال"+new_tok
+#         new_list.append(new_tok)
+#         previous = tok
+#         for tok in tokens[1:]:
+#             # first strip first Waw
+#             new_tok = ""
+#             if tok.startswith(araby.WAW):
+#                 # strip waw
+#                 tmp_tok = tok[1:]
+#                 new_tok = ordinal_words.get(tmp_tok, tmp_tok)
+#                 new_tok = u"وال"+new_tok
+#             else:
+#                 if tok in ("عشر","عشرة") and 1<= arbn.get_word_value(previous) <= 9:
+#                     # print("Previous ", previous, get_word_value(previous), "Current", tok)
+#                     new_tok = "عشرة" if feminin else "عشر"
+#                 else:
+#                     new_tok = ordinal_words.get(tok, tok)
+#             previous = tok
+#             new_list.append(new_tok)
+#     # ajust الواحد at the end
+#     if new_list[-1:] == u"الحادي":
+#         new_list.pop()
+#         new_list.append(u"الأول")
+#     elif new_list[-1:] == u"الحادية":
+#         new_list.pop()
+#         new_list.append(u"الأولى")
+#     ordinal_string = u" ".join(new_list)
+#     return ordinal_string
+
 def number2ordinal(anumber, feminin=False):
     """
     Convert number to arabic words in ordinal form, for example convert 25 --> الخامس والعشرون
-    
+
       Example:
         >>> number2text(523)
         الخمسمئة والثالث والعشرون
@@ -801,37 +881,72 @@ def number2ordinal(anumber, feminin=False):
     else:
         ordinal_words = nbconst.UNITS_ORDINAL_WORDS
     if tokens:
-        tok = tokens[0]
-        # if tok in ordinal_words:
-        # ثلاث = ثالث
-        new_tok = ordinal_words.get(tok, tok)
-        #add definite article
-        new_tok = u"ال"+new_tok
-        new_list.append(new_tok)
-        previous = tok
-        for tok in tokens[1:]:
-            # first strip first Waw
+        START = object()
+        END = object()
+        items = [START, *tokens, END]
+        for previous, current, next_ in zip(items, items[1:], items[2:]):
             new_tok = ""
-            if tok.startswith(araby.WAW):
-                # strip waw
-                tmp_tok = tok[1:]
-                new_tok = ordinal_words.get(tmp_tok, tmp_tok)
-                new_tok = u"وال"+new_tok
+            next_value = (
+                arbn.get_word_value(next_)
+                if next_ is not END else None
+            )
+            previous_value = (
+                arbn.get_word_value(previous)
+                if previous is not START else None
+            )
+            if previous is START:
+                tmp_tok = current
+            elif current.startswith(araby.WAW):
+                tmp_tok = current[1:]
             else:
-                if tok in ("عشر","عشرة") and 1<= arbn.get_word_value(previous) <= 9:
-                    # print("Previous ", previous, get_word_value(previous), "Current", tok)
-                    new_tok = "عشرة" if feminin else "عشر"
+                tmp_tok = current
+            if previous is START:
+                if  (next_ is not END
+                      and 3<= arbn.get_word_value(current) <= 9
+                      and next_value in (1000, 1000000, 1000000000)):
+                    new_tok = current
                 else:
-                    new_tok = ordinal_words.get(tok, tok)
-            previous = tok
+                # if tok in ordinal_words:
+                    # ثلاث = ثالث
+                    new_tok = ordinal_words.get(current, current)
+                #add definite article
+                # new_tok = u"ال"+new_tok
+            elif current.startswith(araby.WAW):
+                    # strip waw
+                tmp_tok = current[1:]
+                if arbn.get_word_value(tmp_tok) == 1 and next_ is END:
+                    new_tok = "أول" if not feminin else "أولى"
+                elif (next_ is not END
+                      and 3<= arbn.get_word_value(tmp_tok) <= 9
+                      and next_value in (1000, 1000000, 1000000000)):
+                    new_tok = tmp_tok
+                else:
+                    new_tok = ordinal_words.get(tmp_tok, tmp_tok)
+                # new_tok = u"وال"+new_tok
+            elif (previous is not START
+                  and current in ("عشر","عشرة")
+                  and 1<= previous_value <= 9):
+                    # print("Previous ", previous, get_word_value(previous), "Current", tok)
+                new_tok = "عشرة" if feminin else "عشر"
+            else:
+                new_tok = ordinal_words.get(current, current)
+            if previous is START:
+                prefix = u"ال"
+            elif current.startswith(araby.WAW):
+                prefix = "وال"
+            else:
+                prefix = ""
+            new_tok = prefix + new_tok
             new_list.append(new_tok)
-    # ajust الواحد at the end
-    if new_list[-1:] == u"الحادي":
-        new_list.pop()
-        new_list.append(u"الأول")
-    elif new_list[-1:] == u"الحادية":
-        new_list.pop()
-        new_list.append(u"الأولى")
+        #
+        #
+        # # ajust الواحد at the end
+        # if new_list[-1:] == u"الحادي":
+        #     new_list.pop()
+        #     new_list.append(u"الأول")
+        # elif new_list[-1:] == u"الحادية":
+        #     new_list.pop()
+        #     new_list.append(u"الأولى")
     ordinal_string = u" ".join(new_list)
     return ordinal_string
 
