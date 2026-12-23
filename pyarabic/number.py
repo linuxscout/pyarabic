@@ -135,7 +135,14 @@ class ArNumbers(object):
         temp = number.split('.')
         string = self._int2str(temp[0])
         if len(temp) > 1:
-            dec = self._int2str(temp[1])
+            # Leading zeros of the decimal part are part of the value: 1.05 and 1.5
+            # must not read the same, so they are spelled as zeros before the digits.
+            fraction = temp[1]
+            zeros = len(fraction) - len(fraction.lstrip(u'0'))
+            if zeros == len(fraction):
+                dec = self._int2str(fraction)
+            else:
+                dec = (u'صفر ' * zeros) + self._int2str(fraction[zeros:])
             string += u' فاصلة ' + dec
         if main:
             if output_charset is None:
