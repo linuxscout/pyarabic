@@ -231,7 +231,7 @@ def utf82tim(s):
     return mystr
 
 def convertShadda(word, shadda='~'):
-    if word[0]==shadda:
+    while word and word[0] == shadda:
         # to avoid that shadda is present in the begining   
         word=word[1:]
     while shadda in word:
