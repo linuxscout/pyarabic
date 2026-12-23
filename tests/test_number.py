@@ -13,9 +13,13 @@ CORRECT = True
 INCORRECT = False
 TestData_GROUPS = {
     "Singular":[
+    (MASCULINE, '1', u"واحد", "", CORRECT),
+    (MASCULINE, '2', u"اثنان", "", CORRECT),
     (MASCULINE, '3', u"ثلاثة", "", CORRECT),
     (MASCULINE, '10', u"عشرة", "", CORRECT),
 
+    (FEMININE, '1', u"واحدة", "", CORRECT),
+    (FEMININE, '2', u"اثنتان", "", CORRECT),
     (FEMININE, '3', u"ثلاث", "", CORRECT),
     (FEMININE, '10', u"عشر", "", CORRECT),
 
@@ -113,9 +117,13 @@ TestData_GROUPS = {
 }
 TestData_mansoub_GROUPS = {
     "Singular":[
+    (MASCULINE, '1', u"واحد", "", CORRECT),
+    (MASCULINE, '2', u"اثنين", "", CORRECT),
     (MASCULINE, '3', u"ثلاثة", "", CORRECT),
     (MASCULINE, '10', u"عشرة", "", CORRECT),
 
+    (FEMININE, '1', u"واحدة", "", CORRECT),
+    (FEMININE, '2', u"اثنتين", "", CORRECT),
     (FEMININE, '3', u"ثلاث", "", CORRECT),
     (FEMININE, '10', u"عشر", "", CORRECT),
 
@@ -286,5 +294,12 @@ class NumberTestCase(unittest.TestCase):
         self.assertEqual(nb.number2text(125.5), u"مئة وخمسة وعشرون فاصلة خمسة")
         self.assertEqual(nb.number2text("125..5"), u"صفر")
         self.assertEqual(nb.number2ordinal(125), u"المئة والخامس والعشرون")
+
+    def test_get_word_value(self):
+        an = nb.ArNumbers()
+        self.assertEqual(an.get_word_value('عشرون'), 20)
+        self.assertEqual(an.get_word_value('اثنا'), 2)
+        self.assertEqual(an.get_word_value('سعيد'), 0)
+
 if __name__ == '__main__':
     unittest.main()

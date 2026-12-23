@@ -110,6 +110,15 @@ class ArNumbers(object):
 
         return self._format
 
+    def get_word_value(self, word):
+        """
+        Get the numeric value of a word
+        @return: return  a value for a word
+        @rtype: integer
+        """
+
+        return nbconst.NUMBER_WORDS.get(word, 0)
+
     def int2str(self, number, output_charset=None, main=None):
         """
          Spell integer number in Arabic idiom
@@ -793,30 +802,36 @@ def number2ordinal(anumber, feminin=False):
         ordinal_words = nbconst.UNITS_ORDINAL_WORDS
     if tokens:
         tok = tokens[0]
-        if tok in ordinal_words:
-            # ثلاث = ثالث
-            tok = ordinal_words.get(tok, tok)
+        # if tok in ordinal_words:
+        # ثلاث = ثالث
+        new_tok = ordinal_words.get(tok, tok)
         #add definite article
-        tok = u"ال"+tok
-        new_list.append(tok)
-
+        new_tok = u"ال"+new_tok
+        new_list.append(new_tok)
+        previous = tok
         for tok in tokens[1:]:
             # first strip first Waw
+            new_tok = ""
             if tok.startswith(araby.WAW):
                 # strip waw
-                tok = tok[1:]
-                if tok in ordinal_words:
-                    # ثلاث = ثالث
-                    tok = ordinal_words.get(tok, tok)
-                tok = u"وال"+tok
-            new_list.append(tok)
+                tmp_tok = tok[1:]
+                new_tok = ordinal_words.get(tmp_tok, tmp_tok)
+                new_tok = u"وال"+new_tok
+            else:
+                if tok in ("عشر","عشرة") and 1<= arbn.get_word_value(previous) <= 9:
+                    # print("Previous ", previous, get_word_value(previous), "Current", tok)
+                    new_tok = "عشرة" if feminin else "عشر"
+                else:
+                    new_tok = ordinal_words.get(tok, tok)
+            previous = tok
+            new_list.append(new_tok)
     # ajust الواحد at the end
     if new_list[-1:] == u"الحادي":
         new_list.pop()
-        new_list.append(u"الواحد")
+        new_list.append(u"الأول")
     elif new_list[-1:] == u"الحادية":
         new_list.pop()
-        new_list.append(u"الواحدة")
+        new_list.append(u"الأولى")
     ordinal_string = u" ".join(new_list)
     return ordinal_string
 
