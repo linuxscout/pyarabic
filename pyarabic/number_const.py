@@ -524,10 +524,10 @@ INDIVIDUALS[0][1] = u''
 INDIVIDUALS[0][2] = u''
 INDIVIDUALS[1][1] = u'واحد'
 INDIVIDUALS[1][2] = u'واحدة'
-INDIVIDUALS[2][1][1] = u'إثنان'
-INDIVIDUALS[2][1][2] = u'إثنين'
-INDIVIDUALS[2][2][1] = u'إثنتان'
-INDIVIDUALS[2][2][2] = u'إثنتين'
+INDIVIDUALS[2][1][1] = u'اثنان'
+INDIVIDUALS[2][1][2] = u'اثنين'
+INDIVIDUALS[2][2][1] = u'اثنتان'
+INDIVIDUALS[2][2][2] = u'اثنتين'
 
 # Index 1 is a masculine counted object and index 2 a feminine one (see set_feminine()),
 # so a masculine noun takes the form with the ta marbuta: ثلاثة كتب but خمس نسوة.
@@ -681,7 +681,7 @@ u'اثنان' : u'ثانية',
 u'عشرة' : u'عاشرة',
 u'خمسة' : u'خامسة',
 u'عشر' : u'عاشرة',
-u'صفر' : u'صفرة',
+u'صفر' : u'صفر',
 u'إحدى' : u'حادية',
 u'اثنا' : u'ثانية',
 u'إثنا' : u'ثانية',
