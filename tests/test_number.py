@@ -296,6 +296,8 @@ class NumberTestCase(unittest.TestCase):
         self.assertEqual(nb.number2text(0.05), u"صفر فاصلة صفر خمسة")
         self.assertEqual(nb.number2text(10.01), u"عشرة فاصلة صفر واحد")
         self.assertEqual(nb.number2text(1.0), u"واحد فاصلة صفر")
+        self.assertEqual(nb.number2text(1.0050), u"واحد فاصلة صفر صفر خمسة")
+        self.assertEqual(nb.number2text(1.005009), u"واحد فاصلة صفر صفر خمسة آلاف وتسعة")
 
     def test_number2text(self):
         self.assertEqual(nb.number2text('125'), u"مئة وخمسة وعشرون")
