@@ -168,10 +168,17 @@ class ArNumbers(object):
                         text = self.complications[i][4]
                     elif number == 2 and i != 0:
                         text = self.complications[i][self._format]
-                    elif number > 2 and number < 11 and i != 0:
-                        text += u' ' + self.complications[i][3]
-                    elif i != 0:
-                        text += u' ' + self.complications[i][4]
+                    elif i!=0 :
+                        if 3 <= number <= 10:
+                            text += u' ' + self.complications[i][3]
+                        elif number == 200:
+                            # حذف النون في آخر النص
+                            text = text[:-1]
+                            text += u' ' + self.complications[i][4]
+                        elif number in (100,300,400,500,600,700,800,900):
+                            text += u' ' + self.complications[i][4]
+                        else:
+                            text += u' ' + self.complications[i][5]
                     items.append(text)
                 i -= 1
             string = WAW_JOINER.join(items)
@@ -293,7 +300,6 @@ def number2text(anumber):
     arbn = ArNumbers()
     return arbn.int2str(anumber)
 
-    return total
 
 
 def vocalize_number(wordlist, syn_tags=""):
