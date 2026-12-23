@@ -835,7 +835,7 @@ def pre_tashkeel_number(wordlist):
 #     ordinal_string = u" ".join(new_list)
 #     return ordinal_string
 
-def number2ordinal(anumber, feminin=False):
+def number2ordinal(anumber, feminin=False, case=1):
     """
     Convert number to arabic words in ordinal form, for example convert 25 --> الخامس والعشرون
 
@@ -867,7 +867,9 @@ def number2ordinal(anumber, feminin=False):
         else:
             return u"الأول"
     arbn = ArNumbers()
+    arbn.set_format(case)
     arbn_str = arbn.int2str(anumber)
+
     # substitute numeral words to ordinal words
     # normalize waw
     arbn_str = arbn_str.replace(u"و ", u"و")
