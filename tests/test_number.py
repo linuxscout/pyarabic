@@ -280,6 +280,15 @@ class NumberTestCase(unittest.TestCase):
 
 
 
+    def test_number2text_decimal_leading_zeros(self):
+        """Leading zeros of the decimal part are part of the value, not padding."""
+        self.assertEqual(nb.number2text(1.5), u"واحد فاصلة خمسة")
+        self.assertEqual(nb.number2text(1.05), u"واحد فاصلة صفر خمسة")
+        self.assertEqual(nb.number2text(1.005), u"واحد فاصلة صفر صفر خمسة")
+        self.assertEqual(nb.number2text(0.05), u"صفر فاصلة صفر خمسة")
+        self.assertEqual(nb.number2text(10.01), u"عشرة فاصلة صفر واحد")
+        self.assertEqual(nb.number2text(1.0), u"واحد فاصلة صفر")
+
     def test_number2text(self):
         self.assertEqual(nb.number2text('125'), u"مئة وخمسة وعشرون")
         self.assertEqual(nb.number2text(125), u"مئة وخمسة وعشرون")
