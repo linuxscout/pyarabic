@@ -149,6 +149,41 @@ class ArNumbers(object):
                 output_charset = main.getOutputCharset()
             string = main.coreConvert(string, 'utf-8', output_charset)
         return string
+    def _get_thausands_multiples_words(self, order, inflection, number):
+        """
+        Get the thausands word accroding to order and inflection mark, and number.
+        """
+        if number == 1:
+            if inflection == "مرفوع":
+                index = 4
+            elif inflection == "منصوب":
+                index = 5
+            elif inflection == "مجرور":
+                index = 4
+            else:
+                index = 4
+        elif number == 2:
+            if inflection == "مرفوع":
+                index = 1
+            elif inflection == "منصوب":
+                index = 2
+            elif inflection == "مجرور":
+                index = 2
+            else:
+                index = 1
+        elif number == 3:
+            if inflection == "مرفوع":
+                index = 3
+            elif inflection == "منصوب":
+                index = 3
+            elif inflection == "مجرور":
+                index = 3
+            else:
+                index = 5
+        else:
+            index = 5
+        return self.complications[order][index]
+
 
     def _int2str(self, number_str):
         """
@@ -178,18 +213,27 @@ class ArNumbers(object):
             while i >= 0:  # (i = blocks_num i > = 0 i--):
                 number = math.floor(int(blocks[i]))
                 gender = 1 if i!=0 else self.get_feminine()
-                text = self._written_block(number, gender)
+                inflection = self._format
+                complement = True if i!=0 else False
+
+                text, complement_tags = self._written_block_features(number, gender, inflection, complement)
+                if i!=0 :
+                    inflect =  complement_tags.get("inflection",1)
+                    number_tag =  complement_tags.get("number",1)
+                    thausands_word = self._get_thausands_multiples_words(i, inflect, number_tag)
+                    # text += " " + thausands_word
+                #     items.append(text)
                 if text:
                     if number == 1 and i != 0:
                         text = self.complications[i][4]
                     elif number == 2 and i != 0:
-                        text = self.complications[i][self._format]
+                        text = self.complications[i][inflection]
                     elif i!=0 :
                         if 3 <= number <= 10:
                             text += u' ' + self.complications[i][3]
                         elif number == 200:
                             # حذف النون في آخر النص
-                            text = text[:-1]
+                            # text = text[:-1]
                             text += u' ' + self.complications[i][4]
                         elif number in (100,300,400,500,600,700,800,900):
                             text += u' ' + self.complications[i][4]
@@ -243,6 +287,75 @@ class ArNumbers(object):
             items.remove(u'')
         string = WAW_JOINER.join(items)
         return string
+
+    def _written_block_features(self, number, gender=1, inflection=1, complement=False):
+        """
+        Spell sub block number of three digits max in Arabic idiom
+        @param number: number Sub block number of three digits max you want to spell in Arabic idiom
+        @type number: integer
+        @return: The Arabic idiom that spells inserted sub block
+        @rtype: String
+        """
+        items = []
+        complement_tags = {}
+        number = int(number)
+        if number > 99:
+            if number == 200:
+                if not complement:
+                    items.append(self._individual[200][inflection])
+                else:
+                    items.append(self._individual[200][inflection+2])
+            else:
+                hundred = math.floor(number / 100) * 100
+                if hundred == 200:
+                    items.append(self._individual[hundred][inflection])
+                else:
+                    items.append(self._individual[hundred])
+
+            number = number % 100
+
+        if number == 2 or number == 12:
+            items.append(self._individual[number][gender][inflection])
+        elif number <= 19:
+            items.append(self._individual[int(number)][gender])
+        else:
+            ones = number % 10
+            tens = math.floor(number / 10) * 10
+            tens = int(tens)
+
+            if ones == 2:
+                items.append( \
+                    self._individual[ones][gender][inflection])
+            elif ones > 0:
+                items.append(self._individual[ones][gender])
+            items.append(self._individual[tens][inflection])
+
+        if u'' in items:
+            items.remove(u'')
+        string_ = WAW_JOINER.join(items)
+        # prepare complement tags
+        if complement:
+            if number == 1:
+                complement_tags["inflection"] = inflection
+                complement_tags["number"] = 1
+            elif number == 2:
+                # text = self.complications[i][inflection]
+                complement_tags["inflection"] = inflection
+                complement_tags["number"] = 2
+            elif 3 <= number <= 10:
+                complement_tags["inflection"] = "مجرور"
+                complement_tags["number"] = 3
+                # text += u' ' + self.complications[i][3]
+            elif number in (100,200, 300, 400, 500, 600, 700, 800, 900):
+                complement_tags["inflection"] = "مجرور"
+                complement_tags["number"] = 1
+            elif 20 <= number <= 99:
+                complement_tags["inflection"] = "منصوب"
+                complement_tags["number"] = 1
+            else:
+                complement_tags["inflection"] = "منصوب"
+                complement_tags["number"] = 1
+        return string_, complement_tags
 
 
 def text2number(text):
