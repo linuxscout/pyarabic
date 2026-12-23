@@ -221,7 +221,7 @@ class NumberTestCase(unittest.TestCase):
 
     def compare(self,gender, number, words, message=None, expected_match=True):
         converter = self.feminine if gender == 'feminine'else self.masculine
-        output = converter.number2text(number)
+        output = converter.int2str(number)
         self.assertEqual(output==words,expected_match,
                               f"{message} -{gender}: {number} → {output!r}, expected {words!r}")
 
