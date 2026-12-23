@@ -427,8 +427,7 @@ number.py
 .. code:: python
 
     >>> import pyarabic.number
-    >>> an = pyarabic.number.ArNumbers()
-    >>> an.int2str('125')
+    >>> pyarabic.number.number2text('125')
     مئة و خمسة وعشرون
 
 -  تحويل عدد إلى كلمات ترتيبية Convert number to ordinal words
