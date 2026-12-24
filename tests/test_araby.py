@@ -56,6 +56,18 @@ class ArabyTestCase(unittest.TestCase):
         """Test strip_quranic_marks turns the madd Alef into Alef"""
         self.assertEqual(ar.strip_quranic_marks(u"يَشَآءُ"), u"يَشَاءُ")        # before a Hamza
         self.assertEqual(ar.strip_quranic_marks(u"لَآ إِلَّآ"), u"لَا إِلَّا")    # end of a word
+
+    def test_strip_quranic_marks_silent_alef(self):
+        """Test strip_quranic_marks removes the Sukun on a silent Alef"""
+        self.assertEqual(ar.strip_quranic_marks(u"أَنذِرُوٓاْ"), u"أَنذِرُوا")
+
+    def test_strip_quranic_marks_verse(self):
+        """Test strip_quranic_marks on the Uthmani verse of issue #60"""
+        text = (u"يُنَزِّلُ ٱلْمَلَٰٓئِكَةَ بِٱلرُّوحِ مِنْ أَمْرِهِۦ عَلَىٰ مَن يَشَآءُ "
+                u"مِنْ عِبَادِهِۦٓ أَنْ أَنذِرُوٓاْ أَنَّهُۥ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱتَّقُونِ")
+        expected = (u"يُنَزِّلُ الْمَلَائِكَةَ بِالرُّوحِ مِنْ أَمْرِهِ عَلَىٰ مَن يَشَاءُ "
+                    u"مِنْ عِبَادِهِ أَنْ أَنذِرُوا أَنَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاتَّقُونِ")
+        self.assertEqual(ar.strip_quranic_marks(text), expected)
         
     def test_waznlike(self):
         """Test if wazn like?"""

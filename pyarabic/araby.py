@@ -867,6 +867,7 @@ def strip_quranic_marks(text):
         - Small Alef with Maddah becomes Alef: ٰٓ -> ا
         - Alef with Madda used as a prolongation sign, before a Hamza or
           at the end of a word, becomes Alef: يَشَآءُ -> يَشَاءُ
+        - Sukun on Alef (silent Alef) is removed: اْ -> ا
     The Small Alef alone is kept, as in عَلَىٰ.
     Small Waw and small Yeh are removed even where the standard spelling
     writes a full letter: دَاوُۥدَ gives دَاوُدَ, not داوود.
@@ -887,6 +888,7 @@ def strip_quranic_marks(text):
     text = text.replace(SMALL_ALEF + MADDA_ABOVE, ALEF)
     text = QURANIC_MARKS_PATTERN.sub('', text)
     text = MADD_ALEF_PATTERN.sub(ALEF, text)
+    text = text.replace(ALEF + SUKUN, ALEF)
     return text
 
 def normalize_ligature(text):
