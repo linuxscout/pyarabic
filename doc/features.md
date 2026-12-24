@@ -80,6 +80,17 @@ Strip decoration added to Arabic letters (Heh Goal used as a fake tatweel, combi
 >>> strip_decoration(text)
 اللغة العربية
 ```
+
+* حذف الرموز التعبيرية (إيموجي)
+
+Strip emoji, including emoji with a skin tone, joined sequences, flags and keycaps. Text symbols such as © and arrows are removed only when shown as emoji.
+
+```python
+>>> from pyarabic.araby import strip_emoji
+>>> text = u"عائلة 👨‍👩‍👧‍👦 ومهندس 👩🏽‍💻"
+>>> strip_emoji(text)
+عائلة ومهندس
+```
  * اختزال التشكيل 
 Reduce the Tashkeel, by deleting evident cases.
 
