@@ -85,6 +85,18 @@ Madda) into standard spelling. Harakat are kept.
     >>> strip_quranic_marks(text)
     فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا
 
+-  حذف الزخرفة المضافة إلى الحروف كما في الأسماء المزخرفة
+
+Strip decoration added to Arabic letters (Heh Goal used as a fake
+tatweel, combining marks, harakat, tatweel).
+
+.. code:: python
+
+    >>> from pyarabic.araby import strip_decoration
+    >>> text = u"الہلہغہة ال͠ع͠رب͠ي͠ة"
+    >>> strip_decoration(text)
+    اللغة العربية
+
 -  اختزال التشكيل Reduce the Tashkeel, by deleting evident cases.
 
 .. code:: python
