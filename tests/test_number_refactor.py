@@ -55,9 +55,17 @@ class NumberTestCase(unittest.TestCase):
         combinitions = list(product(numbers, genders, inflections, attacheds, vocalizeds))
         # for combination in combinitions[:20]:
         for combination in combinitions:
-            word = self.numberhlpr._get_unit_word_by_tags(*combination)
+            word = self.numberhlpr._get_unit_word_by_tags(*self._flat_combination(combination))
             print(combination, word)
-
+    def _flat_combination(self, combination):
+        args = [combination[0],
+                     {"attached": combination[3],
+                            "inflection": combination[2],
+                            "gender": combination[1]
+                      },
+                    combination[4]
+                    ]
+        return args
     def test_get_word_by_tags_unvocalized_not_attached(self):
         """
         Test generated units by tags,
@@ -74,16 +82,18 @@ class NumberTestCase(unittest.TestCase):
         # print all cases
         print("***********Marfou3 ")
         for combination in combinitions:
-            word = self.numberhlpr._get_unit_word_by_tags(*combination)
+            args = self._flat_combination(combination)
+            word = self.numberhlpr._get_unit_word_by_tags(*args)
             print(combination, word)
         # test if equal
         for number, gender, inflection, attached, vocalized in combinitions:
-            word = self.numberhlpr._get_unit_word_by_tags(number, gender, inflection, attached, vocalized)
-            expected = True
             tags = {"vocalized":vocalized,
                     "attached":attached,
                     "inflection":inflection,
-                    "group":"units"}
+                    "gender":gender}
+            word = self.numberhlpr._get_unit_word_by_tags(number, tags, vocalized)
+            expected = True
+
             if 3<= number<= 9:
                 gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
 
@@ -108,15 +118,16 @@ class NumberTestCase(unittest.TestCase):
         # print all cases
         print("***********Mansoub ")
         for combination in combinitions:
-            word = self.numberhlpr._get_unit_word_by_tags(*combination)
+            word = self.numberhlpr._get_unit_word_by_tags(*self._flat_combination(combination))
             print(combination, word)
         # test if equal
         for number, gender, inflection, attached, vocalized in combinitions:
-            word = self.numberhlpr._get_unit_word_by_tags(number, gender, inflection, attached, vocalized)
-            expected = True
             tags = {"vocalized":vocalized,
                     "attached":attached,
-                    "inflection":inflection}
+                    "inflection":inflection,
+                    "gender":gender}
+            word = self.numberhlpr._get_unit_word_by_tags(number, tags, vocalized)
+            expected = True
             if 3<= number<= 9:
                 gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
 
@@ -141,15 +152,17 @@ class NumberTestCase(unittest.TestCase):
         # print all cases
         print("***********Majrour ")
         for combination in combinitions:
-            word = self.numberhlpr._get_unit_word_by_tags(*combination)
+            word = self.numberhlpr._get_unit_word_by_tags(*self._flat_combination(combination))
             print(combination, word)
         # test if equal
         for number, gender, inflection, attached, vocalized in combinitions:
-            word = self.numberhlpr._get_unit_word_by_tags(number, gender, inflection, attached, vocalized)
-            expected = True
             tags = {"vocalized":vocalized,
                     "attached":attached,
-                    "inflection":inflection}
+                    "inflection":inflection,
+                    "gender":gender}
+            word = self.numberhlpr._get_unit_word_by_tags(number, tags, vocalized)
+            expected = True
+
             if 3<= number<= 9:
                 gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
 
@@ -168,7 +181,7 @@ class NumberTestCase(unittest.TestCase):
         # for combination in combinitions[:20]:
         print("***********Tens ")
         for combination in combinitions:
-            word = self.numberhlpr._get_tens_word_by_tags(*combination)
+            word = self.numberhlpr._get_tens_word_by_tags(*self._flat_combination(combination))
             print(combination, word)
 
     def test_get_tens_word_by_tags_unvocalized_not_attached(self):
@@ -185,11 +198,15 @@ class NumberTestCase(unittest.TestCase):
         # for combination in combinitions[:20]:
         print("***********Tens ")
         for combination in combinitions:
-            word = self.numberhlpr._get_tens_word_by_tags(*combination)
+            word = self.numberhlpr._get_tens_word_by_tags(*self._flat_combination(combination))
             print(combination, word)
         # test if equal
         for number, gender, inflection, attached, vocalized in combinitions:
-            word = self.numberhlpr._get_tens_word_by_tags(number, gender, inflection, attached, vocalized)
+            tags = {"vocalized":vocalized,
+                    "attached":attached,
+                    "inflection":inflection,
+                    "gender":gender}
+            word = self.numberhlpr._get_tens_word_by_tags(number, tags, vocalized)
             expected = True
             if number == 10:
                 gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
@@ -210,7 +227,7 @@ class NumberTestCase(unittest.TestCase):
         # for combination in combinitions[:20]:
         print("***********Hundreds ")
         for combination in combinitions:
-            word = self.numberhlpr._get_hundreds_word_by_tags(*combination)
+            word = self.numberhlpr._get_hundreds_word_by_tags(*self._flat_combination(combination))
             print(combination, word)
 
 
@@ -228,11 +245,15 @@ class NumberTestCase(unittest.TestCase):
         # for combination in combinitions[:20]:
         print("***********Tens ")
         for combination in combinitions:
-            word = self.numberhlpr._get_hundreds_word_by_tags(*combination)
+            word = self.numberhlpr._get_hundreds_word_by_tags(*self._flat_combination(combination))
             print(combination, word)
         # test if equal
         for number, gender, inflection, attached, vocalized in combinitions:
-            word = self.numberhlpr._get_hundreds_word_by_tags(number, gender, inflection, attached, vocalized)
+            tags = {"vocalized":vocalized,
+                    "attached":attached,
+                    "inflection":inflection,
+                    "gender":gender}
+            word = self.numberhlpr._get_hundreds_word_by_tags(number, tags, vocalized)
             expected = True
             # if number == 10:
             #     gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
@@ -254,7 +275,7 @@ class NumberTestCase(unittest.TestCase):
         # for combination in combinitions[:20]:
         print("***********Thausands ")
         for combination in combinitions:
-            word = self.numberhlpr._get_thausands_multiples_word_by_tags(*combination)
+            word = self.numberhlpr._get_thausands_multiples_word_by_tags(*self._flat_combination(combination))
             print(combination, word)
 
 
@@ -274,11 +295,16 @@ class NumberTestCase(unittest.TestCase):
         # for combination in combinitions[:20]:
         print("***********Thausands ")
         for combination in combinitions:
-            word = self.numberhlpr._get_thausands_multiples_word_by_tags(*combination)
+            word = self.numberhlpr._get_thausands_multiples_word_by_tags(*self._flat_combination(combination))
             print(combination, word)
         # test if equal
         for number, gender, inflection, attached, vocalized, number_tag in combinitions:
-            word = self.numberhlpr._get_thausands_multiples_word_by_tags(number, gender, inflection, attached, vocalized, number_tag)
+            tags = {"vocalized":vocalized,
+                    "attached":attached,
+                    "inflection":inflection,
+                    "gender":gender,
+                    "number_tag":number_tag}
+            word = self.numberhlpr._get_thausands_multiples_word_by_tags(number, tags, vocalized)
             expected = True
             # if number == 10:
             #     gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE

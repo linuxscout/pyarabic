@@ -5,10 +5,13 @@ class ArNumbersHelper:
     def __init__(self):
         pass
 
-    def _get_unit_word_by_tags(self, number, gender, inflection, attached=False, vocalized=False):
+    def _get_unit_word_by_tags(self, number, tags={}, vocalized=False):
         """
         Get word value by tag
         """
+        gender = tags.get("gender",1)
+        inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
+        attached = tags.get("attached", False)
         stems = {
             0: {"vocalized": "صِفْر", "unvocalized": "صفر"},
             1: {"vocalized": "وَاحِد", "unvocalized": "واحد"},
@@ -78,10 +81,13 @@ class ArNumbersHelper:
             return araby.strip_tashkeel(word)
 
 
-    def _get_tens_word_by_tags(self, number, gender, inflection, attached=False, vocalized=False):
+    def _get_tens_word_by_tags(self, number, tags = {}, vocalized = False):
         """
         Get word value by tag
         """
+        gender = tags.get("gender",1)
+        inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
+        attached = tags.get("attached", False)
         stems = {
             0: {"vocalized": "", "unvocalized": ""},
             10: {"vocalized": "عَشر", "unvocalized": "عشر"},
@@ -129,10 +135,13 @@ class ArNumbersHelper:
             return araby.strip_tashkeel(word)
 
 
-    def _get_hundreds_word_by_tags(self, number, gender, inflection, attached=False, vocalized=False):
+    def _get_hundreds_word_by_tags(self, number, tags={}, vocalized=False):
         """
         Get word value by tag
         """
+        gender = tags.get("gender",1)
+        inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
+        attached = tags.get("attached", False)
         stems = {
             0: {"vocalized": "", "unvocalized": ""},
             100: {"vocalized": "مِئِة", "unvocalized": "مئة"},
@@ -183,11 +192,14 @@ class ArNumbersHelper:
             return araby.strip_tashkeel(word)
 
 
-    def _get_thausands_multiples_word_by_tags(self, number, gender, inflection, attached=False, vocalized=False,
-                                              number_tag=1):
+    def _get_thausands_multiples_word_by_tags(self, number, tags={}, vocalized=False):
         """
         Get word value by tag
         """
+        gender = tags.get("gender",1)
+        inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
+        attached = tags.get("attached", False)
+        number_tag = tags.get("number_tag", nbconst.NumberTag.SINGULAR)
         stems = {
             0: {"vocalized": "", "unvocalized": ""},
             1000: {"vocalized": "أَلْف", "unvocalized": "ألف", "plural": "آلاف"},
