@@ -43,6 +43,10 @@ class ArabyTestCase(unittest.TestCase):
                      u"سألَ",
                      u""]:
             self.assertEqual(ar.strip_quranic_marks(text), text)
+
+    def test_strip_quranic_marks_alef_wasla(self):
+        """Test strip_quranic_marks turns Alef Wasla into Alef"""
+        self.assertEqual(ar.strip_quranic_marks(u"بِٱلرُّوحِ"), u"بِالرُّوحِ")
         
     def test_waznlike(self):
         """Test if wazn like?"""
