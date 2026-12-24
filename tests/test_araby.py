@@ -134,6 +134,18 @@ class ArabyTestCase(unittest.TestCase):
                      u"ه\u200dـ",                 # zero width joiner in Arabic text
                      u"  نص\n"]:
             self.assertEqual(ar.strip_emoji(text), text)
+
+    def test_strip_emoji_keycaps_and_text_symbols(self):
+        """Test strip_emoji on keycaps and text symbols shown as emoji"""
+        cases = [
+            (u"تنبيه#️⃣", u"تنبيه"),                  # keycaps
+            (u"رقم1️⃣", u"رقم"),
+            (u"تشغيل▶️", u"تشغيل"),                  # text symbols with U+FE0F
+            (u"حقوق©️™️", u"حقوق"),
+            (u"رأس🙂‍↔ يهتز", u"رأس يهتز"),          # text symbol in a sequence
+        ]
+        for text, expected in cases:
+            self.assertEqual(ar.strip_emoji(text), expected)
         
     def test_waznlike(self):
         """Test if wazn like?"""
