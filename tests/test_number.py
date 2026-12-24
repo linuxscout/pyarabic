@@ -179,6 +179,10 @@ TestData_mansoub_GROUPS = {
     (MASCULINE, '99067', u"تسعة وتسعين ألفا وسبعة وستين", "", CORRECT),
     (FEMININE, '23025', u"ثلاثة وعشرين ألفا وخمس وعشرين", "", CORRECT),
     (FEMININE, '99067', u"تسعة وتسعين ألفا وسبع وستين", "", CORRECT),
+        (MASCULINE, '103000', 'مئة وثلاثة آلاف', "", CORRECT),
+        (MASCULINE, '110000', 'مئة وعشرة آلاف', "", CORRECT),
+        (MASCULINE, '101000', 'مئة ألف وألف', "", CORRECT),
+        (MASCULINE, '102000', 'مئة ألف وألفان', "", CORRECT),
     ],
     "millions": [
     (FEMININE,'1000000', u"مليون", "", CORRECT),
@@ -199,6 +203,7 @@ TestData_mansoub_GROUPS = {
     (FEMININE, '100000000', u"مئة مليون", "", CORRECT),
     (FEMININE, '200000000', u"مئتي مليون", "", CORRECT),
     (FEMININE, '300000000', u"ثلاثمئة مليون", "", CORRECT),
+    (MASCULINE, '103000000', 'مئة وثلاثة ملايين', "", CORRECT),
     ],
     "billions": [
     # billions
