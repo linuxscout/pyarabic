@@ -105,6 +105,13 @@ class ArabyTestCase(unittest.TestCase):
     def test_strip_decoration_keeps_letters(self):
         """Test strip_decoration keeps plain letters"""
         self.assertEqual(ar.strip_decoration(u"اللغة العربية"), u"اللغة العربية")
+
+    def test_strip_decoration_harakat(self):
+        """Test strip_decoration removes harakat and Small Alef, keeps combining Hamza"""
+        self.assertEqual(ar.strip_decoration(u"الہٰلہٰغة الہٰعربٰٰيٰة"), u"اللغة العربية")
+        self.assertEqual(ar.strip_decoration(u"عٍحٍ قٌ"), u"عح ق")
+        decomposed_alef_hamza = u"\u0627\u0654"   # أ in decomposed (NFD) form
+        self.assertEqual(ar.strip_decoration(decomposed_alef_hamza), decomposed_alef_hamza)
         
     def test_waznlike(self):
         """Test if wazn like?"""
