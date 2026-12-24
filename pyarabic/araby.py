@@ -357,6 +357,11 @@ MADD_ALEF_PATTERN = re.compile(r"%s(?=[%s]|[^\u0621-\u064A]|$)"
 # Tatweel used in Uthmani text only to carry a Small Alef, a small Waw or a
 # small Yeh
 TATWEEL_CARRIER_PATTERN = re.compile(r"%s(?=[\u0670\u06E5-\u06E7])" % TATWEEL)
+# Decoration added to Arabic letters: Heh Goal used as a fake tatweel (and its
+# presentation forms), non-Arabic combining marks, and tatweel
+DECORATION_PATTERN = re.compile(r"[\u06C1\uFBA6-\uFBA9"
+                                r"\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE20-\uFE2F"
+                                r"\u0640]")
 
 ################################################
 # { is letter functions
@@ -907,6 +912,29 @@ def strip_quranic_marks(text):
     text = MADD_ALEF_PATTERN.sub(ALEF, text)
     text = text.replace(ALEF + SUKUN, ALEF)
     return text
+
+
+def strip_decoration(text):
+    """Strip decoration added to Arabic letters, as in decorated names
+    on social media. The stripped marks are :
+        - Heh Goal used as a fake tatweel: الہلہغہة -> اللغة
+        - Non-Arabic combining marks: ال͠ل͠غ͠ة -> اللغة
+        - Tatweel
+    Symbols such as hearts are not removed.
+
+    Example:
+        >>> text = u"الہلہغہة ال͠ع͠رب͠ي͠ة"
+        >>> strip_decoration(text)
+        اللغة العربية
+
+    @param text: arabic text.
+    @type text: unicode.
+    @return: return a stripped text.
+    @rtype: unicode.
+    """
+    if not text:
+        return text
+    return DECORATION_PATTERN.sub('', text)
 
 def normalize_ligature(text):
     """Normalize Lam Alef ligatures into two letters (LAM and ALEF),
