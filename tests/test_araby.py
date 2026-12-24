@@ -93,6 +93,18 @@ class ArabyTestCase(unittest.TestCase):
         for text in [u"شَيْـًٔا",           # tatweel carrying a Hamza
                      u"الـلـغـة"]:          # tatweel in standard text
             self.assertEqual(ar.strip_quranic_marks(text), text)
+
+    def test_strip_decoration(self):
+        """Test strip_decoration on decorated text"""
+        for text in [u"الہلہغہة الہعہربيہة",      # Heh Goal as a fake tatweel
+                     u"ال͠ل͠غ͠ة ال͠ع͠رب͠ي͠ة",          # combining double tilde
+                     u"ال̲ل̲غ̲ة ال̲ع̲ر̲ب̲ي̲ة",          # combining low line
+                     u"الـلـغـة الـعـربـيـة"]:     # tatweel
+            self.assertEqual(ar.strip_decoration(text), u"اللغة العربية")
+
+    def test_strip_decoration_keeps_letters(self):
+        """Test strip_decoration keeps plain letters"""
+        self.assertEqual(ar.strip_decoration(u"اللغة العربية"), u"اللغة العربية")
         
     def test_waznlike(self):
         """Test if wazn like?"""
