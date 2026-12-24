@@ -340,6 +340,11 @@ DIACRITICS = [unichr(x) for x in range(0x0600, 0x06ff) if unicodedata.category(u
 #~ \u06ec   ARABIC ROUNDED HIGH STOP WITH FILLED CENTRE
 #~ \u06ed   ARABIC SMALL LOW MEEM
 
+# Quranic marks: honorific signs, Maddah above, waqf signs and small high
+# letters, small Waw and Yeh, end of ayah, rub el hizb and sajdah signs,
+# and the Quranic marks of Arabic Extended-A
+QURANIC_MARKS_PATTERN = re.compile(r"[\u0610-\u061A\u0653\u06D6-\u06ED\u08D3-\u08FF]")
+
 ################################################
 # { is letter functions
 ################################################
@@ -846,6 +851,33 @@ def strip_diacritics(text):
         text = text.replace(char, '')
     return text
  
+
+def strip_quranic_marks(text):
+    """Strip Quranic marks from a text, and convert the Uthmani spelling
+    marks into standard spelling. Harakat and Shadda are kept.
+    The changes are :
+        - Quranic marks are removed: Maddah above, waqf signs, small high
+          letters, small Waw and small Yeh, end of ayah, rub el hizb and
+          sajdah signs.
+    The Small Alef alone is kept, as in عَلَىٰ.
+    Small Waw and small Yeh are removed even where the standard spelling
+    writes a full letter: دَاوُۥدَ gives دَاوُدَ, not داوود.
+
+    Example:
+        >>> text = u"وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"
+        >>> strip_quranic_marks(text)
+        وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ
+
+    @param text: arabic text.
+    @type text: unicode.
+    @return: return a stripped text.
+    @rtype: unicode.
+    """
+    if not text:
+        return text
+    text = QURANIC_MARKS_PATTERN.sub('', text)
+    return text
+
 def normalize_ligature(text):
     """Normalize Lam Alef ligatures into two letters (LAM and ALEF),
     and Tand return a result text.
