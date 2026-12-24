@@ -51,6 +51,11 @@ class ArabyTestCase(unittest.TestCase):
     def test_strip_quranic_marks_small_alef_maddah(self):
         """Test strip_quranic_marks turns Small Alef with Maddah into Alef"""
         self.assertEqual(ar.strip_quranic_marks(u"ٱلْمَلَٰٓئِكَةَ"), u"الْمَلَائِكَةَ")
+
+    def test_strip_quranic_marks_madd_alef(self):
+        """Test strip_quranic_marks turns the madd Alef into Alef"""
+        self.assertEqual(ar.strip_quranic_marks(u"يَشَآءُ"), u"يَشَاءُ")        # before a Hamza
+        self.assertEqual(ar.strip_quranic_marks(u"لَآ إِلَّآ"), u"لَا إِلَّا")    # end of a word
         
     def test_waznlike(self):
         """Test if wazn like?"""

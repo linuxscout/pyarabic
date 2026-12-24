@@ -344,6 +344,10 @@ DIACRITICS = [unichr(x) for x in range(0x0600, 0x06ff) if unicodedata.category(u
 # letters, small Waw and Yeh, end of ayah, rub el hizb and sajdah signs,
 # and the Quranic marks of Arabic Extended-A
 QURANIC_MARKS_PATTERN = re.compile(r"[\u0610-\u061A\u0653\u06D6-\u06ED\u08D3-\u08FF]")
+# Alef with Madda used as a prolongation (madd) sign in Uthmani text:
+# before a Hamza, or at the end of a word
+MADD_ALEF_PATTERN = re.compile(r"%s(?=[%s]|[^\u0621-\u064A]|$)"
+                               % (ALEF_MADDA, "".join(HAMZAT)))
 
 ################################################
 # { is letter functions
@@ -861,6 +865,8 @@ def strip_quranic_marks(text):
           sajdah signs.
         - Alef Wasla becomes Alef: ٱ -> ا
         - Small Alef with Maddah becomes Alef: ٰٓ -> ا
+        - Alef with Madda used as a prolongation sign, before a Hamza or
+          at the end of a word, becomes Alef: يَشَآءُ -> يَشَاءُ
     The Small Alef alone is kept, as in عَلَىٰ.
     Small Waw and small Yeh are removed even where the standard spelling
     writes a full letter: دَاوُۥدَ gives دَاوُدَ, not داوود.
@@ -880,6 +886,7 @@ def strip_quranic_marks(text):
     text = text.replace(ALEF_WASLA, ALEF)
     text = text.replace(SMALL_ALEF + MADDA_ABOVE, ALEF)
     text = QURANIC_MARKS_PATTERN.sub('', text)
+    text = MADD_ALEF_PATTERN.sub(ALEF, text)
     return text
 
 def normalize_ligature(text):
