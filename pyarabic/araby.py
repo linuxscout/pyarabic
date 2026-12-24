@@ -363,6 +363,52 @@ TATWEEL_CARRIER_PATTERN = re.compile(r"%s(?=[\u0670\u06E5-\u06E7])" % TATWEEL)
 DECORATION_PATTERN = re.compile(r"[\u06C1\uFBA6-\uFBA9"
                                 r"\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE20-\uFE2F"
                                 r"\u064B-\u0653\u0656-\u065F\u0670\u0640]")
+# Emoji, from the Unicode 18.0 emoji data (emoji-data.txt): the
+# Extended_Pictographic characters, including the code points Unicode keeps
+# for future emoji, the regional indicators of flags, and the skin tones.
+EMOJI_CHARS = (r"\u231A\u231B\u23E9-\u23EC\u23F0\u23F3\u25FD\u25FE"
+               r"\u2600-\u2604\u260E\u2611\u2614\u2615\u2618\u261D\u2620"
+               r"\u2622\u2623\u2626\u262A\u262E\u262F\u2638-\u263A\u2640\u2642"
+               r"\u2648-\u2653\u265F\u2660\u2663\u2665\u2666\u2668\u267B"
+               r"\u267E\u267F\u2692-\u2697\u2699\u269B\u269C\u26A0\u26A1\u26A7"
+               r"\u26AA\u26AB\u26B0\u26B1\u26BD\u26BE\u26C4\u26C5\u26C8"
+               r"\u26CE\u26CF\u26D1\u26D3\u26D4\u26E9\u26EA\u26F0-\u26F5"
+               r"\u26F7-\u26FA\u26FD\u2702\u2705\u2708-\u270D\u270F\u2712"
+               r"\u2714\u2716\u271D\u2721\u2728\u2733\u2734\u2744\u2747\u274C"
+               r"\u274E\u2753-\u2755\u2757\u2763\u2764\u2795-\u2797\u27A1"
+               r"\u27B0\u27BF\u2B05-\u2B07\u2B1B\u2B1C\u2B50\u2B55\U0001F004"
+               r"\U0001F02C-\U0001F02F\U0001F094-\U0001F09F"
+               r"\U0001F0AF\U0001F0B0\U0001F0C0\U0001F0CF\U0001F0D0"
+               r"\U0001F0F6-\U0001F0FF\U0001F170\U0001F171\U0001F17E\U0001F17F"
+               r"\U0001F18E\U0001F191-\U0001F19A\U0001F1AF-\U0001F1FF"
+               r"\U0001F201-\U0001F20F\U0001F21A\U0001F22F"
+               r"\U0001F232-\U0001F23A\U0001F23C-\U0001F23F"
+               r"\U0001F249-\U0001F25F\U0001F266-\U0001F321"
+               r"\U0001F324-\U0001F393\U0001F396\U0001F397"
+               r"\U0001F399-\U0001F39B\U0001F39E-\U0001F3F0"
+               r"\U0001F3F3-\U0001F3F5\U0001F3F7-\U0001F4FD"
+               r"\U0001F4FF-\U0001F53D\U0001F549-\U0001F54E"
+               r"\U0001F550-\U0001F567\U0001F56F\U0001F570"
+               r"\U0001F573-\U0001F57A\U0001F587\U0001F58A-\U0001F58D"
+               r"\U0001F590\U0001F595\U0001F596\U0001F5A4\U0001F5A5\U0001F5A8"
+               r"\U0001F5B1\U0001F5B2\U0001F5BC\U0001F5C2-\U0001F5C4"
+               r"\U0001F5D1-\U0001F5D3\U0001F5DC-\U0001F5DE\U0001F5E1"
+               r"\U0001F5E3\U0001F5E8\U0001F5EF\U0001F5F3\U0001F5FA-\U0001F64F"
+               r"\U0001F680-\U0001F6C5\U0001F6CB-\U0001F6D2"
+               r"\U0001F6D5-\U0001F6E5\U0001F6E9\U0001F6EB-\U0001F6F0"
+               r"\U0001F6F3-\U0001F6FF\U0001F7DC-\U0001F7F0"
+               r"\U0001F80C-\U0001F80F\U0001F848-\U0001F84F"
+               r"\U0001F85A-\U0001F85F\U0001F888-\U0001F88F"
+               r"\U0001F8AE\U0001F8AF\U0001F8BC-\U0001F8BF"
+               r"\U0001F8C2-\U0001F8CF\U0001F8D9-\U0001F8FF"
+               r"\U0001F90C-\U0001F93A\U0001F93C-\U0001F945"
+               r"\U0001F947-\U0001F9FF\U0001FA58-\U0001FA5F"
+               r"\U0001FA6E-\U0001FAFF\U0001FC00-\U0001FFFD")
+EMOJI_MODIFIERS = r"\uFE0E\uFE0F\U0001F3FB-\U0001F3FF\U000E0020-\U000E007F"
+# An emoji with its modifiers, and the emoji joined to it by zero width joiners
+EMOJI_SEQUENCE = (r"[%s][%s]*(?:\u200D[%s][%s]*)*\u200D?"
+                  % (EMOJI_CHARS, EMOJI_MODIFIERS, EMOJI_CHARS, EMOJI_MODIFIERS))
+EMOJI_PATTERN = re.compile(EMOJI_SEQUENCE)
 
 ################################################
 # { is letter functions
@@ -940,6 +986,26 @@ def strip_decoration(text):
     if not text:
         return text
     return DECORATION_PATTERN.sub('', text)
+
+
+def strip_emoji(text):
+    """Strip emoji from a text: single emoji, emoji with a skin tone,
+    joined sequences such as families, and flags.
+    Other symbols, such as ★ ✓ ➤ ❶, are kept.
+
+    Example:
+        >>> text = u"عائلة👨‍👩‍👧‍👦 ومهندس👩🏽‍💻"
+        >>> strip_emoji(text)
+        عائلة ومهندس
+
+    @param text: arabic text.
+    @type text: unicode.
+    @return: return a stripped text.
+    @rtype: unicode.
+    """
+    if not text:
+        return text
+    return EMOJI_PATTERN.sub('', text)
 
 def normalize_ligature(text):
     """Normalize Lam Alef ligatures into two letters (LAM and ALEF),
