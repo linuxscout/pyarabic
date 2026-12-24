@@ -17,7 +17,20 @@ try:
 except:
     from . import araby
     from . import normalize
-   
+from enum import IntEnum, StrEnum
+
+class NumberTag(IntEnum):
+    SINGULAR = 1
+    DUAL = 2
+    PLURAL = 3
+
+class InflectionTag(StrEnum):
+    MARFOU3 = "مرفوع"
+    MANSOUB = "منصوب"
+    MAJROUR = "مجرور"
+class GenderTag(StrEnum):
+    FEMININE ="feminine"
+    MASCULINE = "masculine"
 FEMININE ="feminine"
 MASCULINE = "masculine"
 MARFOU3 = "مرفوع"

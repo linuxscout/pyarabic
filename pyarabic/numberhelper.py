@@ -25,7 +25,7 @@ class ArNumbersHelper:
         if not word:
             return word
         # feminin
-        if gender == nbconst.FEMININE:
+        if gender == nbconst.GenderTag.FEMININE:
             haraka = araby.FATHA
 
             # adapt 8's stem to be feminine
@@ -40,32 +40,32 @@ class ArNumbersHelper:
                 suffix = ""
             word += suffix
 
-        if inflection == nbconst.MARFOU3:
+        if inflection == nbconst.InflectionTag.MARFOU3:
             if number == 2:
                 suffix = araby.FATHA + araby.ALEF if attached else araby.FATHA + araby.ALEF + araby.NOON + araby.KASRA
-            elif number == 8 and gender == nbconst.MASCULINE:
+            elif number == 8 and gender == nbconst.GenderTag.MASCULINE:
                 suffix = araby.KASRA + araby.YEH if attached else araby.KASRATAN
             elif number in (0, 1, 3, 4, 5, 6, 7, 8, 9):
                 suffix = araby.DAMMA if attached else araby.DAMMATAN
             else:
                 suffix = ""
             word += suffix
-        elif inflection == nbconst.MANSOUB:
-            if number == 8 and gender == nbconst.MASCULINE:
+        elif inflection == nbconst.InflectionTag.MANSOUB:
+            if number == 8 and gender == nbconst.GenderTag.MASCULINE:
                 word += araby.KASRA + araby.YEH
             if number == 2:
                 suffix = araby.FATHA + araby.YEH if attached else araby.FATHA + araby.YEH + araby.NOON + araby.KASRA
             elif number in (0, 1, 3, 4, 5, 6, 7, 8, 9):
                 suffix = araby.FATHA if attached else araby.FATHATAN
-                if gender == nbconst.MASCULINE and not attached:
+                if gender == nbconst.GenderTag.MASCULINE and not attached:
                     suffix += araby.ALEF
             else:
                 suffix = ""
             word += suffix
-        elif inflection == nbconst.MAJROUR:
+        elif inflection == nbconst.InflectionTag.MAJROUR:
             if number == 2:
                 suffix = araby.FATHA + araby.YEH if attached else araby.FATHA + araby.YEH + araby.NOON + araby.KASRA
-            elif number == 8 and gender == nbconst.MASCULINE:
+            elif number == 8 and gender == nbconst.GenderTag.MASCULINE:
                 suffix = araby.KASRA + araby.YEH if attached else araby.KASRATAN
             elif number in (0, 1, 3, 4, 5, 6, 7, 8, 9):
                 suffix = araby.KASRA if attached else araby.KASRA
@@ -98,26 +98,26 @@ class ArNumbersHelper:
         if not word:
             return word
         # feminin
-        if gender == nbconst.FEMININE:
+        if gender == nbconst.GenderTag.FEMININE:
             # The 10 only take feminine mark
             if number == 10:
                 word += araby.FATHA + araby.TEH_MARBUTA
 
-        if inflection == nbconst.MARFOU3:
+        if inflection == nbconst.InflectionTag.MARFOU3:
             if number == 10:
                 suffix = araby.DAMMA if attached else araby.DAMMATAN
             else:
                 suffix = araby.DAMMA + araby.WAW + araby.NOON + araby.FATHA
             word += suffix
-        elif inflection == nbconst.MANSOUB:
+        elif inflection == nbconst.InflectionTag.MANSOUB:
             if number == 10:
                 suffix = araby.FATHA if attached else araby.FATHATAN
-                if gender == nbconst.MASCULINE and not attached:
+                if gender == nbconst.GenderTag.MASCULINE and not attached:
                     suffix += araby.ALEF
             else:
                 suffix = araby.KASRA + araby.YEH + araby.NOON + araby.FATHA
             word += suffix
-        elif inflection == nbconst.MAJROUR:
+        elif inflection == nbconst.InflectionTag.MAJROUR:
             if number == 10:
                 suffix = araby.KASRA if attached else araby.KASRATAN
             else:
@@ -150,7 +150,7 @@ class ArNumbersHelper:
             return word
         # feminin no effect
         hundred = "مِئِة"
-        if inflection == nbconst.MARFOU3:
+        if inflection == nbconst.InflectionTag.MARFOU3:
             if number == 100:
                 suffix = araby.DAMMA if attached else araby.DAMMATAN
             elif number == 200:
@@ -159,7 +159,7 @@ class ArNumbersHelper:
                 suffix = araby.DAMMA + hundred
                 suffix += araby.KASRA if attached else araby.KASRATAN
             word += suffix
-        elif inflection == nbconst.MANSOUB:
+        elif inflection == nbconst.InflectionTag.MANSOUB:
             if number == 100:
                 suffix = araby.FATHA if attached else araby.FATHATAN
             elif number == 200:
@@ -168,7 +168,7 @@ class ArNumbersHelper:
                 suffix = araby.FATHA + hundred
                 suffix += araby.KASRA if attached else araby.KASRATAN
             word += suffix
-        elif inflection == nbconst.MAJROUR:
+        elif inflection == nbconst.InflectionTag.MAJROUR:
             if number == 100:
                 suffix = araby.KASRA if attached else araby.KASRATAN
             elif number == 200:
@@ -202,7 +202,7 @@ class ArNumbersHelper:
             word = stems.get(number, {}).get("plural")
         # feminin no effect
 
-        if inflection == nbconst.MARFOU3:
+        if inflection == nbconst.InflectionTag.MARFOU3:
             if number_tag == 1:
                 suffix = araby.DAMMA if attached else araby.DAMMATAN
             elif number_tag == 2:
@@ -218,7 +218,7 @@ class ArNumbersHelper:
                 else:
                     suffix = ""
             word += suffix
-        elif inflection == nbconst.MANSOUB:
+        elif inflection == nbconst.InflectionTag.MANSOUB:
             if number_tag == 1:
                 suffix = araby.FATHA if attached else araby.FATHATAN + araby.ALEF
             elif number_tag == 2:
@@ -234,7 +234,7 @@ class ArNumbersHelper:
                 else:
                     suffix = ""
             word += suffix
-        elif inflection == nbconst.MAJROUR:
+        elif inflection == nbconst.InflectionTag.MAJROUR:
             if number_tag == 1:
                 suffix = araby.KASRA if attached else araby.KASRATAN
             elif number_tag == 2:
