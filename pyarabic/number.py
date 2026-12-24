@@ -610,7 +610,7 @@ def detect_number_phrases_position(wordlist):
         word_nm = araby.strip_tashkeel(word)
         key = word_nm
         # the first word can have prefixes
-        if word_nm and not startnumber and word_nm != u'واحد' \
+        if word_nm and startnumber < 0 and word_nm != u'واحد' \
                 and word_nm[0] in (u'و', u'ف', u'ل', u'ب', u'ك'):
             key = word_nm[1:]
         elif word_nm != u'واحد' and word_nm.startswith(u'و'):
