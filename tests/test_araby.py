@@ -112,6 +112,28 @@ class ArabyTestCase(unittest.TestCase):
         self.assertEqual(ar.strip_decoration(u"عٍحٍ قٌ"), u"عح ق")
         decomposed_alef_hamza = u"\u0627\u0654"   # أ in decomposed (NFD) form
         self.assertEqual(ar.strip_decoration(decomposed_alef_hamza), decomposed_alef_hamza)
+
+    def test_strip_emoji(self):
+        """Test strip_emoji on emoji, skin tones, sequences and flags"""
+        cases = [
+            (u"مرحبا🇧🇭🇸🇦", u"مرحبا"),                        # flags
+            (u"عائلة👨‍👩‍👧‍👦 ومهندس👩🏽‍💻", u"عائلة ومهندس"),   # joined sequences
+            (u"وتأكيد👍🏾✨", u"وتأكيد"),                        # skin tone
+            (u"ساعة⌚ منبه⏰", u"ساعة منبه"),                 # outside the symbol blocks
+            (u"مرحبا👋🏽 بكم❤️", u"مرحبا بكم"),                 # with U+FE0F
+        ]
+        for text, expected in cases:
+            self.assertEqual(ar.strip_emoji(text), expected)
+
+    def test_strip_emoji_keeps_text(self):
+        """Test strip_emoji keeps text, symbols and a zero width joiner in Arabic text"""
+        for text in [u"اللغة العربية 123 ،؟",
+                     u"حقوق © 2024 ™ ← سهم",    # text symbols without U+FE0F
+                     u"❶ ➤ ★ ✓ ♪ ❨نص❩",          # symbols that are not emoji
+                     u"وسم #عربي و *مهم*",
+                     u"ه\u200dـ",                 # zero width joiner in Arabic text
+                     u"  نص\n"]:
+            self.assertEqual(ar.strip_emoji(text), text)
         
     def test_waznlike(self):
         """Test if wazn like?"""
