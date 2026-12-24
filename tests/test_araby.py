@@ -68,6 +68,18 @@ class ArabyTestCase(unittest.TestCase):
         expected = (u"يُنَزِّلُ الْمَلَائِكَةَ بِالرُّوحِ مِنْ أَمْرِهِ عَلَىٰ مَن يَشَاءُ "
                     u"مِنْ عِبَادِهِ أَنْ أَنذِرُوا أَنَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاتَّقُونِ")
         self.assertEqual(ar.strip_quranic_marks(text), expected)
+
+    def test_strip_quranic_marks_standalone_signs(self):
+        """Test strip_quranic_marks removes a sign written as a word with one space"""
+        cases = [
+            (u"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",   # waqf sign
+             u"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا"),
+            (u"كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩",                       # sajdah sign
+             u"كَلَّا لَا تُطِعْهُ وَاسْجُدْ وَاقْتَرِب"),
+            (u"۞ وَٱلْعَصْرِ", u"وَالْعَصْرِ"),                                 # at the start of a line
+        ]
+        for text, expected in cases:
+            self.assertEqual(ar.strip_quranic_marks(text), expected)
         
     def test_waznlike(self):
         """Test if wazn like?"""

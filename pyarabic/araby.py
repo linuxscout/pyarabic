@@ -343,7 +343,13 @@ DIACRITICS = [unichr(x) for x in range(0x0600, 0x06ff) if unicodedata.category(u
 # Quranic marks: honorific signs, Maddah above, waqf signs and small high
 # letters, small Waw and Yeh, end of ayah, rub el hizb and sajdah signs,
 # and the Quranic marks of Arabic Extended-A
-QURANIC_MARKS_PATTERN = re.compile(r"[\u0610-\u061A\u0653\u06D6-\u06ED\u08D3-\u08FF]")
+QURANIC_MARKS = r"[\u0610-\u061A\u0653\u06D6-\u06ED\u08D3-\u08FF]"
+# A mark written as a separate word, as waqf signs are in Tanzil text, is
+# removed with one space: the space after it at the start of a line, the
+# space before it elsewhere.
+QURANIC_MARKS_PATTERN = re.compile(r"^%s+(?: |$)| %s+(?= |$)|%s"
+                                   % (QURANIC_MARKS, QURANIC_MARKS, QURANIC_MARKS),
+                                   re.MULTILINE)
 # Alef with Madda used as a prolongation (madd) sign in Uthmani text:
 # before a Hamza, or at the end of a word
 MADD_ALEF_PATTERN = re.compile(r"%s(?=[%s]|[^\u0621-\u064A]|$)"
@@ -869,6 +875,8 @@ def strip_quranic_marks(text):
           at the end of a word, becomes Alef: يَشَآءُ -> يَشَاءُ
         - Sukun on Alef (silent Alef) is removed: اْ -> ا
     The Small Alef alone is kept, as in عَلَىٰ.
+    A mark written as a separate word, such as a waqf sign, is removed
+    with the space before it.
     Small Waw and small Yeh are removed even where the standard spelling
     writes a full letter: دَاوُۥدَ gives دَاوُدَ, not داوود.
 
@@ -876,6 +884,9 @@ def strip_quranic_marks(text):
         >>> text = u"وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"
         >>> strip_quranic_marks(text)
         وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ
+        >>> text = u"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا"
+        >>> strip_quranic_marks(text)
+        فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا
 
     @param text: arabic text.
     @type text: unicode.
