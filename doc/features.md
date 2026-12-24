@@ -69,6 +69,17 @@ Strip Quranic marks, and convert Uthmani spelling marks (Alef Wasla, Madda) into
 >>> strip_quranic_marks(text)
 فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا
 ```
+
+* حذف الزخرفة المضافة إلى الحروف كما في الأسماء المزخرفة
+
+Strip decoration added to Arabic letters (Heh Goal used as a fake tatweel, combining marks, harakat, tatweel).
+
+```python
+>>> from pyarabic.araby import strip_decoration
+>>> text = u"الہلہغہة ال͠ع͠رب͠ي͠ة"
+>>> strip_decoration(text)
+اللغة العربية
+```
  * اختزال التشكيل 
 Reduce the Tashkeel, by deleting evident cases.
 
