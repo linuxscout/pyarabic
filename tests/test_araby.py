@@ -26,6 +26,23 @@ class ArabyTestCase(unittest.TestCase):
         word_nm = u'العربيّة'
         self.assertEqual(ar.strip_harakat(word), word_nm)
         self.assertNotEqual(ar.strip_harakat(word), word)
+
+    def test_strip_quranic_marks(self):
+        """Test strip_quranic_marks removes Quranic marks and keeps harakat"""
+        self.assertEqual(ar.strip_quranic_marks(u"أَمْرِهِۦ"), u"أَمْرِهِ")        # small Yeh
+        self.assertEqual(ar.strip_quranic_marks(u"أَنَّهُۥ"), u"أَنَّهُ")          # small Waw
+        self.assertEqual(ar.strip_quranic_marks(u"عِبَادِهِۦٓ"), u"عِبَادِهِ")    # Maddah above
+        self.assertEqual(ar.strip_quranic_marks(u"أَنَا۠"), u"أَنَا")            # small high zero
+        self.assertEqual(ar.strip_quranic_marks(u"لِلَّهِ۝۞۩"), u"لِلَّهِ")       # ayah, hizb, sajdah
+
+    def test_strip_quranic_marks_keeps_standard_text(self):
+        """Test strip_quranic_marks does not change standard text"""
+        for text in [u"القرآن الكريم آية آمنوا",  # Alef Madda as a letter
+                     u"الْقُرْآنُ",
+                     u"عَلَىٰ هٰذا الرَّحْمٰنُ",     # Small Alef alone
+                     u"سألَ",
+                     u""]:
+            self.assertEqual(ar.strip_quranic_marks(text), text)
         
     def test_waznlike(self):
         """Test if wazn like?"""
