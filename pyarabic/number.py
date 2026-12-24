@@ -23,14 +23,14 @@ from __future__ import (
 )
 
 import math
-import sys
-from six import text_type as unicode
+# from six import text_type as unicode
 
 
 try:
     import araby
     import number_const as nbconst
     import named_const as nmconst
+    from numberhelper import ArNumberHelper
     import arabrepr
 
 except ImportError:
@@ -38,7 +38,7 @@ except ImportError:
     from . import number_const as nbconst
     from . import named_const as nmconst
     from . import arabrepr
-
+    from . import numberhelper
 # WAW_JOINER = u' و '
 WAW_JOINER = u' و'
 
@@ -61,6 +61,7 @@ class ArNumbers(object):
         self._feminine = gender
         self._individual = nbconst.INDIVIDUALS
         self.complications = nbconst.COMPLICATIONS
+        self.nbhelper = numberhelper.ArNumbersHelper()
 
     def set_feminine(self, value=2):
         """
@@ -151,11 +152,14 @@ class ArNumbers(object):
                 output_charset = main.getOutputCharset()
             string = main.coreConvert(string, 'utf-8', output_charset)
         return string
-    def _get_thausands_multiples_words(self, order, inflection, number):
+    def _get_thausands_multiples_words(self, order, inflection, number_tag):
+    # def _get_thausands_multiples_words(self, order, tags={}):
         """
         Get the thausands word accroding to order and inflection mark, and number.
         """
-        if number == 1:
+        # inflection = tags.get('inflection', "")
+        # number_tag = tags.get('number_tag', 1)
+        if number_tag == 1:
             if inflection == "مرفوع":
                 index = 4
             elif inflection == "منصوب":
@@ -164,7 +168,7 @@ class ArNumbers(object):
                 index = 4
             else:
                 index = 4
-        elif number == 2:
+        elif number_tag == 2:
             if inflection == "مرفوع":
                 index = 1
             elif inflection == "منصوب":
@@ -173,7 +177,7 @@ class ArNumbers(object):
                 index = 2
             else:
                 index = 1
-        elif number == 3:
+        elif number_tag == 3:
             if inflection == "مرفوع":
                 index = 3
             elif inflection == "منصوب":
@@ -270,7 +274,12 @@ class ArNumbers(object):
         else:
             tmp_number = number
 
-        if complement and tmp_number == number == 1 :
+        if tmp_number == number == 1 :
+            if complement:
+                items.append( "<EMPTY>")
+            else:
+                items.append(self._individual["one"][gender][inflection])
+        elif not complement and tmp_number ==  number == 1:
             items.append( "<EMPTY>")
         elif complement and  tmp_number ==  number == 2:
             items.append( "<EMPTY>")
@@ -953,10 +962,7 @@ if __name__ == '__main__':
         print(zip(tag_list, word_list))
         print('tashkeel')
         tashkeel = u" ".join(pre_tashkeel_number(word_list))
-        if sys.version_info < (3, 0):
-            print(tashkeel.encode('utf8'))
-        else:
-            print(tashkeel)
+        print(tashkeel)
         print(u'\t'.join(nb_phrases))
         print("detect number word")
         print(arabrepr.arepr(detect_number_words(txt)))
