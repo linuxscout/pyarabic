@@ -306,6 +306,19 @@ class NumberTestCase(unittest.TestCase):
         self.assertEqual(nb.number2text("125..5"), u"صفر")
         self.assertEqual(nb.number2ordinal(125), u"المئة والخامس والعشرون")
 
+    def test_text2number_reads_int2str(self):
+        numbers = (200000, 200000000, 11000000, 25000000, 11000000000,
+                   11000000000000, 2000000000000)
+        for feminine in (1, 2):
+            for case in (1, 2):
+                an = nb.ArNumbers()
+                an.set_feminine(feminine)
+                an.set_format(case)
+                for number in numbers + tuple(range(1, 23)):
+                    words = an.int2str(str(number))
+                    with self.subTest(words=words):
+                        self.assertEqual(nb.text2number(words), number)
+
     def test_get_word_value(self):
         an = nb.ArNumbers()
         self.assertEqual(an.get_word_value('عشرون'), 20)
