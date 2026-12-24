@@ -354,6 +354,9 @@ QURANIC_MARKS_PATTERN = re.compile(r"^%s+(?: |$)| %s+(?= |$)|%s"
 # before a Hamza, or at the end of a word
 MADD_ALEF_PATTERN = re.compile(r"%s(?=[%s]|[^\u0621-\u064A]|$)"
                                % (ALEF_MADDA, "".join(HAMZAT)))
+# Tatweel used in Uthmani text only to carry a Small Alef, a small Waw or a
+# small Yeh
+TATWEEL_CARRIER_PATTERN = re.compile(r"%s(?=[\u0670\u06E5-\u06E7])" % TATWEEL)
 
 ################################################
 # { is letter functions
@@ -874,6 +877,8 @@ def strip_quranic_marks(text):
         - Alef with Madda used as a prolongation sign, before a Hamza or
           at the end of a word, becomes Alef: يَشَآءُ -> يَشَاءُ
         - Sukun on Alef (silent Alef) is removed: اْ -> ا
+        - Tatweel that only carries a Small Alef or a small letter is
+          removed: الْعَـٰلَمِينَ -> الْعَٰلَمِينَ
     The Small Alef alone is kept, as in عَلَىٰ.
     A mark written as a separate word, such as a waqf sign, is removed
     with the space before it.
@@ -896,6 +901,7 @@ def strip_quranic_marks(text):
     if not text:
         return text
     text = text.replace(ALEF_WASLA, ALEF)
+    text = TATWEEL_CARRIER_PATTERN.sub('', text)
     text = text.replace(SMALL_ALEF + MADDA_ABOVE, ALEF)
     text = QURANIC_MARKS_PATTERN.sub('', text)
     text = MADD_ALEF_PATTERN.sub(ALEF, text)
