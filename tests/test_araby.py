@@ -80,6 +80,19 @@ class ArabyTestCase(unittest.TestCase):
         ]
         for text, expected in cases:
             self.assertEqual(ar.strip_quranic_marks(text), expected)
+
+    def test_strip_quranic_marks_tatweel_carrier(self):
+        """Test strip_quranic_marks removes a tatweel that carries a Small Alef or a small letter"""
+        cases = [
+            (u"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ", u"الْحَمْدُ لِلَّهِ رَبِّ الْعَٰلَمِينَ"),   # Small Alef
+            (u"وَٱلصَّـٰٓفَّـٰتِ صَفًّا", u"وَالصَّافَّٰتِ صَفًّا"),                    # Small Alef with Maddah
+            (u"ٱلنَّبِيِّـۧنَ", u"النَّبِيِّنَ"),                                    # small high Yeh
+        ]
+        for text, expected in cases:
+            self.assertEqual(ar.strip_quranic_marks(text), expected)
+        for text in [u"شَيْـًٔا",           # tatweel carrying a Hamza
+                     u"الـلـغـة"]:          # tatweel in standard text
+            self.assertEqual(ar.strip_quranic_marks(text), text)
         
     def test_waznlike(self):
         """Test if wazn like?"""
