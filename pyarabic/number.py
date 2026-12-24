@@ -152,37 +152,37 @@ class ArNumbers(object):
                 output_charset = main.getOutputCharset()
             string = main.coreConvert(string, 'utf-8', output_charset)
         return string
-    def _get_thausands_multiples_words(self, order, inflection, number_tag):
+    def _get_thausands_multiples_words(self, order, tags={}):
     # def _get_thausands_multiples_words(self, order, tags={}):
         """
         Get the thausands word accroding to order and inflection mark, and number.
         """
-        # inflection = tags.get('inflection', "")
-        # number_tag = tags.get('number_tag', 1)
+        inflection = tags.get('inflection', "")
+        number_tag = tags.get('number_tag', 1)
         if number_tag == 1:
-            if inflection == "مرفوع":
+            if inflection == nbconst.InflectionTag.MARFOU3:
                 index = 4
-            elif inflection == "منصوب":
+            elif inflection == nbconst.InflectionTag.MANSOUB:
                 index = 5
-            elif inflection == "مجرور":
+            elif inflection == nbconst.InflectionTag.MAJROUR:
                 index = 4
             else:
                 index = 4
         elif number_tag == 2:
-            if inflection == "مرفوع":
+            if inflection == nbconst.InflectionTag.MARFOU3:
                 index = 1
-            elif inflection == "منصوب":
+            elif inflection == nbconst.InflectionTag.MANSOUB:
                 index = 2
             elif inflection == "مجرور":
                 index = 2
             else:
                 index = 1
         elif number_tag == 3:
-            if inflection == "مرفوع":
+            if inflection == nbconst.InflectionTag.MARFOU3:
                 index = 3
-            elif inflection == "منصوب":
+            elif inflection == nbconst.InflectionTag.MANSOUB:
                 index = 3
-            elif inflection == "مجرور":
+            elif inflection == nbconst.InflectionTag.MAJROUR:
                 index = 3
             else:
                 index = 5
@@ -225,9 +225,9 @@ class ArNumbers(object):
                 complement_tags = self._prepare_complement_tags(number, gender, inflection, complement)
                 if text:
                     if i != 0:
-                        inflect_tag =  complement_tags.get("inflection","مرفوع")
-                        number_tag =  complement_tags.get("number",1)
-                        thausands_word = self._get_thausands_multiples_words(i, inflect_tag, number_tag)
+                        # inflect_tag =  complement_tags.get("inflection","مرفوع")
+                        # number_tag =  complement_tags.get("number",1)
+                        thausands_word = self._get_thausands_multiples_words(i, complement_tags)
                         if text == "<EMPTY>":
                             text = thausands_word
                         else:
@@ -310,17 +310,17 @@ class ArNumbers(object):
     def _prepare_complement_tags(self, number, gender=1, inflection=1, complement=False):
         # prepare complement tags
         complement_tags = {"inflection":"",
-                           "number":"",
+                           "number_tag":"",
                            "gender":"",}
         if complement:
             # number
             if number == 2:
-                complement_tags["number"] = 2
+                complement_tags["number_tag"] = nbconst.NumberTag.DUAL
             elif 3 <= number%100 <= 10:
-                complement_tags["number"] = 3
+                complement_tags["number_tag"] = nbconst.NumberTag.PLURAL
                 # text += u' ' + self.complications[i][3]
             else:
-                complement_tags["number"] = 1
+                complement_tags["number_tag"] = nbconst.NumberTag.SINGULAR
 
             # inflection
             if number == 1:
