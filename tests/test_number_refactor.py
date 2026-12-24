@@ -3,6 +3,7 @@
 import unittest
 import pyarabic.number as nb
 import pyarabic.number_const as nbconst
+from pyarabic.number_const import GenderTag, InflectionTag
 from itertools import product
 from pyarabic.numberhelper import ArNumbersHelper
 
@@ -25,10 +26,10 @@ class NumberTestCase(unittest.TestCase):
 
     def compare(self,gender, number, words, tags={}, expected_match=True):
         converter = self.feminine if gender == 'feminine'else self.masculine
-        inflection = tags.get('inflection',nbconst.MARFOU3)
-        if inflection == nbconst.MARFOU3:
+        inflection = tags.get('inflection',InflectionTag.MARFOU3)
+        if inflection == InflectionTag.MARFOU3:
             inflection = 1
-        elif inflection == nbconst.MANSOUB:
+        elif inflection == InflectionTag.MANSOUB:
             inflection = 2
         else:
             inflection = 3
@@ -47,8 +48,8 @@ class NumberTestCase(unittest.TestCase):
                     self.compare(gender, number,words, group, expected)
     def test_get_word_by_tags(self):
         numbers = list(range(0,10))
-        genders = [ nbconst.MASCULINE,nbconst.FEMININE]
-        inflections = [nbconst.MARFOU3, nbconst.MANSOUB, nbconst.MAJROUR]
+        genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
+        inflections = [InflectionTag.MARFOU3, InflectionTag.MANSOUB, InflectionTag.MAJROUR]
         attacheds = [True, False]
         vocalizeds = [True, False]
         combinitions = list(product(numbers, genders, inflections, attacheds, vocalizeds))
@@ -63,9 +64,9 @@ class NumberTestCase(unittest.TestCase):
         only unovcalized and not attached
         """
         numbers = list(range(0,10))
-        genders = [ nbconst.MASCULINE,nbconst.FEMININE]
-        # inflections = [nbconst.MARFOU3, nbconst.MANSOUB, nbconst.MAJROUR]
-        inflections = [nbconst.MARFOU3]
+        genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
+        # inflections = [InflectionTag.MARFOU3, InflectionTag.MANSOUB, InflectionTag.MAJROUR]
+        inflections = [InflectionTag.MARFOU3]
         attacheds = [False]
         vocalizeds = [False]
         combinitions = list(product(numbers, genders, inflections, attacheds, vocalizeds))
@@ -84,7 +85,7 @@ class NumberTestCase(unittest.TestCase):
                     "inflection":inflection,
                     "group":"units"}
             if 3<= number<= 9:
-                gender = nbconst.FEMININE if gender == nbconst.MASCULINE else nbconst.MASCULINE
+                gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
 
             with self.subTest(gender=gender,
                               number=number):
@@ -97,9 +98,9 @@ class NumberTestCase(unittest.TestCase):
         only unovcalized and not attached
         """
         numbers = list(range(0,10))
-        genders = [ nbconst.MASCULINE,nbconst.FEMININE]
-        # inflections = [nbconst.MARFOU3, nbconst.MANSOUB, nbconst.MAJROUR]
-        inflections = [nbconst.MANSOUB]
+        genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
+        # inflections = [InflectionTag.MARFOU3, InflectionTag.MANSOUB, InflectionTag.MAJROUR]
+        inflections = [InflectionTag.MANSOUB]
         attacheds = [False]
         vocalizeds = [False]
         combinitions = list(product(numbers, genders, inflections, attacheds, vocalizeds))
@@ -117,7 +118,7 @@ class NumberTestCase(unittest.TestCase):
                     "attached":attached,
                     "inflection":inflection}
             if 3<= number<= 9:
-                gender = nbconst.FEMININE if gender == nbconst.MASCULINE else nbconst.MASCULINE
+                gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
 
             with self.subTest(gender=gender,
                               number=number):
@@ -130,9 +131,9 @@ class NumberTestCase(unittest.TestCase):
         only unovcalized and not attached
         """
         numbers = list(range(0,10))
-        genders = [ nbconst.MASCULINE,nbconst.FEMININE]
-        # inflections = [nbconst.MARFOU3, nbconst.MANSOUB, nbconst.MAJROUR]
-        inflections = [nbconst.MAJROUR]
+        genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
+        # inflections = [InflectionTag.MARFOU3, InflectionTag.MANSOUB, InflectionTag.MAJROUR]
+        inflections = [InflectionTag.MAJROUR]
         attacheds = [False]
         vocalizeds = [False]
         combinitions = list(product(numbers, genders, inflections, attacheds, vocalizeds))
@@ -150,7 +151,7 @@ class NumberTestCase(unittest.TestCase):
                     "attached":attached,
                     "inflection":inflection}
             if 3<= number<= 9:
-                gender = nbconst.FEMININE if gender == nbconst.MASCULINE else nbconst.MASCULINE
+                gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
 
             with self.subTest(gender=gender,
                               number=number):
@@ -159,8 +160,8 @@ class NumberTestCase(unittest.TestCase):
 
     def test_get_tens_word_by_tags(self):
         numbers = [x*10 for x in range(1,10)]
-        genders = [ nbconst.MASCULINE,nbconst.FEMININE]
-        inflections = [nbconst.MARFOU3, nbconst.MANSOUB, nbconst.MAJROUR]
+        genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
+        inflections = [InflectionTag.MARFOU3, InflectionTag.MANSOUB, InflectionTag.MAJROUR]
         attacheds = [True, False]
         vocalizeds = [True, False]
         combinitions = list(product(numbers, genders, inflections, attacheds, vocalizeds))
@@ -176,8 +177,8 @@ class NumberTestCase(unittest.TestCase):
         only unovcalized and not attached
         """
         numbers = [x*10 for x in range(1,10)]
-        genders = [ nbconst.MASCULINE,nbconst.FEMININE]
-        inflections = [nbconst.MARFOU3]
+        genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
+        inflections = [InflectionTag.MARFOU3]
         attacheds = [False]
         vocalizeds = [False]
         combinitions = list(product(numbers, genders, inflections, attacheds, vocalizeds))
@@ -191,7 +192,7 @@ class NumberTestCase(unittest.TestCase):
             word = self.numberhlpr._get_tens_word_by_tags(number, gender, inflection, attached, vocalized)
             expected = True
             if number == 10:
-                gender = nbconst.FEMININE if gender == nbconst.MASCULINE else nbconst.MASCULINE
+                gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
             tags = {"vocalized":vocalized,
                     "attached":attached,
                     "inflection":inflection}
@@ -201,8 +202,8 @@ class NumberTestCase(unittest.TestCase):
             # print(combination, word)
     def test_get_hundreds_word_by_tags(self):
         numbers = [x*100 for x in range(1,10)]
-        genders = [ nbconst.MASCULINE,nbconst.FEMININE]
-        inflections = [nbconst.MARFOU3, nbconst.MANSOUB, nbconst.MAJROUR]
+        genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
+        inflections = [InflectionTag.MARFOU3, InflectionTag.MANSOUB, InflectionTag.MAJROUR]
         attacheds = [True, False]
         vocalizeds = [True, False]
         combinitions = list(product(numbers, genders, inflections, attacheds, vocalizeds))
@@ -219,8 +220,8 @@ class NumberTestCase(unittest.TestCase):
         only unovcalized and not attached
         """
         numbers = [x*100 for x in range(1,10)]
-        genders = [ nbconst.MASCULINE,nbconst.FEMININE]
-        inflections = [nbconst.MARFOU3]
+        genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
+        inflections = [InflectionTag.MARFOU3]
         attacheds = [False]
         vocalizeds = [False]
         combinitions = list(product(numbers, genders, inflections, attacheds, vocalizeds))
@@ -234,7 +235,7 @@ class NumberTestCase(unittest.TestCase):
             word = self.numberhlpr._get_hundreds_word_by_tags(number, gender, inflection, attached, vocalized)
             expected = True
             # if number == 10:
-            #     gender = nbconst.FEMININE if gender == nbconst.MASCULINE else nbconst.MASCULINE
+            #     gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
             tags = {"vocalized":vocalized,
                     "attached":attached,
                     "inflection":inflection}
@@ -244,8 +245,8 @@ class NumberTestCase(unittest.TestCase):
 
     def test_get_thausands_word_by_tags(self):
         numbers = [1000**x for x in range(1,5)]
-        genders = [ nbconst.MASCULINE,nbconst.FEMININE]
-        inflections = [nbconst.MARFOU3, nbconst.MANSOUB, nbconst.MAJROUR]
+        genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
+        inflections = [InflectionTag.MARFOU3, InflectionTag.MANSOUB, InflectionTag.MAJROUR]
         attacheds = [True, False]
         vocalizeds = [True, False]
         number_tags = [1, 2,3]
@@ -264,8 +265,8 @@ class NumberTestCase(unittest.TestCase):
         only unovcalized and not attached
         """
         numbers = [1000**x for x in range(1,5)]
-        genders = [ nbconst.MASCULINE,nbconst.FEMININE]
-        inflections = [nbconst.MARFOU3]
+        genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
+        inflections = [InflectionTag.MARFOU3]
         attacheds = [False]
         vocalizeds = [False]
         number_tags = [1, 2,3]
@@ -280,7 +281,7 @@ class NumberTestCase(unittest.TestCase):
             word = self.numberhlpr._get_thausands_multiples_word_by_tags(number, gender, inflection, attached, vocalized, number_tag)
             expected = True
             # if number == 10:
-            #     gender = nbconst.FEMININE if gender == nbconst.MASCULINE else nbconst.MASCULINE
+            #     gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
             tags = {"vocalized":vocalized,
                     "attached":attached,
                     "inflection":inflection}
