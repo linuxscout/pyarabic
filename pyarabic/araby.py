@@ -860,6 +860,7 @@ def strip_quranic_marks(text):
           letters, small Waw and small Yeh, end of ayah, rub el hizb and
           sajdah signs.
         - Alef Wasla becomes Alef: ٱ -> ا
+        - Small Alef with Maddah becomes Alef: ٰٓ -> ا
     The Small Alef alone is kept, as in عَلَىٰ.
     Small Waw and small Yeh are removed even where the standard spelling
     writes a full letter: دَاوُۥدَ gives دَاوُدَ, not داوود.
@@ -877,6 +878,7 @@ def strip_quranic_marks(text):
     if not text:
         return text
     text = text.replace(ALEF_WASLA, ALEF)
+    text = text.replace(SMALL_ALEF + MADDA_ABOVE, ALEF)
     text = QURANIC_MARKS_PATTERN.sub('', text)
     return text
 
