@@ -404,10 +404,20 @@ EMOJI_CHARS = (r"\u231A\u231B\u23E9-\u23EC\u23F0\u23F3\u25FD\u25FE"
                r"\U0001F90C-\U0001F93A\U0001F93C-\U0001F945"
                r"\U0001F947-\U0001F9FF\U0001FA58-\U0001FA5F"
                r"\U0001FA6E-\U0001FAFF\U0001FC00-\U0001FFFD")
+# Extended_Pictographic characters that are text by default and outside the
+# symbol blocks (copyright, trade mark, arrows, media buttons...): they are
+# emoji only when followed by the variation selector U+FE0F.
+EMOJI_TEXT_SYMBOLS = (r"\u00A9\u00AE\u203C\u2049\u2122\u2139\u2194-\u2199"
+                      r"\u21A9\u21AA\u2328\u23CF\u23ED-\u23EF\u23F1\u23F2"
+                      r"\u23F8-\u23FA\u24C2\u25AA\u25AB\u25B6\u25C0"
+                      r"\u25FB\u25FC\u2934\u2935\u3030\u303D\u3297\u3299")
 EMOJI_MODIFIERS = r"\uFE0E\uFE0F\U0001F3FB-\U0001F3FF\U000E0020-\U000E007F"
-# An emoji with its modifiers, and the emoji joined to it by zero width joiners
-EMOJI_SEQUENCE = (r"[%s][%s]*(?:\u200D[%s][%s]*)*\u200D?"
-                  % (EMOJI_CHARS, EMOJI_MODIFIERS, EMOJI_CHARS, EMOJI_MODIFIERS))
+# One emoji: a keycap, a text symbol with U+FE0F, or an emoji with its
+# modifiers. In a zero width joiner sequence, a text symbol needs no U+FE0F.
+EMOJI_UNIT = (r"(?:[#*0-9]\uFE0F?\u20E3|[%s]\uFE0F|[%s][%s]*)"
+              % (EMOJI_TEXT_SYMBOLS, EMOJI_CHARS, EMOJI_MODIFIERS))
+EMOJI_SEQUENCE = (r"%s(?:\u200D(?:%s|[%s][%s]*))*\u200D?"
+                  % (EMOJI_UNIT, EMOJI_UNIT, EMOJI_TEXT_SYMBOLS, EMOJI_MODIFIERS))
 EMOJI_PATTERN = re.compile(EMOJI_SEQUENCE)
 
 ################################################
@@ -990,7 +1000,10 @@ def strip_decoration(text):
 
 def strip_emoji(text):
     """Strip emoji from a text: single emoji, emoji with a skin tone,
-    joined sequences such as families, and flags.
+    joined sequences such as families, flags and keycaps.
+    Symbols that are text by default, such as the copyright sign and
+    arrows, are removed only when they are shown as emoji (followed by
+    U+FE0F).
     Other symbols, such as ★ ✓ ➤ ❶, are kept.
 
     Example:
