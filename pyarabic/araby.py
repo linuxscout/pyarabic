@@ -418,7 +418,10 @@ EMOJI_UNIT = (r"(?:[#*0-9]\uFE0F?\u20E3|[%s]\uFE0F|[%s][%s]*)"
               % (EMOJI_TEXT_SYMBOLS, EMOJI_CHARS, EMOJI_MODIFIERS))
 EMOJI_SEQUENCE = (r"%s(?:\u200D(?:%s|[%s][%s]*))*\u200D?"
                   % (EMOJI_UNIT, EMOJI_UNIT, EMOJI_TEXT_SYMBOLS, EMOJI_MODIFIERS))
-EMOJI_PATTERN = re.compile(EMOJI_SEQUENCE)
+# An emoji is removed with one space: the space after it at the start of a
+# line, the space before it elsewhere.
+EMOJI_PATTERN = re.compile(r"^(?:%s)+ ?| ?%s" % (EMOJI_SEQUENCE, EMOJI_SEQUENCE),
+                           re.MULTILINE)
 
 ################################################
 # { is letter functions
@@ -1005,6 +1008,9 @@ def strip_emoji(text):
     arrows, are removed only when they are shown as emoji (followed by
     U+FE0F).
     Other symbols, such as ★ ✓ ➤ ❶, are kept.
+    An emoji is removed with the space that separated it from the text:
+    the space after it at the start of a line, the space before it
+    elsewhere.
 
     Example:
         >>> text = u"عائلة👨‍👩‍👧‍👦 ومهندس👩🏽‍💻"

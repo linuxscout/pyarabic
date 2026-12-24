@@ -146,6 +146,18 @@ class ArabyTestCase(unittest.TestCase):
         ]
         for text, expected in cases:
             self.assertEqual(ar.strip_emoji(text), expected)
+
+    def test_strip_emoji_spaces(self):
+        """Test strip_emoji removes the space that separated an emoji"""
+        cases = [
+            (u"مرحبا 🇧🇭🇸🇦", u"مرحبا"),
+            (u"عائلة 👨‍👩‍👧‍👦 ومهندس 👩🏽‍💻", u"عائلة ومهندس"),
+            (u"تنبيه #️⃣ وتأكيد 👍🏾✨", u"تنبيه وتأكيد"),
+            (u"👋 مرحبا", u"مرحبا"),                    # at the start of the text
+            (u"سطر أول 👋\n👋 سطر ثان", u"سطر أول\nسطر ثان"),
+        ]
+        for text, expected in cases:
+            self.assertEqual(ar.strip_emoji(text), expected)
         
     def test_waznlike(self):
         """Test if wazn like?"""
