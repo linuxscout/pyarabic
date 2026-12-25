@@ -158,12 +158,13 @@ class ArNumbers(object):
                 output_charset = main.getOutputCharset()
             string = main.coreConvert(string, 'utf-8', output_charset)
         return string
+
     def _get_thausands_multiples_words(self, order, tags={}):
         """
         Get the thausands word accroding to order and inflection mark, and number.
         """
         number = 1000**(order)
-        word = self.nbhelper._get_thausands_multiples_word_by_tags(number, tags, self.vocalized)
+        return self.nbhelper._get_thausands_multiples_word_by_tags(number, tags, self.vocalized)
         return word
         inflection = tags.get('inflection', "")
         number_tag = tags.get('number_tag', 1)
@@ -232,16 +233,25 @@ class ArNumbers(object):
                 complement = True if i!=0 else False
 
                 text = self._written_block_features(number, gender, inflection, complement)
-                complement_tags = self._prepare_complement_tags(number, gender, inflection, complement)
+                complement_tags, repeated_complement_tags = self._prepare_complement_tags(number, gender, inflection, complement)
                 if text:
                     if i != 0:
                         # inflect_tag =  complement_tags.get("inflection","مرفوع")
                         # number_tag =  complement_tags.get("number",1)
                         thausands_word = self._get_thausands_multiples_words(i, complement_tags)
+
                         if text == "<EMPTY>":
                             text = thausands_word
+                        elif text.endswith("<REPEAT>"):
+                            text = text.replace("و<REPEAT>", "")
+                            repeated_thausands_word = self._get_thausands_multiples_words(i, repeated_complement_tags)
+
+                            text += "" + WAW_JOINER.join([thausands_word, repeated_thausands_word])
+                            print("YYYY-", text, repeated_complement_tags)
                         else:
                             text += " " + thausands_word
+
+
                     items.append(text)
                 i -= 1
             string = WAW_JOINER.join(items)
@@ -272,11 +282,21 @@ class ArNumbers(object):
         @return: The Arabic idiom that spells inserted sub block
         @rtype: String
         """
-        items = []
         tags = {"gender": gender, "inflection": inflection,
                 # "attached": complement
                 }
         number = int(number)
+        # hundle special cases
+        if  number == 1 :
+            if complement:
+                return "<EMPTY>"
+            else:
+                 return self._get_numerical_word(number, tags)
+        elif complement and   number == 2:
+            return "<EMPTY>"
+
+        items = []
+
         if number > 99:
             if number == 200 and complement:
                 tags_200 = {"gender": gender, "inflection": inflection,
@@ -290,17 +310,21 @@ class ArNumbers(object):
         else:
             tmp_number = number
 
-        if tmp_number == number == 1 :
-            if complement:
-                items.append( "<EMPTY>")
-            else:
-                items.append(self._get_numerical_word(number, tags))
-        elif complement and  tmp_number ==  number == 2:
-            items.append( "<EMPTY>")
-
-        elif tmp_number==1:
+        # hundle part under hundred
+        if tmp_number==1:
             # same gender
-            items.append(self._get_numerical_word(tmp_number, tags))
+            if complement:
+                items.append( "<REPEAT>")
+            else:
+                items.append(self._get_numerical_word(tmp_number, tags))
+        # if tmp_number ==  1 :
+        #     if complement:
+        #         items.append( "<EMPTY>")
+        #     else:
+        #         items.append(self._get_numerical_word(tmp_number, tags))
+        elif complement and  tmp_number ==   2:
+            items.append( "<REPEAT>")
+
         elif tmp_number == 2:
             # same gender
             items.append(self._get_numerical_word(tmp_number, tags))
@@ -479,6 +503,7 @@ class ArNumbers(object):
         complement_tags = {"inflection":"",
                            "number_tag":"",
                            "gender":"",}
+        repeated_complement_tags = {}
         if complement:
             # number
             if number == 2:
@@ -489,19 +514,30 @@ class ArNumbers(object):
             else:
                 complement_tags["number_tag"] = nbconst.NumberTag.SINGULAR
 
+
             # inflection
             if number == 1:
                 complement_tags["inflection"] = "مرفوع" if inflection == 1 else "مجرور"
             elif number == 2:
                 # text = self.complications[i][inflection]
                 complement_tags["inflection"] = "مرفوع" if inflection == 1 else "منصوب"
-            elif 3 <= number%100 <= 10 or number in (100,200, 300, 400, 500, 600, 700, 800, 900):
+            elif 0 <= number%100 <= 10 or number in (100,200, 300, 400, 500, 600, 700, 800, 900):
                 complement_tags["inflection"] = "مجرور"
             # elif 20 <= number <= 99:
             #     complement_tags["inflection"] = "منصوب"
             else:
                 complement_tags["inflection"] = "منصوب"
-        return complement_tags
+
+            # for cases of one and two
+            if number >= 101:
+                if number%100 == 2:
+                    repeated_complement_tags["number_tag"] = nbconst.NumberTag.DUAL
+                    repeated_complement_tags["inflection"] = "مرفوع" if inflection == 1 else "منصوب"
+                elif number%100 == 1:
+                    repeated_complement_tags["number_tag"] = nbconst.NumberTag.SINGULAR
+                    repeated_complement_tags["inflection"] = "مرفوع" if inflection == 1 else "مجرور"
+
+        return complement_tags, repeated_complement_tags
 
     def _get_numerical_word_usign_table(self, number, tags={}, variant=False):
         """

@@ -28,14 +28,15 @@ class InflectionTag(StrEnum):
     MARFOU3 = "مرفوع"
     MANSOUB = "منصوب"
     MAJROUR = "مجرور"
+
 class GenderTag(StrEnum):
     FEMININE ="feminine"
     MASCULINE = "masculine"
-FEMININE ="feminine"
-MASCULINE = "masculine"
-MARFOU3 = "مرفوع"
-MANSOUB = "منصوب"
-MAJROUR = "مجرور"
+# FEMININE ="feminine"
+# MASCULINE = "masculine"
+# MARFOU3 = "مرفوع"
+# MANSOUB = "منصوب"
+# MAJROUR = "مجرور"
 
 THAOUSAND_MULTIPLE = ()
 NUMBER_TEN_MASCULIN_UNITS = (
