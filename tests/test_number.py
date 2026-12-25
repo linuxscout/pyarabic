@@ -358,7 +358,7 @@ class NumberTestCase(unittest.TestCase):
     def setUp(self):
         self.masculine = nb.ArNumbers()
         self.feminine = nb.ArNumbers()
-        self.feminine.set_feminine(2)
+        self.feminine.set_feminine()
         self.test_data = TestData_GROUPS
 
     def compare(self,gender, number, words, message=None, expected_match=True):

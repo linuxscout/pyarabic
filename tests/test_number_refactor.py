@@ -27,18 +27,19 @@ class NumberTestCase(unittest.TestCase):
     def compare(self,gender, number, words, tags={}, expected_match=True):
         converter = self.feminine if gender == 'feminine'else self.masculine
         inflection = tags.get('inflection',InflectionTag.MARFOU3)
-        if inflection == InflectionTag.MARFOU3:
-            inflection = 1
-        elif inflection == InflectionTag.MANSOUB:
-            inflection = 2
-        else:
-            inflection = 3
+        # if inflection == InflectionTag.MARFOU3:
+        #     inflection = 1
+        # elif inflection == InflectionTag.MANSOUB:
+        #     inflection = 2
+        # else:
+        #     inflection = 3
         converter.set_format(inflection)
 
         output = converter.int2str(number)
         self.assertEqual(output==words,expected_match,
                               f"{tags} -{gender}: {number} → {output!r}, expected {words!r}")
-
+    def reverse_gender(self, gender):
+        return GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
     def check_set(self, test_data_groups):
         for group in test_data_groups:
             test_data = test_data_groups[group]
@@ -95,7 +96,7 @@ class NumberTestCase(unittest.TestCase):
             expected = True
 
             if 3<= number<= 9:
-                gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
+                gender = self.reverse_gender(gender)
 
             with self.subTest(gender=gender,
                               number=number):
@@ -129,7 +130,7 @@ class NumberTestCase(unittest.TestCase):
             word = self.numberhlpr._get_unit_word_by_tags(number, tags, vocalized)
             expected = True
             if 3<= number<= 9:
-                gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
+                gender = self.reverse_gender(gender)
 
             with self.subTest(gender=gender,
                               number=number):
@@ -164,7 +165,7 @@ class NumberTestCase(unittest.TestCase):
             expected = True
 
             if 3<= number<= 9:
-                gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
+                gender = self.reverse_gender(gender)
 
             with self.subTest(gender=gender,
                               number=number):
@@ -209,7 +210,7 @@ class NumberTestCase(unittest.TestCase):
             word = self.numberhlpr._get_tens_word_by_tags(number, tags, vocalized)
             expected = True
             if number == 10:
-                gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
+                gender = self.reverse_gender(gender)
             tags = {"vocalized":vocalized,
                     "attached":attached,
                     "inflection":inflection}
@@ -256,7 +257,7 @@ class NumberTestCase(unittest.TestCase):
             word = self.numberhlpr._get_hundreds_word_by_tags(number, tags, vocalized)
             expected = True
             # if number == 10:
-            #     gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
+            #     gender = self.reverse_gender(gender)
             tags = {"vocalized":vocalized,
                     "attached":attached,
                     "inflection":inflection}
@@ -307,7 +308,7 @@ class NumberTestCase(unittest.TestCase):
             word = self.numberhlpr._get_thausands_multiples_word_by_tags(number, tags, vocalized)
             expected = True
             # if number == 10:
-            #     gender = GenderTag.FEMININE if gender == GenderTag.MASCULINE else GenderTag.MASCULINE
+            #     gender = self.reverse_gender(gender)
             tags = {"vocalized":vocalized,
                     "attached":attached,
                     "inflection":inflection}

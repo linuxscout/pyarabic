@@ -73,8 +73,11 @@ class ArNumbers(object):
     @property
     def _format(self):
         return self._inflection
+    @property
+    def _feminine(self):
+        return self._gender
 
-    def set_feminine(self, value=2):
+    def set_feminine(self, value=GENDER_FM):
         """
          Set feminine flag of the counted object
          @param value: value Counted object feminine (1 for masculine & 2 for feminine)
@@ -83,8 +86,16 @@ class ArNumbers(object):
          @rtype: boolean
          """
         self.set_gender(value)
-        # if value in (GENDER_FM, GENDER_ML):
-        #     self._feminine = value
+    def set_masculine(self):
+        """
+         Set feminine flag of the counted object
+         @param value: value Counted object feminine (1 for masculine & 2 for feminine)
+         @type value: integer
+         @return: True if success, or False if fail
+         @rtype: boolean
+         """
+        self.set_gender(GENDER_ML)
+
     def set_gender(self, value):
         """
          Set the gender flag of the counted object
@@ -95,6 +106,10 @@ class ArNumbers(object):
          """
         if value in (GENDER_FM, GENDER_ML):
             self._gender = value
+        elif value  == nbconst.GenderTag.MASCULINE:
+            self._inflection = GENDER_ML
+        elif value == nbconst.GenderTag.FEMININE:
+            self._inflection = GENDER_FM
 
     def set_format(self, value):
         """
@@ -167,6 +182,13 @@ class ArNumbers(object):
         """
         return self._inflection
 
+    def set_marfou3(self):
+        self._inflection = CASE_RF3
+    def set_mansoub(self):
+        self._inflection = CASE_NSB
+    def set_majrour(self):
+        self._inflection = CASE_JR
+
     def set_inflection(self, value):
         """
         Get the grammer position flag of counted object
@@ -175,6 +197,13 @@ class ArNumbers(object):
         """
         if value in (CASE_RF3, CASE_NSB, CASE_JR):
             self._inflection = value
+        elif value == nbconst.InflectionTag.MARFOU3:
+            self._inflection = CASE_RF3
+        elif value == nbconst.InflectionTag.MANSOUB:
+            self._inflection = CASE_NSB
+        elif value == nbconst.InflectionTag.MAJROUR:
+            self._inflection = CASE_JR
+
 
     def get_word_value(self, word):
         """
@@ -183,6 +212,26 @@ class ArNumbers(object):
         @rtype: integer
         """
         return nbconst.NUMBER_WORDS.get(word, 0)
+    def  map_inflection(self, num_code):
+        """
+        Convert inflection code
+        """
+        infl_map = {
+            CASE_RF3: nbconst.InflectionTag.MARFOU3,
+            CASE_NSB: nbconst.InflectionTag.MANSOUB,
+            CASE_JR: nbconst.InflectionTag.MAJROUR,
+        }
+        return infl_map.get(num_code,num_code)
+
+    def  map_gender(self, num_code):
+        """
+        Convert gender code
+        """
+        gender_map = {
+            GENDER_ML: nbconst.GenderTag.MASCULINE,
+            GENDER_FM: nbconst.GenderTag.FEMININE,
+        }
+        return gender_map.get(num_code,num_code)
 
     def int2str(self, number, output_charset=None, main=None):
         """
@@ -295,7 +344,7 @@ class ArNumbers(object):
         return word
 
 
-    def _written_block_features(self, number, gender=1, inflection=1, complement=False):
+    def _written_block_features(self, number, gender=GENDER_ML, inflection=CASE_RF3, complement=False):
         """
         Spell sub block number of three digits max in Arabic idiom
         @param number: number Sub block number of three digits max you want to spell in Arabic idiom
@@ -364,7 +413,7 @@ class ArNumbers(object):
                 tags_unit["gender"] = self.reverse(gender)
 
             nw_unit = self._get_numerical_word(unit, tags_unit)
-            tags_10 = {"gender": gender, "inflection": 2, "attached": True}
+            tags_10 = {"gender": gender, "inflection": CASE_NSB, "attached": True}
             nw_ten = self._get_numerical_word(ten, tags_10)
             items.append(nw_unit+ " "+nw_ten)
 
@@ -378,7 +427,7 @@ class ArNumbers(object):
                              "inflection": inflection,
                              "attached": False,
                              }
-                if unit == 1 and gender == 2:
+                if unit == 1 and gender == GENDER_FM:
                     tags_unit["variant"] = 1
                 if unit >= 3:
                     tags_unit["gender"] = self.reverse(gender)
@@ -398,21 +447,13 @@ class ArNumbers(object):
         """
         Get word value by tags
         """
-        gender = tags.get("gender", 1)
-        inflection = tags.get("inflection", 1)
+        gender = self.map_gender(tags.get("gender", GENDER_ML))
+        inflection = self.map_inflection(tags.get("inflection", CASE_RF3))
         attached = tags.get("attached", False)
         variant = tags.get("variant", False)
-        # tag to be used with helper
-        infl_map = {
-            1: nbconst.InflectionTag.MARFOU3,
-            2: nbconst.InflectionTag.MANSOUB,
-            3: nbconst.InflectionTag.MAJROUR,
-        }
 
-        infl = infl_map[inflection]
-
-        tags_new = {"gender": nbconst.GenderTag.FEMININE if gender == 2 else nbconst.GenderTag.MASCULINE,
-                    "inflection": infl,
+        tags_new = {"gender": gender,
+                    "inflection": inflection,
                     "attached": tags.get("attached", False),
         }
 
@@ -430,7 +471,7 @@ class ArNumbers(object):
                 nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
             return nword
 
-    def _prepare_complement_tags(self, number, gender=1, inflection=1, complement=False):
+    def _prepare_complement_tags(self, number, gender=GENDER_ML, inflection=CASE_RF3, complement=False):
         # prepare complement tags
         complement_tags = {"inflection":"",
                            "number_tag":"",
@@ -476,8 +517,8 @@ class ArNumbers(object):
         """
         Get word value by tags
         """
-        gender = tags.get("gender", 1)
-        inflection = tags.get("inflection", 1)
+        gender = tags.get("gender", GENDER_ML)
+        inflection = tags.get("inflection", CASE_RF3)
         attached = tags.get("attached", False)
 
         lookup_table = self._individual
