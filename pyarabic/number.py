@@ -59,7 +59,9 @@ class ArNumbers(object):
         self._type = type
         self._gender = gender
         self._feminine = gender
+        self.vocalized = False
         self._individual = nbconst.INDIVIDUALS
+        self._individual_variant = nbconst.INDIVIDUALS_VARIANT
         self.complications = nbconst.COMPLICATIONS
         self.nbhelper = numberhelper.ArNumbersHelper()
 
@@ -95,6 +97,10 @@ class ArNumbers(object):
         else:
             flag = False
         return flag
+    def enable_vocalization(self):
+        self.vocalized = True
+    def disabble_vocalization(self):
+        self.vocalized = False
 
     def get_feminine(self):
         """
@@ -153,12 +159,15 @@ class ArNumbers(object):
             string = main.coreConvert(string, 'utf-8', output_charset)
         return string
     def _get_thausands_multiples_words(self, order, tags={}):
-    # def _get_thausands_multiples_words(self, order, tags={}):
         """
         Get the thausands word accroding to order and inflection mark, and number.
         """
+        number = 1000**(order)
+        word = self.nbhelper._get_thausands_multiples_word_by_tags(number, tags, self.vocalized)
+        return word
         inflection = tags.get('inflection', "")
         number_tag = tags.get('number_tag', 1)
+
         if number_tag == 1:
             if inflection == nbconst.InflectionTag.MARFOU3:
                 index = 4
@@ -255,20 +264,34 @@ class ArNumbers(object):
         @rtype: String
         """
         items = []
-
+        tags = {"gender": gender, "inflection": inflection,
+                # "attached": complement
+                }
         number = int(number)
         if number > 99:
-            if number == 200:
-                if not complement:
-                    items.append(self._individual[200][inflection])
-                else:
-                    items.append(self._individual[200]["attached"][inflection])
+            if number == 200 and complement:
+                tags_200 = {"gender": gender, "inflection": inflection,
+                        "attached": complement
+                            }
+                items.append(self._get_numerical_word(200, tags_200))
+                # if not complement:
+                #     items.append(self._get_numerical_word(200, tags))
+                #     # items.append(self._individual[200][inflection])
+                # else:
+                #     tags_200 = {"gender": gender, "inflection": inflection,
+                # "attached": complement
+                # }
+                #     items.append(self._get_numerical_word(200, tags_200))
+                #     # items.append(self._individual[200]["attached"][inflection])
             else:
                 hundred = (number // 100) * 100
-                if hundred == 200:
-                    items.append(self._individual[hundred][inflection])
-                else:
-                    items.append(self._individual[hundred][inflection])
+                items.append(self._get_numerical_word(hundred, tags))
+                # if hundred == 200:
+                #     items.append(self._get_numerical_word(hundred, tags))
+                #     # items.append(self._individual[hundred][inflection])
+                # else:
+                #     items.append(self._get_numerical_word(hundred, tags))
+                #     # items.append(self._individual[hundred][inflection])
 
             tmp_number = number % 100
         else:
@@ -278,34 +301,65 @@ class ArNumbers(object):
             if complement:
                 items.append( "<EMPTY>")
             else:
-                items.append(self._individual["one"][gender][inflection])
+                # items.append(self._get_numerical_word(1, tags))
+                items.append(self._get_numerical_word(number, tags, variant=True))
+                # items.append(self._individual["one"][gender][inflection])
+
         elif not complement and tmp_number ==  number == 1:
             items.append( "<EMPTY>")
         elif complement and  tmp_number ==  number == 2:
             items.append( "<EMPTY>")
-        elif tmp_number == 12 or tmp_number == 2:
-            items.append(self._individual[tmp_number][gender][inflection])
-        elif tmp_number <= 10:
-            items.append(self._individual[int(tmp_number)][gender][inflection])
+        # elif tmp_number == 12 or tmp_number == 2:
+        #     items.append(self._get_numerical_word(tmp_number, tags))
+            # items.append(self._individual[tmp_number][gender][inflection])
+        # elif tmp_number <= 10:
+        #     items.append(self._get_numerical_word(tmp_number, tags))
+        #     # items.append(self._individual[int(tmp_number)][gender][inflection])
         elif tmp_number <= 19:
-            items.append(self._individual[int(tmp_number)][gender][inflection])
+            items.append(self._get_numerical_word(tmp_number, tags))
+            # items.append(self._individual[int(tmp_number)][gender][inflection])
         else:
             ones = tmp_number % 10
             tens = (tmp_number // 10) * 10
             tens = int(tens)
 
             if ones == 2:
-                items.append( \
-                        self._individual[ones][gender][inflection])
+                # nword = self._get_numerical_word(tmp_number, tags)
+                items.append(self._get_numerical_word(ones, tags))
+                # items.append( \
+                #         self._individual[ones][gender][inflection])
             elif ones > 0:
-                items.append(self._individual[ones][gender][inflection])
-            items.append(self._individual[tens][inflection])
+                items.append(self._get_numerical_word(ones, tags))
+                # items.append(self._individual[ones][gender][inflection])
+            items.append(self._get_numerical_word(tens, tags))
+            # items.append(self._individual[tens][inflection])
 
         if u'' in items:
             items.remove(u'')
         string_ = WAW_JOINER.join(items)
 
         return string_
+
+
+    def _get_numerical_word(self, number, tags={}, variant=False):
+        """
+        Get word value by tags
+        """
+        gender = tags.get("gender", 1)
+        inflection = tags.get("inflection", nbconst.InflectionTag.MARFOU3)
+        attached = tags.get("attached", False)
+        lookup_table = self._individual
+        if variant:
+            lookup_table = self._individual_variant
+
+        if number < 20:
+            word = lookup_table.get(number, {}).get(gender,{}).get(inflection,"<N/A>")
+        else:
+            if not attached:
+                word = lookup_table.get(number, {}).get(inflection, "<N/A>")
+            else:
+                word = lookup_table.get(number, {}).get("attached",{}).get(inflection, "<N/A>")
+        return word
 
     def _prepare_complement_tags(self, number, gender=1, inflection=1, complement=False):
         # prepare complement tags

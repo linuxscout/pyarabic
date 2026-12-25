@@ -543,13 +543,14 @@ INDIVIDUALS[0][2][1] = u''
 INDIVIDUALS[0][2][2] = u''
 INDIVIDUALS[0][2][3] = u''
 
-INDIVIDUALS["one"]={1:{},2:{}}
-INDIVIDUALS["one"][1][1] = u'واحد'
-INDIVIDUALS["one"][1][2] = u'واحدا'
-INDIVIDUALS["one"][1][3] = u'واحد'
-INDIVIDUALS["one"][2][1] = u'واحدة'
-INDIVIDUALS["one"][2][2] = u'واحدة'
-INDIVIDUALS["one"][2][3] = u'واحدة'
+INDIVIDUALS_VARIANT={}
+INDIVIDUALS_VARIANT[1]={1:{},2:{}}
+INDIVIDUALS_VARIANT[1][1][1] = u'واحد'
+INDIVIDUALS_VARIANT[1][1][2] = u'واحدا'
+INDIVIDUALS_VARIANT[1][1][3] = u'واحد'
+INDIVIDUALS_VARIANT[1][2][1] = u'واحدة'
+INDIVIDUALS_VARIANT[1][2][2] = u'واحدة'
+INDIVIDUALS_VARIANT[1][2][3] = u'واحدة'
 
 INDIVIDUALS[1][1][1] = u'واحد'
 INDIVIDUALS[1][1][2] = u'واحدا'
