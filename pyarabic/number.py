@@ -58,13 +58,14 @@ class ArNumbers(object):
     ##"""
     ##     * Loads initialize values
     ##"""
-    def __init__(self, gender=GENDER_ML, case=CASE_RF3, type="number"):
+    def __init__(self, gender=GENDER_ML, case=CASE_RF3, type="number", with_counted_noun = False):
         # self._format = case
         self._inflection = case
         self._type = type
         self._gender = gender
         # self._feminine = gender
         self.vocalized = False
+        self.with_counted_noun = with_counted_noun
         self._individual = nbconst.INDIVIDUALS
         self._individual_variant = nbconst.INDIVIDUALS_VARIANT
         self.complications = nbconst.COMPLICATIONS
@@ -129,6 +130,12 @@ class ArNumbers(object):
     def disabble_vocalization(self):
         self.vocalized = False
 
+    def has_counted_noun(self):
+        return self.with_counted_noun
+    def enable_counted_noun(self):
+        self.with_counted_noun = True
+    def disabble_counted_noun(self):
+        self.with_counted_noun = False
     def get_feminine(self):
         """
         Get the feminine flag of counted object
@@ -300,9 +307,9 @@ class ArNumbers(object):
             i = blocks_num
             while i >= 0:  # (i = blocks_num i > = 0 i--):
                 number = math.floor(int(blocks[i]))
-                gender = 1 if i!=0 else self.get_feminine()
-                inflection = self._format
-                complement = True if i!=0 else False
+                gender = 1 if i!=0 else self.get_gender()
+                inflection = self.get_inflection()
+                complement = True if i!=0 else self.has_counted_noun()
 
                 text = self._written_block_features(number, gender, inflection, complement)
                 complement_tags, repeated_complement_tags = self._prepare_complement_tags(number, gender, inflection, complement)
