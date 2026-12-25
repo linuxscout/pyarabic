@@ -13,7 +13,7 @@ class ArNumbersHelper:
         inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
         attached = tags.get("attached", False)
         stems = {
-            0: {"vocalized": "صِفْر", "unvocalized": "صفر"},
+            # 0: {"vocalized": "صِفْر", "unvocalized": "صفر"},
             1: {"vocalized": "وَاحِد", "unvocalized": "واحد"},
             2: {"vocalized": "اِثْن", "unvocalized": "اثن"},
             3: {"vocalized": "ثَلاث", "unvocalized": "ثلاث"},
@@ -139,7 +139,7 @@ class ArNumbersHelper:
         """
         Get word value by tag
         """
-        gender = tags.get("gender",1)
+        # gender = tags.get("gender",1)
         inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
         attached = tags.get("attached", False)
         stems = {

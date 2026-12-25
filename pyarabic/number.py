@@ -346,8 +346,45 @@ class ArNumbers(object):
         Get word value by tags
         """
         gender = tags.get("gender", 1)
-        inflection = tags.get("inflection", nbconst.InflectionTag.MARFOU3)
+        inflection = tags.get("inflection", 1)
         attached = tags.get("attached", False)
+        # tag to be used with helper
+        infl_map = {
+            1: nbconst.InflectionTag.MARFOU3,
+            2: nbconst.InflectionTag.MANSOUB,
+            3: nbconst.InflectionTag.MAJROUR,
+        }
+
+        infl = infl_map[inflection]
+
+        tags_new = {"gender": nbconst.GenderTag.FEMININE if gender == 2 else nbconst.GenderTag.MASCULINE,
+                    "inflection": infl,
+                    "attached": tags.get("attached", False),
+        }
+
+        if number >= 100:
+            nword = self.nbhelper._get_hundreds_word_by_tags(number, tags_new, self.vocalized)
+            print("***X", number,"'",nword,"'", tags_new )
+            return nword
+        elif number >= 20:
+            nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, self.vocalized)
+            print("***Tens ", number,"'",nword,"'", tags_new )
+            return nword
+        elif number == 10:
+            tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
+            nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, self.vocalized)
+            print("***Tens ", number,"'",nword,"'", tags_new )
+            return nword
+        elif number < 10:
+            # inverse gender
+            if number not in (1,2):
+                tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
+            nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
+            print("***Units ", number,"'",nword,"'", tags_new )
+            return nword
+
+
+
         lookup_table = self._individual
         if variant:
             lookup_table = self._individual_variant
