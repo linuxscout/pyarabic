@@ -370,6 +370,15 @@ class ArNumbers(object):
             nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, self.vocalized)
             print("***Tens ", number,"'",nword,"'", tags_new )
             return nword
+        elif 11<=number <=19:
+            ten = 10
+            tags_new["attached"] = True
+            nword2 = self.nbhelper._get_tens_word_by_tags(ten, tags_new, self.vocalized)
+            unit = number % 10
+            if unit not in (1,2):
+                tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
+            nword1 = self.nbhelper._get_unit_word_by_tags(unit, tags_new, self.vocalized)
+            return nword1 + " " +nword2
         elif number == 10:
             tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
             nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, self.vocalized)
