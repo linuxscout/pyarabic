@@ -17,7 +17,26 @@ try:
 except:
     from . import araby
     from . import normalize
-   
+from enum import IntEnum, StrEnum
+
+class NumberTag(IntEnum):
+    SINGULAR = 1
+    DUAL = 2
+    PLURAL = 3
+
+class InflectionTag(StrEnum):
+    MARFOU3 = "مرفوع"
+    MANSOUB = "منصوب"
+    MAJROUR = "مجرور"
+
+class GenderTag(StrEnum):
+    FEMININE ="feminine"
+    MASCULINE = "masculine"
+# FEMININE ="feminine"
+# MASCULINE = "masculine"
+# MARFOU3 = "مرفوع"
+# MANSOUB = "منصوب"
+# MAJROUR = "مجرور"
 
 THAOUSAND_MULTIPLE = ()
 NUMBER_TEN_MASCULIN_UNITS = (
@@ -54,6 +73,7 @@ NUMBER_TEN_FEMININ_UNITS = (
 NUMBER_WORDS = {
     u'صفر': 0,
     u'واحد': 1,
+    u'واحدا': 1,
     u'واحدة': 1,
     u'اثنان': 2,
     u'ثلاثة': 3,
@@ -195,6 +215,7 @@ TEXT2NUMBER_WORDS = {
     u'اثنتين': 2,
     u'اثنتا': 2,
     u'اثنتي': 2,
+    u'ثمانيا': 8,
 }
 
 VOCALIZED_NUMBER_WORDS = {
@@ -493,30 +514,26 @@ UNIT_WORDS = {
 }
 
 INDIVIDUALS = {}
-INDIVIDUALS[0] = {}
-INDIVIDUALS[1] = {}
-INDIVIDUALS[2] = {}
-INDIVIDUALS[2][1] = {}
-INDIVIDUALS[2][2] = {}
-INDIVIDUALS[3] = {}
-INDIVIDUALS[4] = {}
-INDIVIDUALS[5] = {}
-INDIVIDUALS[6] = {}
-INDIVIDUALS[7] = {}
-INDIVIDUALS[8] = {}
-INDIVIDUALS[9] = {}
-INDIVIDUALS[10] = {}
-INDIVIDUALS[11] = {}
-INDIVIDUALS[12] = {}
-INDIVIDUALS[12][1] = {}
-INDIVIDUALS[12][2] = {}
-INDIVIDUALS[13] = {}
-INDIVIDUALS[14] = {}
-INDIVIDUALS[15] = {}
-INDIVIDUALS[16] = {}
-INDIVIDUALS[17] = {}
-INDIVIDUALS[18] = {}
-INDIVIDUALS[19] = {}
+INDIVIDUALS[0] = {1:{},2:{}}
+INDIVIDUALS[1] = {1:{},2:{}}
+INDIVIDUALS[2] = {1:{},2:{}}
+INDIVIDUALS[3] = {1:{},2:{}}
+INDIVIDUALS[4] = {1:{},2:{}}
+INDIVIDUALS[5] = {1:{},2:{}}
+INDIVIDUALS[6] = {1:{},2:{}}
+INDIVIDUALS[7] = {1:{},2:{}}
+INDIVIDUALS[8] = {1:{},2:{}}
+INDIVIDUALS[9] = {1:{},2:{}}
+INDIVIDUALS[10] = {1:{},2:{}}
+INDIVIDUALS[11] = {1:{},2:{}}
+INDIVIDUALS[12] = {1:{},2:{}}
+INDIVIDUALS[13] = {1:{},2:{}}
+INDIVIDUALS[14] = {1:{},2:{}}
+INDIVIDUALS[15] = {1:{},2:{}}
+INDIVIDUALS[16] = {1:{},2:{}}
+INDIVIDUALS[17] = {1:{},2:{}}
+INDIVIDUALS[18] = {1:{},2:{}}
+INDIVIDUALS[19] = {1:{},2:{}}
 INDIVIDUALS[20] = {}
 INDIVIDUALS[30] = {}
 INDIVIDUALS[40] = {}
@@ -526,7 +543,7 @@ INDIVIDUALS[70] = {}
 INDIVIDUALS[80] = {}
 INDIVIDUALS[90] = {}
 INDIVIDUALS[100] = {}
-INDIVIDUALS[200] = {}
+INDIVIDUALS[200] = {"attached":{}}
 INDIVIDUALS[300] = {}
 INDIVIDUALS[400] = {}
 INDIVIDUALS[500] = {}
@@ -536,57 +553,179 @@ INDIVIDUALS[800] = {}
 INDIVIDUALS[900] = {}
 INDIVIDUALS[1000] = {}
 INDIVIDUALS[2000] = {}
-INDIVIDUALS[14] = {}
-INDIVIDUALS[0][1] = u''
-INDIVIDUALS[0][2] = u''
-INDIVIDUALS[1][1] = u'واحد'
-INDIVIDUALS[1][2] = u'واحدة'
+
+INDIVIDUALS[0][1][1] = u''
+INDIVIDUALS[0][1][2] = u''
+INDIVIDUALS[0][1][3] = u''
+INDIVIDUALS[0][2][1] = u''
+INDIVIDUALS[0][2][2] = u''
+INDIVIDUALS[0][2][3] = u''
+
+INDIVIDUALS_VARIANT={}
+INDIVIDUALS_VARIANT[1]={1:{},2:{}}
+INDIVIDUALS_VARIANT[1][1][1] = u'واحد'
+INDIVIDUALS_VARIANT[1][1][2] = u'واحدا'
+INDIVIDUALS_VARIANT[1][1][3] = u'واحد'
+INDIVIDUALS_VARIANT[1][2][1] = u'واحدة'
+INDIVIDUALS_VARIANT[1][2][2] = u'واحدة'
+INDIVIDUALS_VARIANT[1][2][3] = u'واحدة'
+
+INDIVIDUALS[1][1][1] = u'واحد'
+INDIVIDUALS[1][1][2] = u'واحدا'
+INDIVIDUALS[1][1][3] = u'واحد'
+INDIVIDUALS[1][2][1] = u'إحدى'
+INDIVIDUALS[1][2][2] = u'إحدى'
+INDIVIDUALS[1][2][3] = u'إحدى'
 INDIVIDUALS[2][1][1] = u'اثنان'
 INDIVIDUALS[2][1][2] = u'اثنين'
+INDIVIDUALS[2][1][3] = u'اثنين'
 INDIVIDUALS[2][2][1] = u'اثنتان'
 INDIVIDUALS[2][2][2] = u'اثنتين'
+INDIVIDUALS[2][2][3] = u'اثنتين'
 
 # Index 1 is a masculine counted object and index 2 a feminine one (see set_feminine()),
 # so a masculine noun takes the form with the ta marbuta: ثلاثة كتب but خمس نسوة.
-INDIVIDUALS[3][1] = u'ثلاثة'
-INDIVIDUALS[4][1] = u'أربعة'
-INDIVIDUALS[5][1] = u'خمسة'
-INDIVIDUALS[6][1] = u'ستة'
-INDIVIDUALS[7][1] = u'سبعة'
-INDIVIDUALS[8][1] = u'ثمانية'
-INDIVIDUALS[9][1] = u'تسعة'
-INDIVIDUALS[10][1] = u'عشرة'
-INDIVIDUALS[3][2] = u'ثلاث'
-INDIVIDUALS[4][2] = u'أربع'
-INDIVIDUALS[5][2] = u'خمس'
-INDIVIDUALS[6][2] = u'ست'
-INDIVIDUALS[7][2] = u'سبع'
-INDIVIDUALS[8][2] = u'ثماني'
-INDIVIDUALS[9][2] = u'تسع'
-INDIVIDUALS[10][2] = u'عشر'
+# INDIVIDUALS[3][1] = u'ثلاثة'
+# INDIVIDUALS[4][1] = u'أربعة'
+# INDIVIDUALS[5][1] = u'خمسة'
+# INDIVIDUALS[6][1] = u'ستة'
+# INDIVIDUALS[7][1] = u'سبعة'
+# INDIVIDUALS[8][1] = u'ثمانية'
+# INDIVIDUALS[9][1] = u'تسعة'
+# INDIVIDUALS[10][1] = u'عشرة'
+# INDIVIDUALS[3][2] = u'ثلاث'
+# INDIVIDUALS[4][2] = u'أربع'
+# INDIVIDUALS[5][2] = u'خمس'
+# INDIVIDUALS[6][2] = u'ست'
+# INDIVIDUALS[7][2] = u'سبع'
+# INDIVIDUALS[8][2] = u'ثمان'
+# INDIVIDUALS[9][2] = u'تسع'
+# INDIVIDUALS[10][2] = u'عشر'
 
-INDIVIDUALS[11][1] = u'أحد عشر'
-INDIVIDUALS[11][2] = u'إحدى عشرة'
+
+# inflected forms with gender
+INDIVIDUALS[3][1][1] = u'ثلاثة'
+INDIVIDUALS[4][1][1] = u'أربعة'
+INDIVIDUALS[5][1][1] = u'خمسة'
+INDIVIDUALS[6][1][1] = u'ستة'
+INDIVIDUALS[7][1][1] = u'سبعة'
+INDIVIDUALS[8][1][1] = u'ثمانية'
+INDIVIDUALS[9][1][1] = u'تسعة'
+INDIVIDUALS[10][1][1] = u'عشرة'
+INDIVIDUALS[3][1][2] = u'ثلاثة'
+INDIVIDUALS[4][1][2] = u'أربعة'
+INDIVIDUALS[5][1][2] = u'خمسة'
+INDIVIDUALS[6][1][2] = u'ستة'
+INDIVIDUALS[7][1][2] = u'سبعة'
+INDIVIDUALS[8][1][2] = u'ثمانية'
+INDIVIDUALS[9][1][2] = u'تسعة'
+INDIVIDUALS[10][1][2] = u'عشرة'
+INDIVIDUALS[3][1][3] = u'ثلاثة'
+INDIVIDUALS[4][1][3] = u'أربعة'
+INDIVIDUALS[5][1][3] = u'خمسة'
+INDIVIDUALS[6][1][3] = u'ستة'
+INDIVIDUALS[7][1][3] = u'سبعة'
+INDIVIDUALS[8][1][3] = u'ثمانية'
+INDIVIDUALS[9][1][3] = u'تسعة'
+INDIVIDUALS[10][1][3] = u'عشرة'
+INDIVIDUALS[3][2][1] = u'ثلاث'
+INDIVIDUALS[4][2][1] = u'أربع'
+INDIVIDUALS[5][2][1] = u'خمس'
+INDIVIDUALS[6][2][1] = u'ست'
+INDIVIDUALS[7][2][1] = u'سبع'
+INDIVIDUALS[8][2][1] = u'ثمان'
+INDIVIDUALS[9][2][1] = u'تسع'
+INDIVIDUALS[10][2][1] = u'عشر'
+INDIVIDUALS[3][2][2] = u'ثلاثا'
+INDIVIDUALS[4][2][2] = u'أربعا'
+INDIVIDUALS[5][2][2] = u'خمسا'
+INDIVIDUALS[6][2][2] = u'ستا'
+INDIVIDUALS[7][2][2] = u'سبعا'
+INDIVIDUALS[8][2][2] = u'ثمانيا'
+INDIVIDUALS[9][2][2] = u'تسعا'
+INDIVIDUALS[10][2][2] = u'عشرا'
+INDIVIDUALS[3][2][3] = u'ثلاث'
+INDIVIDUALS[4][2][3] = u'أربع'
+INDIVIDUALS[5][2][3] = u'خمس'
+INDIVIDUALS[6][2][3] = u'ست'
+INDIVIDUALS[7][2][3] = u'سبع'
+INDIVIDUALS[8][2][3] = u'ثمان'
+INDIVIDUALS[9][2][3] = u'تسع'
+INDIVIDUALS[10][2][3] = u'عشر'
+
+INDIVIDUALS[11][1][1] = u'أحد عشر'
+INDIVIDUALS[11][1][2] = u'أحد عشر'
+INDIVIDUALS[11][1][3] = u'أحد عشر'
+INDIVIDUALS[11][2][1] = u'إحدى عشرة'
+INDIVIDUALS[11][2][2] = u'إحدى عشرة'
+INDIVIDUALS[11][2][3] = u'إحدى عشرة'
 
 INDIVIDUALS[12][1][1] = u'اثنا عشر'
 INDIVIDUALS[12][1][2] = u'اثني عشر'
+INDIVIDUALS[12][1][3] = u'اثني عشر'
 INDIVIDUALS[12][2][1] = u'اثنتا عشرة'
 INDIVIDUALS[12][2][2] = u'اثنتي عشرة'
+INDIVIDUALS[12][2][3] = u'اثنتي عشرة'
 
-INDIVIDUALS[13][1] = u'ثلاثة عشر'
-INDIVIDUALS[14][1] = u'أربعة عشر'
-INDIVIDUALS[15][1] = u'خمسة عشر'
-INDIVIDUALS[16][1] = u'ستة عشر'
-INDIVIDUALS[17][1] = u'سبعة عشر'
-INDIVIDUALS[18][1] = u'ثمانية عشر'
-INDIVIDUALS[19][1] = u'تسعة عشر'
-INDIVIDUALS[13][2] = u'ثلاث عشرة'
-INDIVIDUALS[14][2] = u'أربع عشرة'
-INDIVIDUALS[15][2] = u'خمس عشرة'
-INDIVIDUALS[16][2] = u'ست عشرة'
-INDIVIDUALS[17][2] = u'سبع عشرة'
-INDIVIDUALS[18][2] = u'ثماني عشرة'
-INDIVIDUALS[19][2] = u'تسع عشرة'
+# INDIVIDUALS[13][1] = u'ثلاثة عشر'
+# INDIVIDUALS[14][1] = u'أربعة عشر'
+# INDIVIDUALS[15][1] = u'خمسة عشر'
+# INDIVIDUALS[16][1] = u'ستة عشر'
+# INDIVIDUALS[17][1] = u'سبعة عشر'
+# INDIVIDUALS[18][1] = u'ثمانية عشر'
+# INDIVIDUALS[19][1] = u'تسعة عشر'
+# INDIVIDUALS[13][2] = u'ثلاث عشرة'
+# INDIVIDUALS[14][2] = u'أربع عشرة'
+# INDIVIDUALS[15][2] = u'خمس عشرة'
+# INDIVIDUALS[16][2] = u'ست عشرة'
+# INDIVIDUALS[17][2] = u'سبع عشرة'
+# INDIVIDUALS[18][2] = u'ثماني عشرة'
+# INDIVIDUALS[19][2] = u'تسع عشرة'
+
+INDIVIDUALS[13][1][1] =u'ثلاثة عشر'
+# INDIVIDUALS[14][1][1] =u'أربعة عشر'
+INDIVIDUALS[15][1][1] =u'خمسة عشر'
+INDIVIDUALS[16][1][1] =u'ستة عشر'
+INDIVIDUALS[17][1][1] =u'سبعة عشر'
+INDIVIDUALS[18][1][1] =u'ثمانية عشر'
+INDIVIDUALS[19][1][1] =u'تسعة عشر'
+INDIVIDUALS[13][2][1] =u'ثلاث عشرة'
+INDIVIDUALS[14][2][1] =u'أربع عشرة'
+INDIVIDUALS[15][2][1] =u'خمس عشرة'
+INDIVIDUALS[16][2][1] =u'ست عشرة'
+INDIVIDUALS[17][2][1] =u'سبع عشرة'
+INDIVIDUALS[18][2][1] =u'ثماني عشرة'
+INDIVIDUALS[19][2][1] =u'تسع عشرة'
+
+INDIVIDUALS[13][1][2] =u'ثلاثة عشر'
+INDIVIDUALS[14][1][2] =u'أربعة عشر'
+INDIVIDUALS[15][1][2] =u'خمسة عشر'
+INDIVIDUALS[16][1][2] =u'ستة عشر'
+INDIVIDUALS[17][1][2] =u'سبعة عشر'
+INDIVIDUALS[18][1][2] =u'ثمانية عشر'
+INDIVIDUALS[19][1][2] =u'تسعة عشر'
+INDIVIDUALS[13][2][2] =u'ثلاث عشرة'
+INDIVIDUALS[14][2][2] =u'أربع عشرة'
+INDIVIDUALS[15][2][2] =u'خمس عشرة'
+INDIVIDUALS[16][2][2] =u'ست عشرة'
+INDIVIDUALS[17][2][2] =u'سبع عشرة'
+INDIVIDUALS[18][2][2] =u'ثماني عشرة'
+INDIVIDUALS[19][2][2] =u'تسع عشرة'
+
+INDIVIDUALS[13][1][3] =u'ثلاثة عشر'
+INDIVIDUALS[14][1][3] =u'أربعة عشر'
+INDIVIDUALS[15][1][3] =u'خمسة عشر'
+INDIVIDUALS[16][1][3] =u'ستة عشر'
+INDIVIDUALS[17][1][3] =u'سبعة عشر'
+INDIVIDUALS[18][1][3] =u'ثمانية عشر'
+INDIVIDUALS[19][1][3] =u'تسعة عشر'
+INDIVIDUALS[13][2][3] =u'ثلاث عشرة'
+INDIVIDUALS[14][2][3] =u'أربع عشرة'
+INDIVIDUALS[15][2][3] =u'خمس عشرة'
+INDIVIDUALS[16][2][3] =u'ست عشرة'
+INDIVIDUALS[17][2][3] =u'سبع عشرة'
+INDIVIDUALS[18][2][3] =u'ثماني عشرة'
+INDIVIDUALS[19][2][3] =u'تسع عشرة'
 
 INDIVIDUALS[20][1] = u'عشرون'
 INDIVIDUALS[30][1] = u'ثلاثون'
@@ -604,20 +743,53 @@ INDIVIDUALS[60][2] = u'ستين'
 INDIVIDUALS[70][2] = u'سبعين'
 INDIVIDUALS[80][2] = u'ثمانين'
 INDIVIDUALS[90][2] = u'تسعين'
+INDIVIDUALS[20][3] = u'عشرين'
+INDIVIDUALS[30][3] = u'ثلاثين'
+INDIVIDUALS[40][3] = u'أربعين'
+INDIVIDUALS[50][3] = u'خمسين'
+INDIVIDUALS[60][3] = u'ستين'
+INDIVIDUALS[70][3] = u'سبعين'
+INDIVIDUALS[80][3] = u'ثمانين'
+INDIVIDUALS[90][3] = u'تسعين'
 
 INDIVIDUALS[200][1] = u'مئتان'
 INDIVIDUALS[200][2] = u'مئتين'
-INDIVIDUALS[200][3] = u'مئتا'
-INDIVIDUALS[200][4] = u'مئتي'
+INDIVIDUALS[200][3] = u'مئتين'
+INDIVIDUALS[200]["attached"][1] = u'مئتا'
+INDIVIDUALS[200]["attached"][2] = u'مئتي'
+INDIVIDUALS[200]["attached"][3] = u'مئتي'
 
-INDIVIDUALS[100] = u'مئة'
-INDIVIDUALS[300] = u'ثلاثمئة'
-INDIVIDUALS[400] = u'أربعمئة'
-INDIVIDUALS[500] = u'خمسمئة'
-INDIVIDUALS[600] = u'ستمئة'
-INDIVIDUALS[700] = u'سبعمئة'
-INDIVIDUALS[800] = u'ثمانمئة'
-INDIVIDUALS[900] = u'تسعمئة'
+
+INDIVIDUALS[100][1] = u'مئة'
+INDIVIDUALS[100][2] = u'مئة'
+INDIVIDUALS[100][3] = u'مئة'
+INDIVIDUALS[100][1] = u'مئة'
+INDIVIDUALS[100][2] = u'مئة'
+INDIVIDUALS[100][3] = u'مئة'
+INDIVIDUALS[300][1] = u'ثلاثمئة'
+INDIVIDUALS[300][2] = u'ثلاثمئة'
+INDIVIDUALS[300][3] = u'ثلاثمئة'
+INDIVIDUALS[400][1] = u'أربعمئة'
+INDIVIDUALS[400][2] = u'أربعمئة'
+INDIVIDUALS[400][3] = u'أربعمئة'
+INDIVIDUALS[500][1] = u'خمسمئة'
+INDIVIDUALS[500][2] = u'خمسمئة'
+INDIVIDUALS[500][3] = u'خمسمئة'
+INDIVIDUALS[600][1] = u'ستمئة'
+INDIVIDUALS[600][2] = u'ستمئة'
+INDIVIDUALS[600][3] = u'ستمئة'
+INDIVIDUALS[700][1] = u'سبعمئة'
+INDIVIDUALS[700][2] = u'سبعمئة'
+INDIVIDUALS[700][3] = u'سبعمئة'
+INDIVIDUALS[800][1] = u'ثمانمئة'
+INDIVIDUALS[800][2] = u'ثمانمئة'
+INDIVIDUALS[800][3] = u'ثمانمئة'
+INDIVIDUALS[900][1] = u'تسعمئة'
+INDIVIDUALS[900][2] = u'تسعمئة'
+INDIVIDUALS[900][3] = u'تسعمئة'
+
+
+
 COMPLICATIONS = {1: {}, 2: {}, 3: {}, 4:{}}
 COMPLICATIONS[1][1] = u'ألفان'
 COMPLICATIONS[1][2] = u'ألفين'
@@ -642,6 +814,8 @@ COMPLICATIONS[4][2] = u'تريليونين'
 COMPLICATIONS[4][3] = u'تريليونات'
 COMPLICATIONS[4][4] = u'تريليون'
 COMPLICATIONS[4][5] = u'تريليونا'
+
+
 UNITS_ORDINAL_WORDS={
 u'ثمان' : u'ثامن',
 u'ست' : u'سادس',
@@ -672,25 +846,38 @@ u'إحدى' : u'حادي',
 u'اثنا' : u'ثاني',
 u'إثنا' : u'ثاني',
 u'إثنان' : u'ثاني',
+u'ثلاثا' : u'ثالث',
+u'أربعا' : u'رابع',
+u'خمسا' : u'خامس',
+u'ستا' : u'سادس',
+u'سبعا' : u'سابع',
+u'تسعا' : u'تاسع',
+u'عشرا' : u'عاشر',
 }
 UNITS_ORDINAL_WORDS_FEMININ={
 u'ثمان' : u'ثامنة',
 u'ست' : u'سادسة',
+u'ستا' : u'سادسة',
 u'إثني' : u'ثانية',
 u'ثلاث' : u'ثالثة',
+u'ثلاثا' : u'ثالثة',
 u'اثنين' : u'ثانية',
 u'اثني' : u'ثانية',
 u'واحد' : u'حادية',
 u'أربع' : u'رابعة',
+u'أربعا' : u'رابعة',
 u'أحد' : u'حادية',
 u'أربعة' : u'رابعة',
 u'سبع' : u'سابعة',
+u'سبعا' : u'سابعة',
 u'ثماني' : u'ثامنة',
 u'خمس' : u'خامسة',
+u'خمسا' : u'خامسة',
 u'واحدة' : u'حادية',
 u'ثمانية' : u'ثامنة',
 u'ستة' : u'سادسة',
 u'تسع' : u'تاسعة',
+u'تسعا' : u'تاسعة',
 u'تسعة' : u'تاسعة',
 u'سبعة' : u'سابعة',
 u'ثلاثة' : u'ثالثة',
@@ -698,20 +885,13 @@ u'اثنان' : u'ثانية',
 u'عشرة' : u'عاشرة',
 u'خمسة' : u'خامسة',
 u'عشر' : u'عاشرة',
+u'عشرا' : u'عاشرة',
 u'صفر' : u'صفر',
 u'إحدى' : u'حادية',
 u'اثنا' : u'ثانية',
 u'إثنا' : u'ثانية',
 u'إثنان' : u'ثانية',
 }
-#~ def __build_normalizer():
-    #~ normalizer = [araby.normalize_ligature,
-                  #~ araby.normalize_alef,
-                  #~ araby.normalize_teh,
-                  #~ araby.strip_tashkeel,
-                  #~ araby.strip_tatweel,
-                  #~ ]
-    #~ return util.Composer(normalizer)
 
 
 def __normalize_composite_dict(le_dict, normalizer):

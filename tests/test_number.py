@@ -36,6 +36,10 @@ TestData_GROUPS = {
     (FEMININE, '13', u"ثلاث عشرة", "", CORRECT),
     (MASCULINE, '19', u"تسعة عشر", "", CORRECT),
     (FEMININE, '19', u"تسع عشرة", "", CORRECT),
+    (MASCULINE, '21', u"واحد وعشرون", "", CORRECT),
+    (FEMININE, '21', u"إحدى وعشرون", "", CORRECT),
+    (MASCULINE, '22', u"اثنان وعشرون", "", CORRECT),
+    (FEMININE, '22', u"اثنتان وعشرون", "", CORRECT),
     (MASCULINE,'25', u"خمسة وعشرون", "", CORRECT),
     (FEMININE, '25', u"خمس وعشرون", "", CORRECT),
     (FEMININE, '23', u"ثلاث وعشرون", "", CORRECT),
@@ -46,7 +50,11 @@ TestData_GROUPS = {
     (MASCULINE, '90', u"تسعون", "", CORRECT),
 ],
   "hundreds": [
-    (FEMININE, '300', u"ثلاثمئة", "", CORRECT),
+      (MASCULINE, '101', u"مئة وواحد", "", CORRECT),
+      (MASCULINE, '102', u"مئة واثنان", "", CORRECT),
+      (FEMININE, '101', u"مئة وواحدة", "", CORRECT),
+      (FEMININE, '102', u"مئة واثنتان", "", CORRECT),
+      (FEMININE, '300', u"ثلاثمئة", "", CORRECT),
     (MASCULINE, '900', u"تسعمئة", "", CORRECT),
     (MASCULINE, '200', u"مئتان", "", CORRECT),
   ],
@@ -117,6 +125,121 @@ TestData_GROUPS = {
 }
 TestData_mansoub_GROUPS = {
     "Singular":[
+    (MASCULINE, '1', u"واحدا", "", CORRECT),
+    (MASCULINE, '2', u"اثنين", "", CORRECT),
+    (MASCULINE, '3', u"ثلاثة", "", CORRECT),
+    (MASCULINE, '10', u"عشرة", "", CORRECT),
+
+    (FEMININE, '1', u"واحدة", "", CORRECT),
+    (FEMININE, '2', u"اثنتين", "", CORRECT),
+    (FEMININE, '3', u"ثلاثا", "", CORRECT),
+    (FEMININE, '10', u"عشرا", "", CORRECT),
+
+],
+"G11-12":[
+    # 11 and 12 were already correct and must not move with the swap.
+    (MASCULINE, '11', u"أحد عشر", "", CORRECT),
+    (MASCULINE, '12', u"اثني عشر", "", CORRECT),
+    (FEMININE, '11', u"إحدى عشرة", "", CORRECT),
+    (FEMININE, '12', u"اثنتي عشرة", "", CORRECT),
+],
+"G13-99":[
+    (MASCULINE, '13', u"ثلاثة عشر", "", CORRECT),
+    (FEMININE, '13', u"ثلاث عشرة", "", CORRECT),
+    (MASCULINE, '19', u"تسعة عشر", "", CORRECT),
+    (FEMININE, '19', u"تسع عشرة", "", CORRECT),
+    (MASCULINE,'25', u"خمسة وعشرين", "", CORRECT),
+    (MASCULINE,'21', u"واحدا وعشرين", "", CORRECT),
+    (FEMININE,'21', u"إحدى وعشرين", "", CORRECT),
+    (FEMININE, '25', u"خمسا وعشرين", "", CORRECT),
+    (FEMININE, '23', u"ثلاثا وعشرين", "", CORRECT),
+    (FEMININE, '99', u"تسعا وتسعين", "", CORRECT),
+],
+"tens":[
+    (FEMININE, '30', u"ثلاثين", "", CORRECT),
+    (MASCULINE, '90', u"تسعين", "", CORRECT),
+],
+  "hundreds": [
+    (MASCULINE, '101', u"مئة وواحدا", "", CORRECT),
+    (MASCULINE, '102', u"مئة واثنين", "", CORRECT),
+    (FEMININE, '101', u"مئة وواحدة", "", CORRECT),
+    (FEMININE, '102', u"مئة واثنتين", "", CORRECT),
+    (FEMININE, '300', u"ثلاثمئة", "", CORRECT),
+    (MASCULINE, '900', u"تسعمئة", "", CORRECT),
+    (MASCULINE, '200', u"مئتين", "", CORRECT),
+  ],
+    "thousands": [
+    (MASCULINE, '1000', u"ألف", "", CORRECT),
+    (MASCULINE, '2000', u"ألفين", "", CORRECT),
+    (MASCULINE, '3000', u"ثلاثة آلاف", "", CORRECT),
+    (FEMININE,'3000', u"ثلاث آلاف", "", INCORRECT),
+   # thaousands
+    (MASCULINE, '13000', u"ثلاثة عشر ألفا", "", CORRECT),
+    (MASCULINE, '19000', u"تسعة عشر ألفا", "", CORRECT),
+    (FEMININE, '13000', u"ثلاثة عشر ألفا", "", CORRECT),
+    (FEMININE, '19000', u"تسعة عشر ألفا", "", CORRECT),
+    # thaousands
+    (MASCULINE, '23000', u"ثلاثة وعشرين ألفا", "", CORRECT),
+    (MASCULINE, '99000', u"تسعة وتسعين ألفا", "", CORRECT),
+        (FEMININE, '23000', u"ثلاثة وعشرين ألفا", "", CORRECT),
+    (FEMININE, '99000', u"تسعة وتسعين ألفا", "", CORRECT),
+    (FEMININE, '100000', u"مئة ألف", "", CORRECT),
+    (FEMININE, '200000', u"مئتي ألف", "", CORRECT),
+    (FEMININE, '250000', u"مئتين وخمسين ألفا", "", CORRECT),
+     (FEMININE, '150000', u"مئة وخمسين ألفا", "", CORRECT),
+        (FEMININE, '300000', u"ثلاثمئة ألف", "", CORRECT),
+    # thaousands
+    (MASCULINE, '23025', u"ثلاثة وعشرين ألفا وخمسة وعشرين", "", CORRECT),
+    (MASCULINE, '99067', u"تسعة وتسعين ألفا وسبعة وستين", "", CORRECT),
+    (FEMININE, '23025', u"ثلاثة وعشرين ألفا وخمسا وعشرين", "", CORRECT),
+    (FEMININE, '99067', u"تسعة وتسعين ألفا وسبعا وستين", "", CORRECT),
+        (MASCULINE, '103000', 'مئة وثلاثة آلاف', "", CORRECT),
+        (MASCULINE, '110000', 'مئة وعشرة آلاف', "", CORRECT),
+        (MASCULINE, '101000', 'مئة ألف وألف', "", CORRECT),
+        (MASCULINE, '102000', 'مئة ألف وألفين', "", CORRECT),
+    ],
+    "millions": [
+    (FEMININE,'1000000', u"مليون", "", CORRECT),
+    (FEMININE,'2000000', u"مليونين", "", CORRECT),
+    (FEMININE,'3000000', u"ثلاثة ملايين", "", CORRECT),
+    # millions
+    (MASCULINE, '13000000', u"ثلاثة عشر مليونا", "", CORRECT),
+    (MASCULINE, '19000000', u"تسعة عشر مليونا", "", CORRECT),
+    (FEMININE, '13000000', u"ثلاثة عشر مليونا", "", CORRECT),
+    (FEMININE, '19000000', u"تسعة عشر مليونا", "", CORRECT),
+    (FEMININE, '13000000', u"ثلاث عشرة مليونا", "", INCORRECT),
+    (FEMININE, '19000000', u"تسع عشرة مليونا", "", INCORRECT),
+    # millions
+    (MASCULINE, '23000000', u"ثلاثة وعشرين مليونا", "", CORRECT),
+    (MASCULINE, '99000000', u"تسعة وتسعين مليونا", "", CORRECT),
+    (FEMININE, '23000000', u"ثلاثة وعشرين مليونا", "", CORRECT),
+    (FEMININE, '99000000', u"تسعة وتسعين مليونا", "", CORRECT),
+    (FEMININE, '100000000', u"مئة مليون", "", CORRECT),
+    (FEMININE, '200000000', u"مئتي مليون", "", CORRECT),
+    (FEMININE, '300000000', u"ثلاثمئة مليون", "", CORRECT),
+    (MASCULINE, '103000000', 'مئة وثلاثة ملايين', "", CORRECT),
+    ],
+    "billions": [
+    # billions
+    (MASCULINE, '1000000000', u"مليار", "", CORRECT),
+    (MASCULINE, '2000000000', u"مليارين", "", CORRECT),
+    (MASCULINE, '13000000000', u"ثلاثة عشر مليارا", "", CORRECT),
+    (MASCULINE, '19000000000', u"تسعة عشر مليارا", "", CORRECT),
+    (FEMININE, '13000000000', u"ثلاثة عشر مليارا", "", CORRECT),
+    (FEMININE, '19000000000', u"تسعة عشر مليارا", "", CORRECT),
+    (FEMININE, '13000000000', u"ثلاث عشرة مليارا", "", INCORRECT),
+    (FEMININE, '19000000000', u"تسع عشرة مليارا", "", INCORRECT),
+    (MASCULINE, '23000000000', u"ثلاثة وعشرين مليارا", "", CORRECT),
+    (MASCULINE, '99000000000', u"تسعة وتسعين مليارا", "", CORRECT),
+    (FEMININE, '23000000000', u"ثلاثة وعشرين مليارا", "", CORRECT),
+    (FEMININE, '99000000000', u"تسعة وتسعين مليارا", "", CORRECT),
+    (FEMININE, '100000000000', u"مئة مليار", "", CORRECT),
+    (FEMININE, '200000000000', u"مئتي مليار", "", CORRECT),
+    (FEMININE, '300000000000', u"ثلاثمئة مليار", "", CORRECT),
+    ],
+}
+TestData_majrour_GROUPS = {
+    "Singular":[
     (MASCULINE, '1', u"واحد", "", CORRECT),
     (MASCULINE, '2', u"اثنين", "", CORRECT),
     (MASCULINE, '3', u"ثلاثة", "", CORRECT),
@@ -141,6 +264,8 @@ TestData_mansoub_GROUPS = {
     (MASCULINE, '19', u"تسعة عشر", "", CORRECT),
     (FEMININE, '19', u"تسع عشرة", "", CORRECT),
     (MASCULINE,'25', u"خمسة وعشرين", "", CORRECT),
+    (MASCULINE,'21', u"واحد وعشرين", "", CORRECT),
+    (FEMININE,'21', u"إحدى وعشرين", "", CORRECT),
     (FEMININE, '25', u"خمس وعشرين", "", CORRECT),
     (FEMININE, '23', u"ثلاث وعشرين", "", CORRECT),
     (FEMININE, '99', u"تسع وتسعين", "", CORRECT),
@@ -150,6 +275,10 @@ TestData_mansoub_GROUPS = {
     (MASCULINE, '90', u"تسعين", "", CORRECT),
 ],
   "hundreds": [
+      (MASCULINE, '101', u"مئة وواحد", "", CORRECT),
+      (MASCULINE, '102', u"مئة واثنين", "", CORRECT),
+      (FEMININE, '101', u"مئة وواحدة", "", CORRECT),
+      (FEMININE, '102', u"مئة واثنتين", "", CORRECT),
     (FEMININE, '300', u"ثلاثمئة", "", CORRECT),
     (MASCULINE, '900', u"تسعمئة", "", CORRECT),
     (MASCULINE, '200', u"مئتين", "", CORRECT),
@@ -179,6 +308,10 @@ TestData_mansoub_GROUPS = {
     (MASCULINE, '99067', u"تسعة وتسعين ألفا وسبعة وستين", "", CORRECT),
     (FEMININE, '23025', u"ثلاثة وعشرين ألفا وخمس وعشرين", "", CORRECT),
     (FEMININE, '99067', u"تسعة وتسعين ألفا وسبع وستين", "", CORRECT),
+        (MASCULINE, '103000', 'مئة وثلاثة آلاف', "", CORRECT),
+        (MASCULINE, '110000', 'مئة وعشرة آلاف', "", CORRECT),
+        (MASCULINE, '101000', 'مئة ألف وألف', "", CORRECT),
+        (MASCULINE, '102000', 'مئة ألف وألفين', "", CORRECT),
     ],
     "millions": [
     (FEMININE,'1000000', u"مليون", "", CORRECT),
@@ -199,6 +332,7 @@ TestData_mansoub_GROUPS = {
     (FEMININE, '100000000', u"مئة مليون", "", CORRECT),
     (FEMININE, '200000000', u"مئتي مليون", "", CORRECT),
     (FEMININE, '300000000', u"ثلاثمئة مليون", "", CORRECT),
+    (MASCULINE, '103000000', 'مئة وثلاثة ملايين', "", CORRECT),
     ],
     "billions": [
     # billions
@@ -251,6 +385,11 @@ class NumberTestCase(unittest.TestCase):
         self.feminine.set_format(2)
         self.masculine.set_format(2)
         samples_groups = TestData_mansoub_GROUPS
+        self.check_set(samples_groups)
+    def test_gender_unvocalized_majrour(self):
+        self.feminine.set_format(3)
+        self.masculine.set_format(3)
+        samples_groups = TestData_majrour_GROUPS
         self.check_set(samples_groups)
 
     def test_gender_unvocalized_mansoub(self):
