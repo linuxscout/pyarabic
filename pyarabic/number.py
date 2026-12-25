@@ -298,73 +298,102 @@ class ArNumbers(object):
         elif complement and  tmp_number ==  number == 2:
             items.append( "<EMPTY>")
 
-        elif tmp_number == 12 or tmp_number == 2:
+        elif tmp_number==1:
+            # same gender
+            items.append(self._get_numerical_word(tmp_number, tags))
+        elif tmp_number == 2:
             # same gender
             items.append(self._get_numerical_word(tmp_number, tags))
         elif 3<=tmp_number <= 10:
             # reverse gender
             tags["gender"] = self.reverse(gender)
             items.append(self._get_numerical_word(tmp_number, tags))
-        elif tmp_number == 11 or tmp_number == 12:
+        # elif tmp_number == 11 or tmp_number == 12:
+        #     # same gender,
+        #     # special form of One and two
+        #     tags_unit = {"gender": gender, "inflection": inflection,
+        #                  "attached": True,
+        #                  }
+        #     unit = tmp_number % 10
+        #     if unit == 1:
+        #         tags_unit["variant"] = 1
+        #     ten = tmp_number - unit
+        #     nw_unit = self._get_numerical_word(unit, tags_unit)
+        #     tags_10 = {"gender": gender, "inflection": 2, "attached": True}
+        #     nw_ten = self._get_numerical_word(ten, tags_10)
+        #     items.append(nw_unit+ " "+nw_ten)
+
+        # elif tmp_number in (21,31,41,51,61,71,81,91,
+        #                     22,32,42,52,62,72,82,92,):
+        #     # same gender,
+        #     # special form of One and two
+        #     tags_unit = {"gender": gender, "inflection": inflection,
+        #                  "attached": False,
+        #                  }
+        #     unit = tmp_number % 10
+        #     ten = tmp_number - unit
+        #     if unit == 1 and gender == 2:
+        #         tags_unit["variant"] = 1
+        #     tags_20 = {"gender": gender, "inflection": inflection, "attached": False}
+        #
+        #     nw_unit = self._get_numerical_word(unit, tags_unit)
+        #     nw_ten = self._get_numerical_word(ten, tags_20)
+        #     items.append(nw_unit)
+        #     items.append(nw_ten)
+
+        elif 11<=tmp_number <= 19:
             # same gender,
             # special form of One and two
-            tags_unit = {"gender": gender, "inflection": inflection,
-                         "attached": True,
-                         }
-            unit = tmp_number % 10
-            if unit == 1:
-                tags_unit["variant"] = 1
-            ten = tmp_number - unit
-            nw_unit = self._get_numerical_word(unit, tags_unit)
-            tags_10 = {"gender": gender, "inflection": 2, "attached": True}
-            nw_ten = self._get_numerical_word(ten, tags_10)
-            items.append(nw_unit+ " "+nw_ten)
-
-        elif tmp_number in (21,31,41,51,61,71,81,91,
-                            22,32,42,52,62,72,82,92,):
-            # same gender,
-            # special form of One and two
-            tags_unit = {"gender": gender, "inflection": inflection,
-                         "attached": False,
-                         }
-            unit = tmp_number % 10
-            ten = tmp_number - unit
-            if unit == 1:
-                tags_unit["variant"] = 1
-            tags_20 = {"gender": gender, "inflection": inflection, "attached": False}
-
-            nw_unit = self._get_numerical_word(unit, tags_unit)
-            nw_ten = self._get_numerical_word(ten, tags_20)
-            items.append(nw_unit+ " "+nw_ten)
-
-        elif 13<=tmp_number <= 19:
-            # same gender,
-            # special form of One and two
-            tags_unit = {"gender": self.reverse(gender),
+            tags_unit = {"gender": gender,
                          "inflection": inflection,
                          "attached": True,
                          }
             unit = tmp_number % 10
             ten = tmp_number - unit
+            if unit == 1:
+                tags_unit["variant"] = 1
+            if unit >= 3:
+                tags_unit["gender"] = self.reverse(gender)
+
             nw_unit = self._get_numerical_word(unit, tags_unit)
             tags_10 = {"gender": gender, "inflection": 2, "attached": True}
             nw_ten = self._get_numerical_word(ten, tags_10)
             items.append(nw_unit+ " "+nw_ten)
-        else:
-            ones = tmp_number % 10
-            tens = (tmp_number // 10) * 10
-            tens = int(tens)
 
-            if ones == 2:
-                # nword = self._get_numerical_word(tmp_number, tags)
-                items.append(self._get_numerical_word(ones, tags))
-                # items.append( \
-                #         self._individual[ones][gender][inflection])
-            elif ones > 0:
-                items.append(self._get_numerical_word(ones, tags))
-                # items.append(self._individual[ones][gender][inflection])
-            items.append(self._get_numerical_word(tens, tags))
-            # items.append(self._individual[tens][inflection])
+        elif 20<=tmp_number <= 99:
+            # same gender,
+            # special form of One and two
+            unit = tmp_number % 10
+            ten = tmp_number - unit
+            if unit != 0:
+                tags_unit = {"gender": gender,
+                             "inflection": inflection,
+                             "attached": False,
+                             }
+                if unit == 1 and gender == 2:
+                    tags_unit["variant"] = 1
+                if unit >= 3:
+                    tags_unit["gender"] = self.reverse(gender)
+                nw_unit = self._get_numerical_word(unit, tags_unit)
+                items.append(nw_unit)
+            tags_20 = {"gender": gender, "inflection": inflection, "attached": False}
+            nw_ten = self._get_numerical_word(ten, tags_20)
+            items.append(nw_ten)
+        # else:
+        #     ones = tmp_number % 10
+        #     tens = (tmp_number // 10) * 10
+        #     tens = int(tens)
+        #
+        #     if ones == 2:
+        #         # nword = self._get_numerical_word(tmp_number, tags)
+        #         items.append(self._get_numerical_word(ones, tags))
+        #         # items.append( \
+        #         #         self._individual[ones][gender][inflection])
+        #     elif ones > 0:
+        #         items.append(self._get_numerical_word(ones, tags))
+        #         # items.append(self._individual[ones][gender][inflection])
+        #     items.append(self._get_numerical_word(tens, tags))
+        #     # items.append(self._individual[tens][inflection])
 
         if u'' in items:
             items.remove(u'')
@@ -411,38 +440,38 @@ class ArNumbers(object):
                 nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
             print("***Units ", number,"'",nword,"'", tags_new )
             return nword
-
-        elif 13<=number <=19:
-            ten = 10
-            tags_new["attached"] = True
-            nword2 = self.nbhelper._get_tens_word_by_tags(ten, tags_new, self.vocalized)
-            unit = number % 10
-            if unit == 1:
-                # same gender
-                nword1 = self.nbhelper._get_special_unit_word_by_tags(unit, tags_new, self.vocalized)
-            else:
-                if unit not in (1,2):
-                    tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
-                nword1 = self.nbhelper._get_unit_word_by_tags(unit, tags_new, self.vocalized)
-            return nword1 + " " +nword2
-        elif number == 10:
-            # tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
-            nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, self.vocalized)
-            print("***Tens ", number,"'",nword,"'", tags_new )
-            return nword
-        elif number < 10:
-            if variant == 1:
-                nword = self.nbhelper._get_special_unit_word_by_tags(number, tags_new, self.vocalized)
-            else:
-                # inverse gender
-                if number not in (1,2):
-                    tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
-                nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
-            print("***Units ", number,"'",nword,"'", tags_new )
-            return nword
-
-        # TODO: continue to use tables until updating algorithm
-        return self._get_numerical_word_usign_table(number, tags,variant)
+        #
+        # elif 13<=number <=19:
+        #     ten = 10
+        #     tags_new["attached"] = True
+        #     nword2 = self.nbhelper._get_tens_word_by_tags(ten, tags_new, self.vocalized)
+        #     unit = number % 10
+        #     if unit == 1:
+        #         # same gender
+        #         nword1 = self.nbhelper._get_special_unit_word_by_tags(unit, tags_new, self.vocalized)
+        #     else:
+        #         if unit not in (1,2):
+        #             tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
+        #         nword1 = self.nbhelper._get_unit_word_by_tags(unit, tags_new, self.vocalized)
+        #     return nword1 + " " +nword2
+        # elif number == 10:
+        #     # tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
+        #     nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, self.vocalized)
+        #     print("***Tens ", number,"'",nword,"'", tags_new )
+        #     return nword
+        # elif number < 10:
+        #     if variant == 1:
+        #         nword = self.nbhelper._get_special_unit_word_by_tags(number, tags_new, self.vocalized)
+        #     else:
+        #         # inverse gender
+        #         if number not in (1,2):
+        #             tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
+        #         nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
+        #     print("***Units ", number,"'",nword,"'", tags_new )
+        #     return nword
+        #
+        # # TODO: continue to use tables until updating algorithm
+        # return self._get_numerical_word_usign_table(number, tags,variant)
 
 
     def _prepare_complement_tags(self, number, gender=1, inflection=1, complement=False):
