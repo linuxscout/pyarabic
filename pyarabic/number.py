@@ -305,14 +305,19 @@ class ArNumbers(object):
             blocks.append(number_str)
             blocks_num = len(blocks) - 1
             i = blocks_num
+            inflection = self.get_inflection()
             while i >= 0:  # (i = blocks_num i > = 0 i--):
                 number = math.floor(int(blocks[i]))
                 gender = 1 if i!=0 else self.get_gender()
-                inflection = self.get_inflection()
-                complement = True if i!=0 else self.has_counted_noun()
+
+                complement = True if i!=0 else False #self.has_counted_noun()
 
                 text = self._written_block_features(number, gender, inflection, complement)
-                complement_tags, repeated_complement_tags = self._prepare_complement_tags(number, gender, inflection, complement)
+                complement_tags, repeated_complement_tags = self._prepare_complement_tags(number,
+                                                                                          gender,
+                                                                                          inflection,
+                                                                                          complement
+                                                                                          )
                 if text:
                     if i != 0:
                         # inflect_tag =  complement_tags.get("inflection","مرفوع")
@@ -482,7 +487,9 @@ class ArNumbers(object):
         # prepare complement tags
         complement_tags = {"inflection":"",
                            "number_tag":"",
-                           "gender":"",}
+                           "gender":"",
+                           # "attached":complement,
+                           }
         repeated_complement_tags = {}
         if complement:
             # number
@@ -513,9 +520,11 @@ class ArNumbers(object):
                 if number%100 == 2:
                     repeated_complement_tags["number_tag"] = nbconst.NumberTag.DUAL
                     repeated_complement_tags["inflection"] = "مرفوع" if inflection == 1 else "منصوب"
+                    # repeated_complement_tags["attached"] = complement
                 elif number%100 == 1:
                     repeated_complement_tags["number_tag"] = nbconst.NumberTag.SINGULAR
                     repeated_complement_tags["inflection"] = "مرفوع" if inflection == 1 else "مجرور"
+                    # repeated_complement_tags["attached"] = complement
 
         return complement_tags, repeated_complement_tags
     # TODO:remove
