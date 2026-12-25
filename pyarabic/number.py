@@ -217,6 +217,7 @@ class ArNumbers(object):
             number = int(number_str)
         except  ValueError:
             number = 0
+
         if int(number) > 0:
             while len(number_str) > 3:
                 blocks.append(number_str[-3:])
@@ -250,10 +251,15 @@ class ArNumbers(object):
         return string
 
     def _get_zero_word(self):
-        if self._format == 2:
-            return "صفرا"
-        else:
-            return "صفر"
+        """
+        Get the zero word from Arabic zero Number
+        """
+        tags_zero ={"inflection": self._format,
+                    "gender": self.get_feminine(),
+                    "attached":False,}
+        word = self.nbhelper._get_special_unit_word_by_tags(0, tags_zero, self.vocalized)
+        print('Zero', word)
+        return word
 
     def reverse(self, gender):
         return 1 if gender == 2  else 2

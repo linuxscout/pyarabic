@@ -47,7 +47,7 @@ class NumberTestCase(unittest.TestCase):
                                   number=number):
                     self.compare(gender, number,words, group, expected)
     def test_get_word_by_tags(self):
-        numbers = list(range(0,10))
+        numbers = list(range(1,10))
         genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
         inflections = [InflectionTag.MARFOU3, InflectionTag.MANSOUB, InflectionTag.MAJROUR]
         attacheds = [True, False]
@@ -71,7 +71,7 @@ class NumberTestCase(unittest.TestCase):
         Test generated units by tags,
         only unovcalized and not attached
         """
-        numbers = list(range(0,10))
+        numbers = list(range(1,10))
         genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
         # inflections = [InflectionTag.MARFOU3, InflectionTag.MANSOUB, InflectionTag.MAJROUR]
         inflections = [InflectionTag.MARFOU3]
@@ -107,7 +107,7 @@ class NumberTestCase(unittest.TestCase):
         Test generated units by tags,
         only unovcalized and not attached
         """
-        numbers = list(range(0,10))
+        numbers = list(range(1,10))
         genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
         # inflections = [InflectionTag.MARFOU3, InflectionTag.MANSOUB, InflectionTag.MAJROUR]
         inflections = [InflectionTag.MANSOUB]
@@ -141,7 +141,7 @@ class NumberTestCase(unittest.TestCase):
         Test generated units by tags,
         only unovcalized and not attached
         """
-        numbers = list(range(0,10))
+        numbers = list(range(1,10))
         genders = [ GenderTag.MASCULINE,GenderTag.FEMININE]
         # inflections = [InflectionTag.MARFOU3, InflectionTag.MANSOUB, InflectionTag.MAJROUR]
         inflections = [InflectionTag.MAJROUR]

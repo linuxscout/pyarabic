@@ -14,6 +14,7 @@ class ArNumbersHelper:
         attached = tags.get("attached", False)
         stems = {
              0: {"vocalized": "", "unvocalized": ""},
+            # 0: {"vocalized": "صِفْر", "unvocalized": "صفر"},
             1: {"vocalized": "وَاحِد", "unvocalized": "واحد"},
             2: {"vocalized": "اِثْن", "unvocalized": "اثن"},
             3: {"vocalized": "ثَلاث", "unvocalized": "ثلاث"},
