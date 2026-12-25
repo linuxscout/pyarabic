@@ -297,6 +297,14 @@ class ArNumbers(object):
                 items.append(self._get_numerical_word(number, tags))
         elif complement and  tmp_number ==  number == 2:
             items.append( "<EMPTY>")
+
+        elif tmp_number == 12 or tmp_number == 2:
+            # same gender
+            items.append(self._get_numerical_word(tmp_number, tags))
+        elif 3<=tmp_number <= 10:
+            # reverse gender
+            tags["gender"] = self.reverse(gender)
+            items.append(self._get_numerical_word(tmp_number, tags))
         elif tmp_number == 11 or tmp_number == 12:
             # same gender,
             # special form of One and two
@@ -306,19 +314,42 @@ class ArNumbers(object):
             unit = tmp_number % 10
             if unit == 1:
                 tags_unit["variant"] = 1
+            ten = tmp_number - unit
             nw_unit = self._get_numerical_word(unit, tags_unit)
             tags_10 = {"gender": gender, "inflection": 2, "attached": True}
-            nw_ten = self._get_numerical_word(10, tags_10)
+            nw_ten = self._get_numerical_word(ten, tags_10)
             items.append(nw_unit+ " "+nw_ten)
-        elif tmp_number == 12 or tmp_number == 2:
-            # same gender
-            items.append(self._get_numerical_word(tmp_number, tags))
-        elif 3<=tmp_number <= 10:
-            # reverse gender
-            # tags["gender"] = self.reverse(gender)
-            items.append(self._get_numerical_word(tmp_number, tags))
-        elif tmp_number <= 19:
-            items.append(self._get_numerical_word(tmp_number, tags))
+
+        elif tmp_number in (21,31,41,51,61,71,81,91,
+                            22,32,42,52,62,72,82,92,):
+            # same gender,
+            # special form of One and two
+            tags_unit = {"gender": gender, "inflection": inflection,
+                         "attached": False,
+                         }
+            unit = tmp_number % 10
+            ten = tmp_number - unit
+            if unit == 1:
+                tags_unit["variant"] = 1
+            tags_20 = {"gender": gender, "inflection": inflection, "attached": False}
+
+            nw_unit = self._get_numerical_word(unit, tags_unit)
+            nw_ten = self._get_numerical_word(ten, tags_20)
+            items.append(nw_unit+ " "+nw_ten)
+
+        elif 13<=tmp_number <= 19:
+            # same gender,
+            # special form of One and two
+            tags_unit = {"gender": self.reverse(gender),
+                         "inflection": inflection,
+                         "attached": True,
+                         }
+            unit = tmp_number % 10
+            ten = tmp_number - unit
+            nw_unit = self._get_numerical_word(unit, tags_unit)
+            tags_10 = {"gender": gender, "inflection": 2, "attached": True}
+            nw_ten = self._get_numerical_word(ten, tags_10)
+            items.append(nw_unit+ " "+nw_ten)
         else:
             ones = tmp_number % 10
             tens = (tmp_number // 10) * 10
@@ -368,10 +399,19 @@ class ArNumbers(object):
             nword = self.nbhelper._get_hundreds_word_by_tags(number, tags_new, self.vocalized)
             print("***X", number,"'",nword,"'", tags_new )
             return nword
-        elif number >= 20:
+        elif number >= 10:
             nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, self.vocalized)
             print("***Tens ", number,"'",nword,"'", tags_new )
             return nword
+        # working on
+        elif number < 10:
+            if variant == 1:
+                nword = self.nbhelper._get_special_unit_word_by_tags(number, tags_new, self.vocalized)
+            else:
+                nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
+            print("***Units ", number,"'",nword,"'", tags_new )
+            return nword
+
         elif 13<=number <=19:
             ten = 10
             tags_new["attached"] = True
