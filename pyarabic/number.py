@@ -277,25 +277,9 @@ class ArNumbers(object):
                         "attached": complement
                             }
                 items.append(self._get_numerical_word(200, tags_200))
-                # if not complement:
-                #     items.append(self._get_numerical_word(200, tags))
-                #     # items.append(self._individual[200][inflection])
-                # else:
-                #     tags_200 = {"gender": gender, "inflection": inflection,
-                # "attached": complement
-                # }
-                #     items.append(self._get_numerical_word(200, tags_200))
-                #     # items.append(self._individual[200]["attached"][inflection])
             else:
                 hundred = (number // 100) * 100
                 items.append(self._get_numerical_word(hundred, tags))
-                # if hundred == 200:
-                #     items.append(self._get_numerical_word(hundred, tags))
-                #     # items.append(self._individual[hundred][inflection])
-                # else:
-                #     items.append(self._get_numerical_word(hundred, tags))
-                #     # items.append(self._individual[hundred][inflection])
-
             tmp_number = number % 100
         else:
             tmp_number = number
@@ -304,26 +288,31 @@ class ArNumbers(object):
             if complement:
                 items.append( "<EMPTY>")
             else:
-                # items.append(self._get_numerical_word(1, tags))
-                items.append(self._get_numerical_word(number, tags, variant=True))
-                # items.append(self._individual["one"][gender][inflection])
-
-        elif not complement and tmp_number ==  number == 1:
-            items.append( "<EMPTY>")
+                items.append(self._get_numerical_word(number, tags))
         elif complement and  tmp_number ==  number == 2:
             items.append( "<EMPTY>")
+        elif tmp_number == 11 or tmp_number == 12:
+            # same gender,
+            # special form of One and two
+            tags_unit = {"gender": gender, "inflection": inflection,
+                         "attached": True,
+                         }
+            unit = tmp_number % 10
+            if unit == 1:
+                tags_unit["variant"] = 1
+            nw_unit = self._get_numerical_word(unit, tags_unit)
+            tags_10 = {"gender": gender, "inflection": 2, "attached": True}
+            nw_ten = self._get_numerical_word(10, tags_10)
+            items.append(nw_unit+ " "+nw_ten)
         elif tmp_number == 12 or tmp_number == 2:
             # same gender
             items.append(self._get_numerical_word(tmp_number, tags))
-            # items.append(self._individual[tmp_number][gender][inflection])
         elif 3<=tmp_number <= 10:
             # reverse gender
             # tags["gender"] = self.reverse(gender)
             items.append(self._get_numerical_word(tmp_number, tags))
-            # items.append(self._individual[int(tmp_number)][gender][inflection])
         elif tmp_number <= 19:
             items.append(self._get_numerical_word(tmp_number, tags))
-            # items.append(self._individual[int(tmp_number)][gender][inflection])
         else:
             ones = tmp_number % 10
             tens = (tmp_number // 10) * 10
@@ -354,6 +343,7 @@ class ArNumbers(object):
         gender = tags.get("gender", 1)
         inflection = tags.get("inflection", 1)
         attached = tags.get("attached", False)
+        variant = tags.get("variant", False)
         # tag to be used with helper
         infl_map = {
             1: nbconst.InflectionTag.MARFOU3,
@@ -376,7 +366,7 @@ class ArNumbers(object):
             nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, self.vocalized)
             print("***Tens ", number,"'",nword,"'", tags_new )
             return nword
-        elif 11<=number <=19:
+        elif 13<=number <=19:
             ten = 10
             tags_new["attached"] = True
             nword2 = self.nbhelper._get_tens_word_by_tags(ten, tags_new, self.vocalized)
@@ -390,15 +380,18 @@ class ArNumbers(object):
                 nword1 = self.nbhelper._get_unit_word_by_tags(unit, tags_new, self.vocalized)
             return nword1 + " " +nword2
         elif number == 10:
-            tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
+            # tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
             nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, self.vocalized)
             print("***Tens ", number,"'",nword,"'", tags_new )
             return nword
         elif number < 10:
-            # inverse gender
-            if number not in (1,2):
-                tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
-            nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
+            if variant == 1:
+                nword = self.nbhelper._get_special_unit_word_by_tags(number, tags_new, self.vocalized)
+            else:
+                # inverse gender
+                if number not in (1,2):
+                    tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
+                nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
             print("***Units ", number,"'",nword,"'", tags_new )
             return nword
 
