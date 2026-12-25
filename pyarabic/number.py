@@ -255,6 +255,9 @@ class ArNumbers(object):
         else:
             return "صفر"
 
+    def reverse(self, gender):
+        return 1 if gender == 2  else 2
+
     def _written_block_features(self, number, gender=1, inflection=1, complement=False):
         """
         Spell sub block number of three digits max in Arabic idiom
@@ -309,12 +312,15 @@ class ArNumbers(object):
             items.append( "<EMPTY>")
         elif complement and  tmp_number ==  number == 2:
             items.append( "<EMPTY>")
-        # elif tmp_number == 12 or tmp_number == 2:
-        #     items.append(self._get_numerical_word(tmp_number, tags))
+        elif tmp_number == 12 or tmp_number == 2:
+            # same gender
+            items.append(self._get_numerical_word(tmp_number, tags))
             # items.append(self._individual[tmp_number][gender][inflection])
-        # elif tmp_number <= 10:
-        #     items.append(self._get_numerical_word(tmp_number, tags))
-        #     # items.append(self._individual[int(tmp_number)][gender][inflection])
+        elif 3<=tmp_number <= 10:
+            # reverse gender
+            # tags["gender"] = self.reverse(gender)
+            items.append(self._get_numerical_word(tmp_number, tags))
+            # items.append(self._individual[int(tmp_number)][gender][inflection])
         elif tmp_number <= 19:
             items.append(self._get_numerical_word(tmp_number, tags))
             # items.append(self._individual[int(tmp_number)][gender][inflection])
@@ -375,9 +381,13 @@ class ArNumbers(object):
             tags_new["attached"] = True
             nword2 = self.nbhelper._get_tens_word_by_tags(ten, tags_new, self.vocalized)
             unit = number % 10
-            if unit not in (1,2):
-                tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
-            nword1 = self.nbhelper._get_unit_word_by_tags(unit, tags_new, self.vocalized)
+            if unit == 1:
+                # same gender
+                nword1 = self.nbhelper._get_special_unit_word_by_tags(unit, tags_new, self.vocalized)
+            else:
+                if unit not in (1,2):
+                    tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
+                nword1 = self.nbhelper._get_unit_word_by_tags(unit, tags_new, self.vocalized)
             return nword1 + " " +nword2
         elif number == 10:
             tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
@@ -392,20 +402,9 @@ class ArNumbers(object):
             print("***Units ", number,"'",nword,"'", tags_new )
             return nword
 
+        # TODO: continue to use tables until updating algorithm
+        return self._get_numerical_word_usign_table(number, tags,variant)
 
-
-        lookup_table = self._individual
-        if variant:
-            lookup_table = self._individual_variant
-
-        if number < 20:
-            word = lookup_table.get(number, {}).get(gender,{}).get(inflection,"<N/A>")
-        else:
-            if not attached:
-                word = lookup_table.get(number, {}).get(inflection, "<N/A>")
-            else:
-                word = lookup_table.get(number, {}).get("attached",{}).get(inflection, "<N/A>")
-        return word
 
     def _prepare_complement_tags(self, number, gender=1, inflection=1, complement=False):
         # prepare complement tags
@@ -435,6 +434,28 @@ class ArNumbers(object):
             else:
                 complement_tags["inflection"] = "منصوب"
         return complement_tags
+
+    def _get_numerical_word_usign_table(self, number, tags={}, variant=False):
+        """
+        Get word value by tags
+        """
+        gender = tags.get("gender", 1)
+        inflection = tags.get("inflection", 1)
+        attached = tags.get("attached", False)
+
+        lookup_table = self._individual
+        if variant:
+            lookup_table = self._individual_variant
+
+        if number < 20:
+            word = lookup_table.get(number, {}).get(gender,{}).get(inflection,"<N/A>")
+        else:
+            if not attached:
+                word = lookup_table.get(number, {}).get(inflection, "<N/A>")
+            else:
+                word = lookup_table.get(number, {}).get("attached",{}).get(inflection, "<N/A>")
+        return word
+
 
 def text2number(text):
     """

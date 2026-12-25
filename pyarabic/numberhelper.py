@@ -13,7 +13,7 @@ class ArNumbersHelper:
         inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
         attached = tags.get("attached", False)
         stems = {
-            # 0: {"vocalized": "صِفْر", "unvocalized": "صفر"},
+             0: {"vocalized": "", "unvocalized": ""},
             1: {"vocalized": "وَاحِد", "unvocalized": "واحد"},
             2: {"vocalized": "اِثْن", "unvocalized": "اثن"},
             3: {"vocalized": "ثَلاث", "unvocalized": "ثلاث"},
@@ -24,6 +24,7 @@ class ArNumbersHelper:
             8: {"vocalized": "ثَمَان", "unvocalized": "ثمان"},
             9: {"vocalized": "تِسْع", "unvocalized": "تسع"},
         }
+
         word = stems.get(number, {}).get("vocalized", "")
         if not word:
             return word
@@ -75,6 +76,51 @@ class ArNumbersHelper:
             else:
                 suffix = ""
             word += suffix
+        if vocalized:
+            return word
+        else:
+            return araby.strip_tashkeel(word)
+
+    def _get_special_unit_word_by_tags(self, number, tags={}, vocalized=False):
+        """
+        Get word value by tag
+        """
+        gender = tags.get("gender",1)
+        inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
+        attached = tags.get("attached", False)
+        variant = tags.get("variant", 0)
+        stems = {
+             0: {"vocalized": "صِفْر", "unvocalized": "صفر"},
+            1: {"vocalized": "أَحَدَ", "feminine": "إِحْدَى"},
+        }
+        word = stems.get(number, {}).get("vocalized", "")
+        if not word:
+            return word
+        if number == 1:
+            if gender == nbconst.GenderTag.FEMININE:
+                word = stems.get(number, {}).get("feminine", "")
+        else:
+            # feminin no effect
+            if inflection == nbconst.InflectionTag.MARFOU3:
+                if number == 0:
+                    suffix = araby.DAMMA if attached else araby.DAMMATAN
+                else:
+                    suffix = ""
+                word += suffix
+            elif inflection == nbconst.InflectionTag.MANSOUB:
+                if number == 0:
+                    suffix = araby.FATHA if attached else araby.FATHATAN
+                    if  not attached:
+                        suffix += araby.ALEF
+                else:
+                    suffix = ""
+                word += suffix
+            elif inflection == nbconst.InflectionTag.MAJROUR:
+                if number == 0 :
+                    suffix = araby.KASRA if attached else araby.KASRA
+                else:
+                    suffix = ""
+                word += suffix
         if vocalized:
             return word
         else:
