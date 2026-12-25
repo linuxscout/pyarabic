@@ -570,16 +570,16 @@ def text2number(text):
     partial = 0
     text = araby.strip_tashkeel(text)
     words = text.split(u' ')
+    number_words = dict(nbconst.NUMBER_WORDS, **nbconst.TEXT2NUMBER_WORDS)
     # print words
     for word in words:
-        if word and word != u'واحد' and word[0] in (u'و', u'ف', u'ل', u'ب', u'ك'):
+        if word and word[0] in (u'ف', u'ل', u'ب', u'ك'):
             word = word[1:]
-        # if not word.startswith(u'واحد') and word.startswith(u'و'):
         if startswith_waw(word):
             word = word[1:]
 
-        if word in nbconst.NUMBER_WORDS:
-            actualnumber = nbconst.NUMBER_WORDS[word]
+        if word in number_words:
+            actualnumber = number_words[word]
             if actualnumber % 1000 == 0:
                 # the case of 1000 or 1 million
                 if partial == 0:
@@ -588,7 +588,7 @@ def text2number(text):
                 # re-initiate the partial total
                 partial = 0
             else:
-                partial += nbconst.NUMBER_WORDS[word]
+                partial += number_words[word]
     # add the final partial to total
     total += partial
     return total
@@ -1120,7 +1120,8 @@ def number2ordinal(anumber, feminin=False, case=1):
         for previous, current, next_ in zip(items, items[1:], items[2:]):
             new_tok = ""
             next_value = arbn.get_word_value(next_) if next_ is not END else 0
-            previous_value = arbn.get_word_value(previous) if previous is not START else 0
+            previous_tok = previous[1:] if previous is not START and startswith_waw(previous) else previous
+            previous_value = arbn.get_word_value(previous_tok) if previous is not START else 0
             tmp_tok = current[1:] if startswith_waw(current) else current
             # prepare prefix
             if previous is START:

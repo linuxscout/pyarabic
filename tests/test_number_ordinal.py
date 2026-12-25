@@ -40,6 +40,11 @@ TestData_GROUPS = {
     (FEMININE, '25', u"الخامسة والعشرون", "", CORRECT),
     (FEMININE, '23', u"الثالثة والعشرون", "", CORRECT),
     (FEMININE, '99', u"التاسعة والتسعون", "", CORRECT),
+    # the waw of واحد is not a conjunction
+    (MASCULINE, '21', u"الحادي والعشرون", "", CORRECT),
+    (FEMININE, '21', u"الحادية والعشرون", "", CORRECT),
+    (MASCULINE, '111', u"المئة والحادي عشر", "", CORRECT),
+    (FEMININE, '115', u"المئة والخامسة عشرة", "", CORRECT),
 ],
 "tens":[
     (FEMININE, '30', u"الثلاثون", "", CORRECT),
