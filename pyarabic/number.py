@@ -41,29 +41,38 @@ except ImportError:
     from . import numberhelper
 # WAW_JOINER = u' و '
 WAW_JOINER = u' و'
-
+GENDER_ML = 1
+GENDER_FM = 2
+CASE_RF3 = 1
+CASE_NSB = 2
+CASE_JR  = 3
 class ArNumbers(object):
     '''
     Arabic number class
     '''
-    _individual = {}
-    _feminine = 1
-    _format = 1
+    # _individual = {}
+    # _feminine = 1
+    # _format = 1
 
 
     ##"""
     ##     * Loads initialize values
     ##"""
-    def __init__(self, gender=1, case=1, type="number"):
-        self._format = case
+    def __init__(self, gender=GENDER_ML, case=CASE_RF3, type="number"):
+        # self._format = case
+        self._inflection = case
         self._type = type
         self._gender = gender
-        self._feminine = gender
+        # self._feminine = gender
         self.vocalized = False
         self._individual = nbconst.INDIVIDUALS
         self._individual_variant = nbconst.INDIVIDUALS_VARIANT
         self.complications = nbconst.COMPLICATIONS
         self.nbhelper = numberhelper.ArNumbersHelper()
+
+    @property
+    def _format(self):
+        return self._inflection
 
     def set_feminine(self, value=2):
         """
@@ -73,13 +82,19 @@ class ArNumbers(object):
          @return: True if success, or False if fail
          @rtype: boolean
          """
-
-        flag = True
-        if value in (1, 2):
-            self._feminine = value
-        else:
-            flag = False
-        return flag
+        self.set_gender(value)
+        # if value in (GENDER_FM, GENDER_ML):
+        #     self._feminine = value
+    def set_gender(self, value):
+        """
+         Set the gender flag of the counted object
+         @param value: value Counted object feminine (1 for masculine & 2 for feminine)
+         @type value: integer
+         @return: True if success, or False if fail
+         @rtype: boolean
+         """
+        if value in (GENDER_FM, GENDER_ML):
+            self._gender = value
 
     def set_format(self, value):
         """
@@ -89,16 +104,13 @@ class ArNumbers(object):
         @return: True if success, or False if fail
         @rtype: boolean
         """
+        self.set_inflection(value)
+        # if value in (CASE_RF3, CASE_NSB, CASE_JR):
+        #     self._format = value
 
-        flag = True
-
-        if value in (1, 2,3):
-            self._format = value
-        else:
-            flag = False
-        return flag
     def enable_vocalization(self):
         self.vocalized = True
+
     def disabble_vocalization(self):
         self.vocalized = False
 
@@ -108,7 +120,35 @@ class ArNumbers(object):
         @return: return current setting of counted object feminine flag
         @rtype: integer
         """
-        return self._feminine
+        return self.get_gender()
+
+    def get_gender(self):
+        """
+        Get the feminine flag of counted object
+        @return: return current setting of counted object feminine flag
+        @rtype: integer
+        """
+        return self._gender
+    def is_fem(self):
+        """
+        get if is feminine
+        @return: return current setting of counted object feminine flag
+        @rtype: Boolean
+        """
+        return self._gender == GENDER_FM
+    def is_male(self):
+        """
+        get if is masculine
+        @return: return current setting of counted object feminine flag
+        @rtype: integer
+        """
+        return self._gender == GENDER_ML
+
+    def reverse(self, gender):
+        """
+        Reverse the gender flag of the counted object
+        """
+        return GENDER_FM if gender == GENDER_ML  else GENDER_ML
 
     def get_format(self):
         """
@@ -116,8 +156,25 @@ class ArNumbers(object):
         @return: return current setting of counted object grammer position flag
         @rtype: integer
         """
-
+        return self.get_inflection()
         return self._format
+
+    def get_inflection(self):
+        """
+        Get the grammer position flag of counted object
+        @return: return current setting of counted object grammer position flag
+        @rtype: integer
+        """
+        return self._inflection
+
+    def set_inflection(self, value):
+        """
+        Get the grammer position flag of counted object
+        @return: return current setting of counted object grammer position flag
+        @rtype: integer
+        """
+        if value in (CASE_RF3, CASE_NSB, CASE_JR):
+            self._inflection = value
 
     def get_word_value(self, word):
         """
@@ -125,7 +182,6 @@ class ArNumbers(object):
         @return: return  a value for a word
         @rtype: integer
         """
-
         return nbconst.NUMBER_WORDS.get(word, 0)
 
     def int2str(self, number, output_charset=None, main=None):
@@ -165,40 +221,7 @@ class ArNumbers(object):
         """
         number = 1000**(order)
         return self.nbhelper._get_thausands_multiples_word_by_tags(number, tags, self.vocalized)
-        return word
-        inflection = tags.get('inflection', "")
-        number_tag = tags.get('number_tag', 1)
 
-        if number_tag == 1:
-            if inflection == nbconst.InflectionTag.MARFOU3:
-                index = 4
-            elif inflection == nbconst.InflectionTag.MANSOUB:
-                index = 5
-            elif inflection == nbconst.InflectionTag.MAJROUR:
-                index = 4
-            else:
-                index = 4
-        elif number_tag == 2:
-            if inflection == nbconst.InflectionTag.MARFOU3:
-                index = 1
-            elif inflection == nbconst.InflectionTag.MANSOUB:
-                index = 2
-            elif inflection == "مجرور":
-                index = 2
-            else:
-                index = 1
-        elif number_tag == 3:
-            if inflection == nbconst.InflectionTag.MARFOU3:
-                index = 3
-            elif inflection == nbconst.InflectionTag.MANSOUB:
-                index = 3
-            elif inflection == nbconst.InflectionTag.MAJROUR:
-                index = 3
-            else:
-                index = 5
-        else:
-            index = 5
-        return self.complications[order][index]
 
 
     def _int2str(self, number_str):
@@ -271,8 +294,6 @@ class ArNumbers(object):
         print('Zero', word)
         return word
 
-    def reverse(self, gender):
-        return 1 if gender == 2  else 2
 
     def _written_block_features(self, number, gender=1, inflection=1, complement=False):
         """
@@ -317,11 +338,6 @@ class ArNumbers(object):
                 items.append( "<REPEAT>")
             else:
                 items.append(self._get_numerical_word(tmp_number, tags))
-        # if tmp_number ==  1 :
-        #     if complement:
-        #         items.append( "<EMPTY>")
-        #     else:
-        #         items.append(self._get_numerical_word(tmp_number, tags))
         elif complement and  tmp_number ==   2:
             items.append( "<REPEAT>")
 
@@ -332,38 +348,6 @@ class ArNumbers(object):
             # reverse gender
             tags["gender"] = self.reverse(gender)
             items.append(self._get_numerical_word(tmp_number, tags))
-        # elif tmp_number == 11 or tmp_number == 12:
-        #     # same gender,
-        #     # special form of One and two
-        #     tags_unit = {"gender": gender, "inflection": inflection,
-        #                  "attached": True,
-        #                  }
-        #     unit = tmp_number % 10
-        #     if unit == 1:
-        #         tags_unit["variant"] = 1
-        #     ten = tmp_number - unit
-        #     nw_unit = self._get_numerical_word(unit, tags_unit)
-        #     tags_10 = {"gender": gender, "inflection": 2, "attached": True}
-        #     nw_ten = self._get_numerical_word(ten, tags_10)
-        #     items.append(nw_unit+ " "+nw_ten)
-
-        # elif tmp_number in (21,31,41,51,61,71,81,91,
-        #                     22,32,42,52,62,72,82,92,):
-        #     # same gender,
-        #     # special form of One and two
-        #     tags_unit = {"gender": gender, "inflection": inflection,
-        #                  "attached": False,
-        #                  }
-        #     unit = tmp_number % 10
-        #     ten = tmp_number - unit
-        #     if unit == 1 and gender == 2:
-        #         tags_unit["variant"] = 1
-        #     tags_20 = {"gender": gender, "inflection": inflection, "attached": False}
-        #
-        #     nw_unit = self._get_numerical_word(unit, tags_unit)
-        #     nw_ten = self._get_numerical_word(ten, tags_20)
-        #     items.append(nw_unit)
-        #     items.append(nw_ten)
 
         elif 11<=tmp_number <= 19:
             # same gender,
@@ -403,22 +387,6 @@ class ArNumbers(object):
             tags_20 = {"gender": gender, "inflection": inflection, "attached": False}
             nw_ten = self._get_numerical_word(ten, tags_20)
             items.append(nw_ten)
-        # else:
-        #     ones = tmp_number % 10
-        #     tens = (tmp_number // 10) * 10
-        #     tens = int(tens)
-        #
-        #     if ones == 2:
-        #         # nword = self._get_numerical_word(tmp_number, tags)
-        #         items.append(self._get_numerical_word(ones, tags))
-        #         # items.append( \
-        #         #         self._individual[ones][gender][inflection])
-        #     elif ones > 0:
-        #         items.append(self._get_numerical_word(ones, tags))
-        #         # items.append(self._individual[ones][gender][inflection])
-        #     items.append(self._get_numerical_word(tens, tags))
-        #     # items.append(self._individual[tens][inflection])
-
         if u'' in items:
             items.remove(u'')
         string_ = WAW_JOINER.join(items)
@@ -450,11 +418,9 @@ class ArNumbers(object):
 
         if number >= 100:
             nword = self.nbhelper._get_hundreds_word_by_tags(number, tags_new, self.vocalized)
-            print("***X", number,"'",nword,"'", tags_new )
             return nword
         elif number >= 10:
             nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, self.vocalized)
-            print("***Tens ", number,"'",nword,"'", tags_new )
             return nword
         # working on
         elif number < 10:
@@ -462,41 +428,7 @@ class ArNumbers(object):
                 nword = self.nbhelper._get_special_unit_word_by_tags(number, tags_new, self.vocalized)
             else:
                 nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
-            print("***Units ", number,"'",nword,"'", tags_new )
             return nword
-        #
-        # elif 13<=number <=19:
-        #     ten = 10
-        #     tags_new["attached"] = True
-        #     nword2 = self.nbhelper._get_tens_word_by_tags(ten, tags_new, self.vocalized)
-        #     unit = number % 10
-        #     if unit == 1:
-        #         # same gender
-        #         nword1 = self.nbhelper._get_special_unit_word_by_tags(unit, tags_new, self.vocalized)
-        #     else:
-        #         if unit not in (1,2):
-        #             tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
-        #         nword1 = self.nbhelper._get_unit_word_by_tags(unit, tags_new, self.vocalized)
-        #     return nword1 + " " +nword2
-        # elif number == 10:
-        #     # tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
-        #     nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, self.vocalized)
-        #     print("***Tens ", number,"'",nword,"'", tags_new )
-        #     return nword
-        # elif number < 10:
-        #     if variant == 1:
-        #         nword = self.nbhelper._get_special_unit_word_by_tags(number, tags_new, self.vocalized)
-        #     else:
-        #         # inverse gender
-        #         if number not in (1,2):
-        #             tags_new["gender"] = nbconst.GenderTag.FEMININE if gender == 1 else nbconst.GenderTag.MASCULINE
-        #         nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
-        #     print("***Units ", number,"'",nword,"'", tags_new )
-        #     return nword
-        #
-        # # TODO: continue to use tables until updating algorithm
-        # return self._get_numerical_word_usign_table(number, tags,variant)
-
 
     def _prepare_complement_tags(self, number, gender=1, inflection=1, complement=False):
         # prepare complement tags
@@ -538,7 +470,8 @@ class ArNumbers(object):
                     repeated_complement_tags["inflection"] = "مرفوع" if inflection == 1 else "مجرور"
 
         return complement_tags, repeated_complement_tags
-
+    # TODO:remove
+    #  @deprecated
     def _get_numerical_word_usign_table(self, number, tags={}, variant=False):
         """
         Get word value by tags
