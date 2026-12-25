@@ -304,19 +304,30 @@ class ArNumbers(object):
                 number_str = number_str[:len(number_str) - 3]
             blocks.append(number_str)
             blocks_num = len(blocks) - 1
+            ### build a table of partial total
+            ## to be used to determine if the block is the last one
+            sums = []
+            sum = 0
+            for i, b in enumerate(blocks):
+                sum += int(b) * 10 ** (3 * i)
+                sums.append(sum)
+            #--------------------
             i = blocks_num
             inflection = self.get_inflection()
             while i >= 0:  # (i = blocks_num i > = 0 i--):
+                is_last_bloc =  i==0  or (i!=0 and sums[i-1] == 0)
                 number = math.floor(int(blocks[i]))
                 gender = 1 if i!=0 else self.get_gender()
 
-                complement = True if i!=0 else False #self.has_counted_noun()
+                complement = True if i!=0 else (self.has_counted_noun() and is_last_bloc)
+                final_complement = self.has_counted_noun() and is_last_bloc
 
                 text = self._written_block_features(number, gender, inflection, complement)
                 complement_tags, repeated_complement_tags = self._prepare_complement_tags(number,
                                                                                           gender,
                                                                                           inflection,
-                                                                                          complement
+                                                                                          complement,
+                                                                                          final_complement
                                                                                           )
                 if text:
                     if i != 0:
@@ -483,12 +494,14 @@ class ArNumbers(object):
                 nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
             return nword
 
-    def _prepare_complement_tags(self, number, gender=GENDER_ML, inflection=CASE_RF3, complement=False):
+    def _prepare_complement_tags(self, number, gender=GENDER_ML, inflection=CASE_RF3,
+                                 complement=False,
+                                 complement_extra = False):
         # prepare complement tags
         complement_tags = {"inflection":"",
                            "number_tag":"",
                            "gender":"",
-                           # "attached":complement,
+                           "attached":complement_extra,
                            }
         repeated_complement_tags = {}
         if complement:
@@ -520,11 +533,11 @@ class ArNumbers(object):
                 if number%100 == 2:
                     repeated_complement_tags["number_tag"] = nbconst.NumberTag.DUAL
                     repeated_complement_tags["inflection"] = "مرفوع" if inflection == 1 else "منصوب"
-                    # repeated_complement_tags["attached"] = complement
+                    repeated_complement_tags["attached"] = complement_extra
                 elif number%100 == 1:
                     repeated_complement_tags["number_tag"] = nbconst.NumberTag.SINGULAR
                     repeated_complement_tags["inflection"] = "مرفوع" if inflection == 1 else "مجرور"
-                    # repeated_complement_tags["attached"] = complement
+                    repeated_complement_tags["attached"] = complement_extra
 
         return complement_tags, repeated_complement_tags
     # TODO:remove
