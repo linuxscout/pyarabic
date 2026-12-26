@@ -445,6 +445,17 @@ class NumberTestCase(unittest.TestCase):
         self.assertEqual(nb.number2text("125..5"), u"صفر")
         self.assertEqual(nb.number2ordinal(125), u"المئة والخامس والعشرون")
 
+    def test_number_phrases_with_prefix(self):
+        # the first word of a number phrase can carry a prefix (ب، ل، ف، ك)
+        text = u"اشتريت بخمسة وعشرين دينارا وبقيت لثلاثة أيام"
+        wordlist = text.split()
+        self.assertEqual(nb.detect_number_phrases_position(wordlist), [(1, 2), (5, 5)])
+        self.assertEqual(nb.extract_number_phrases(text), [u"بخمسة وعشرين", u"لثلاثة"])
+        self.assertEqual(nb.extract_number_context(text),
+                         [(u"اشتريت", u"بخمسة وعشرين", u"دينارا"), (u"وبقيت", u"لثلاثة", u"أيام")])
+        # a prefix is only accepted on the first word
+        self.assertEqual(nb.detect_number_phrases_position([u"ثلاثة", u"بخمسة"]), [(0, 0)])
+
     def test_get_word_value(self):
         an = nb.ArNumbers()
         self.assertEqual(an.get_word_value('عشرون'), 20)
