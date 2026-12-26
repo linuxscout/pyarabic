@@ -13069,7 +13069,7 @@ TEXT2 = u"""
 PROPER_NOUNS = {}
 for line in TEXT.split('\n'):
     if not line.startswith('#'):
-        line = line.split('\t')
+        line = line.rsplit(None, 1)
         if len(line) >= 2:
             lexeme = line[0]
             label = line[1]

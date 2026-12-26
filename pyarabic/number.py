@@ -166,6 +166,20 @@ class ArNumbers(object):
         """
         return self._gender == GENDER_ML
 
+    def is_marfou3(self, inflection):
+        return inflection == nbconst.InflectionTag.MARFOU3
+    def is_mansoub(self, inflection):
+        return inflection == nbconst.InflectionTag.MANSOUB
+    def is_majrour(self, inflection):
+        return inflection == nbconst.InflectionTag.MAJROUR
+
+    def is_signular(self, number_tag):
+        return number_tag == nbconst.NumberTag.SINGULAR
+    def is_dual(self, number_tag):
+        return number_tag == nbconst.NumberTag.DUAL
+    def is_plural(self, number_tag):
+        return number_tag == nbconst.NumberTag.PLURAL
+
     def reverse(self, gender):
         """
         Reverse the gender flag of the counted object
@@ -240,6 +254,14 @@ class ArNumbers(object):
         }
         return gender_map.get(num_code,num_code)
 
+    def map_number_tag(self, num_code):
+        mapping = {
+            nbconst.NumberTag.SINGULAR:"مفرد",
+            nbconst.NumberTag.DUAL:"مثنى",
+            nbconst.NumberTag.PLURAL: "جمع",
+        }
+        return mapping.get(num_code, num_code)
+
     def int2str(self, number, output_charset=None, main=None):
         """
          Spell integer number in Arabic idiom
@@ -304,19 +326,30 @@ class ArNumbers(object):
                 number_str = number_str[:len(number_str) - 3]
             blocks.append(number_str)
             blocks_num = len(blocks) - 1
+            ### build a table of partial total
+            ## to be used to determine if the block is the last one
+            sums = []
+            sum = 0
+            for i, b in enumerate(blocks):
+                sum += int(b) * 10 ** (3 * i)
+                sums.append(sum)
+            #--------------------
             i = blocks_num
             inflection = self.get_inflection()
             while i >= 0:  # (i = blocks_num i > = 0 i--):
+                is_last_bloc =  i==0  or (i!=0 and sums[i-1] <= 2)
                 number = math.floor(int(blocks[i]))
                 gender = 1 if i!=0 else self.get_gender()
 
-                complement = True if i!=0 else False #self.has_counted_noun()
+                complement = True if i!=0 else (self.has_counted_noun() and is_last_bloc)
+                final_complement = self.has_counted_noun() and is_last_bloc
 
                 text = self._written_block_features(number, gender, inflection, complement)
                 complement_tags, repeated_complement_tags = self._prepare_complement_tags(number,
                                                                                           gender,
                                                                                           inflection,
-                                                                                          complement
+                                                                                          complement,
+                                                                                          final_complement
                                                                                           )
                 if text:
                     if i != 0:
@@ -331,7 +364,7 @@ class ArNumbers(object):
                             repeated_thausands_word = self._get_thausands_multiples_words(i, repeated_complement_tags)
 
                             text += "" + WAW_JOINER.join([thausands_word, repeated_thausands_word])
-                            print("YYYY-", text, repeated_complement_tags)
+                            # print("YYYY-", text, repeated_complement_tags)
                         else:
                             text += " " + thausands_word
 
@@ -352,7 +385,6 @@ class ArNumbers(object):
                     "gender": self.get_feminine(),
                     "attached":False,}
         word = self.nbhelper._get_special_unit_word_by_tags(0, tags_zero, self.vocalized)
-        print('Zero', word)
         return word
 
 
@@ -380,10 +412,12 @@ class ArNumbers(object):
         items = []
 
         if number > 99:
-            if number == 200 and complement:
+            if 200 <= number <= 202 and complement:
                 tags_200 = {"gender": gender, "inflection": inflection,
-                        "attached": complement
+                            "attached": complement
+
                             }
+                nword = self._get_numerical_word(200, tags_200)
                 items.append(self._get_numerical_word(200, tags_200))
             else:
                 hundred = (number // 100) * 100
@@ -483,12 +517,14 @@ class ArNumbers(object):
                 nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
             return nword
 
-    def _prepare_complement_tags(self, number, gender=GENDER_ML, inflection=CASE_RF3, complement=False):
+    def _prepare_complement_tags(self, number, gender=GENDER_ML, inflection=CASE_RF3,
+                                 complement=False,
+                                 complement_extra = False):
         # prepare complement tags
         complement_tags = {"inflection":"",
                            "number_tag":"",
                            "gender":"",
-                           # "attached":complement,
+                           "attached":complement_extra,
                            }
         repeated_complement_tags = {}
         if complement:
@@ -520,11 +556,11 @@ class ArNumbers(object):
                 if number%100 == 2:
                     repeated_complement_tags["number_tag"] = nbconst.NumberTag.DUAL
                     repeated_complement_tags["inflection"] = "مرفوع" if inflection == 1 else "منصوب"
-                    # repeated_complement_tags["attached"] = complement
+                    repeated_complement_tags["attached"] = complement_extra
                 elif number%100 == 1:
                     repeated_complement_tags["number_tag"] = nbconst.NumberTag.SINGULAR
                     repeated_complement_tags["inflection"] = "مرفوع" if inflection == 1 else "مجرور"
-                    # repeated_complement_tags["attached"] = complement
+                    repeated_complement_tags["attached"] = complement_extra
 
         return complement_tags, repeated_complement_tags
     # TODO:remove
@@ -612,7 +648,7 @@ def number2text(anumber):
     if type(anumber) is int or type(anumber) is float:
         anumber = str(anumber)
     # if the given type is str/unicode, test if it's a valid number
-    elif type(anumber) is str or type(anumber) is unicode:
+    elif type(anumber) is str:
         try:
             a = float(anumber);
         except ValueError:
@@ -918,7 +954,7 @@ def detect_number_phrases_position(wordlist):
         word_nm = araby.strip_tashkeel(word)
         key = word_nm
         # the first word can have prefixes
-        if word_nm and not startnumber and word_nm != u'واحد' \
+        if word_nm and startnumber < 0 and word_nm != u'واحد' \
                 and word_nm[0] in (u'و', u'ف', u'ل', u'ب', u'ك'):
             key = word_nm[1:]
         elif startswith_waw(word_nm):
@@ -990,7 +1026,8 @@ def detect_numbers(wordlist):
             taglist.append("O")
     return taglist
 
-
+#TODO:To remove
+# @deprecated
 def detect_number_words(text):
     """
     Detect number words in a text.
@@ -1022,9 +1059,6 @@ def detect_number_words(text):
             sim_unit = araby.vocalized_similarity(voc_unit, nextword)
 
             if sim < 0:
-                # ~ print u'\t'.join([str(sim), u' '.join(numberedwords), vocalized,
-                # ~ str(numeric), u' '.join([previous, phrase, nextword]),
-                # ~ nextword, voc_unit, str(sim_unit)]).encode('utf8')
                 print(u'\t'.join([str(sim), u' '.join(numberedwords), u' '.join(vocalized)]))
                 print(str(numeric), u' '.join([previous, phrase, nextword]))
                 print(u'\t'.join([nextword, voc_unit, str(sim_unit)]))
@@ -1068,7 +1102,6 @@ def pre_tashkeel_number(wordlist):
         vocalized_list.extend(vocalized)
         chunk = []
     return vocalized_list
-
 
 def number2ordinal(anumber, feminin=False, case=1):
     """

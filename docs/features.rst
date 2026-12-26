@@ -512,16 +512,6 @@ Detect number words in a text and return a taglist as BIO.
     >>> detect_numbers(wordlist)
     ['DO', 'DB', 'DI', 'DI', 'DO', 'DO', 'DB', 'DI', 'DO']
 
--  استخلاص العبارات العددية وإرجاع الجمل
-
-Detect number words in a text, return strings.
-
-.. code:: python
-
-    >>> from pyarabic.number import detect_number_words
-    >>> detect_number_words(u"وجدت خمسمئة وثلاثة وعشرين دينارا")
-    خمسمئة وثلاثة وعشرين
-
 -  تشكيل أولي للعبارات العددية
 
 Vocalized a number clauses in a text.

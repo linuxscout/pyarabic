@@ -312,6 +312,8 @@ TestData_majrour_GROUPS = {
         (MASCULINE, '110000', 'مئة وعشرة آلاف', "", CORRECT),
         (MASCULINE, '101000', 'مئة ألف وألف', "", CORRECT),
         (MASCULINE, '102000', 'مئة ألف وألفين', "", CORRECT),
+        (MASCULINE, '201000', 'مئتي ألف وألف', "", CORRECT),
+        (MASCULINE, '202000', 'مئتي ألف وألفين', "", CORRECT),
     ],
     "millions": [
     (FEMININE,'1000000', u"مليون", "", CORRECT),
@@ -457,6 +459,16 @@ class NumberTestCase(unittest.TestCase):
                     words = an.int2str(str(number))
                     with self.subTest(words=words):
                         self.assertEqual(nb.text2number(words), number)
+    def test_number_phrases_with_prefix(self):
+        # the first word of a number phrase can carry a prefix (ب، ل، ف، ك)
+        text = u"اشتريت بخمسة وعشرين دينارا وبقيت لثلاثة أيام"
+        wordlist = text.split()
+        self.assertEqual(nb.detect_number_phrases_position(wordlist), [(1, 2), (5, 5)])
+        self.assertEqual(nb.extract_number_phrases(text), [u"بخمسة وعشرين", u"لثلاثة"])
+        self.assertEqual(nb.extract_number_context(text),
+                         [(u"اشتريت", u"بخمسة وعشرين", u"دينارا"), (u"وبقيت", u"لثلاثة", u"أيام")])
+        # a prefix is only accepted on the first word
+        self.assertEqual(nb.detect_number_phrases_position([u"ثلاثة", u"بخمسة"]), [(0, 0)])
 
     def test_get_word_value(self):
         an = nb.ArNumbers()
