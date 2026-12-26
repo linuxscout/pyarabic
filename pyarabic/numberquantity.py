@@ -128,9 +128,7 @@ class NumberQuantity(nb.ArNumbers):
         elif text.endswith("<REPEAT>"):
             text = text.replace("و<REPEAT>", "")
             qword2nd = self._get_quantity_words(number, unity, qty_tags_2nd)
-
             text += "" + nb.WAW_JOINER.join([qword, qword2nd])
-        #     # print("YYYY-", text, repeated_complement_tags)
         else:
             text += " " + qword
         return text
@@ -156,6 +154,7 @@ class NumberQuantity(nb.ArNumbers):
         number_tag = tags.get("number_tag", nbconst.NumberTag.SINGULAR)
         vocalized = tags.get("vocalized")
 
+        # ntag_key = self.map_number_tag(number_tag)
         ntag_key = self.map_number_tag(number_tag)
         inf_tag_key = self.map_inflection(inflection)
 
@@ -170,7 +169,7 @@ class NumberQuantity(nb.ArNumbers):
 
         if not unity_table:
             # return a unity with tags
-            return f"{unity}-{number_tag}-{inflection}"
+            return f"{unity}-{ntag_key}-{inflection}"
 
 
         vocalizedunit = unity_table.get(ntag_key, {}).get(inf_tag_key, unit_nm)
