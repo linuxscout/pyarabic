@@ -38,7 +38,7 @@ class NumberQuantity(nb.ArNumbers):
     def get_unity_gender(self, unity=""):
 
         gender = nbconst.VOCALIZED_UNITY_TABLE.get(unity, {}).get("gender", nb.GENDER_ML)
-        return nb.GENDER_FM if gender == "feminine" else nb.GENDER_ML
+        return nb.GENDER_FM if gender == "مؤنث" else nb.GENDER_ML
 
     def map_number_tag(self, num_code):
         mapping = {
