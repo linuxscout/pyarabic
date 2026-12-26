@@ -1,7 +1,6 @@
 
 import unittest
 
-from build.lib.pyarabic.number import text2number
 from pyarabic import araby
 from pyarabic.number import (
     detect_number_phrases_position,
