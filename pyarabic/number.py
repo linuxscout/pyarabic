@@ -377,7 +377,6 @@ class ArNumbers(object):
                     "gender": self.get_feminine(),
                     "attached":False,}
         word = self.nbhelper._get_special_unit_word_by_tags(0, tags_zero, self.vocalized)
-        print('Zero', word)
         return word
 
 
@@ -411,7 +410,6 @@ class ArNumbers(object):
 
                             }
                 nword = self._get_numerical_word(200, tags_200)
-                print("PPPPPP", number,nword, tags_200)
                 items.append(self._get_numerical_word(200, tags_200))
             else:
                 hundred = (number // 100) * 100
