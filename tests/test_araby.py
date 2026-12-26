@@ -7,6 +7,7 @@ from __future__ import (
     division,
     )
 import unittest
+import unicodedata
 import sys
 sys.path.append('../pyarabic')
 import pyarabic.araby as ar
@@ -53,6 +54,14 @@ class ArabyTestCase(unittest.TestCase):
         
         self.assertEqual(ar.joint(l,m), word)
         self.assertEqual(ar.separate(ar.joint(letters,marks)), (letters,marks))
+
+    def test_separate_vowel_before_shadda(self):
+        """Test that Unicode NFC order keeps the vowel of the shadda"""
+        for haraka in (ar.FATHA, ar.FATHATAN):
+            shadda_first = u"مد" + ar.SHADDA + haraka
+            nfc = unicodedata.normalize("NFC", shadda_first)
+            self.assertEqual(ar.separate(nfc), ar.separate(shadda_first))
+            self.assertIn(haraka, ar.joint(*ar.separate(nfc)))
     
     def test_vocalized_similarity(self):
         """Test vocalized_similarity function ?"""
