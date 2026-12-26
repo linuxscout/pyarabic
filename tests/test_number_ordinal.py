@@ -48,6 +48,7 @@ TestData_GROUPS = {
 ],
   "hundreds": [
     (MASCULINE, '111', u"المئة والحادي عشر", "", CORRECT),
+    (FEMININE, '115', u"المئة والحادية عشرة", "", CORRECT),
     (FEMININE, '111', u"المئة والحادية عشرة", "", CORRECT),
     (FEMININE, '211', u"المئة والحادية عشرة", "", CORRECT),
     (MASCULINE, '900', u"التسعمئة", "", CORRECT),
