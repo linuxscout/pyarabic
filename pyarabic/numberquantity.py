@@ -6,7 +6,36 @@ from . import number as nb
 class NumberQuantity(nb.ArNumbers):
     def __init__(self, case=nb.CASE_RF3, type="quantity"):
         super().__init__(gender=nb.GENDER_ML, case=case, type=type, with_counted_noun=True)
+        self.select_table = "default"
+        self.default_unity_table = nbconst.VOCALIZED_UNITY_TABLE
+        self.custom_unity_table = {}
+        self.custom_unity_short_table = {}
 
+    def is_available_unit(self, unit):
+        """
+        Check if a unit is available in unity table
+        """
+        return bool(unit in self.default_unity_table)
+
+    def show_available_units(self, unit):
+        """
+        Show available units
+        """
+        units = list(self.default_unity_table.keys())
+        custom_units = [unit+"[custom]" for u in self.custom_unity_table]
+        short_custom_units = [unit+"[short-custom]" for u in self.custom_unity_table]
+        return units + custom_units + short_custom_units
+
+    def add_custom_unit(self, unit):
+        """ Add costumized unit"""
+        # check format
+        if True:
+            self.custom_unity_table[unit] = unit
+    def add_custom_short_unit(self, unit):
+        """ Add costumized short unit (needed cases only)"""
+        # check format
+        if True:
+            self.custom_unity_short_table[unit] = unit
 
     def number2quantity(self, number, unity="", inflection = nb.CASE_RF3, vocalized=False):
         """
@@ -56,13 +85,21 @@ class NumberQuantity(nb.ArNumbers):
         number_tag = tags.get("number_tag", nbconst.NumberTag.SINGULAR)
         vocalized = tags.get("vocalized")
 
-        unit_nm = araby.strip_tashkeel(unity)
-        unity_table = nbconst.VOCALIZED_UNITY_TABLE.get(unit_nm, {})
-        if not unity_table:
-            return unity
-
         ntag_key = self.map_number_tag(number_tag)
         inf_tag_key = self.map_inflection(inflection)
+
+        unit_nm = araby.strip_tashkeel(unity)
+        if self.select_table == "default":
+            unity_table = nbconst.VOCALIZED_UNITY_TABLE.get(unit_nm, {})
+        elif self.select_table == "custom":
+            unity_table = nbconst.custom_unity_table.get(unit_nm, {})
+        elif self.select_table == "short":
+            unity_table = nbconst.custom_unity_short_table.get(unit_nm, {})
+        if not unity_table:
+            # return a unity with tags
+            return f"{unity}-{number_tag}-{inflection}"
+
+
         vocalizedunit = unity_table.get(ntag_key, {}).get(inf_tag_key, unit_nm)
         if vocalized:
             return vocalizedunit
