@@ -2,6 +2,7 @@
 # -*- coding=utf-8 -*-
 import unittest
 import pyarabic.number as nb
+import pyarabic.numberordinal as nord
 
 NUMERIC = "number"
 MASCULINE="masculine"
@@ -230,7 +231,10 @@ class NumberTestCase(unittest.TestCase):
 
     def compare(self,gender, number, words, message=None, expected_match=True, case=1):
         feminine = True if gender == 'feminine'else False
-        output = nb.number2ordinal(number, feminine, case)
+
+        output = nord.number2ordinal(number, feminine, case)
+        # output = nb.number2ordinal(number, feminine, case)
+
         self.assertEqual(output==words,expected_match,
                               f"{message} -{gender}: {number} → {output!r}, expected {words!r}")
 
@@ -245,7 +249,7 @@ class NumberTestCase(unittest.TestCase):
     def test_gender_unvocalized_marfou3(self):
         samples_groups = TestData_GROUPS
         self.check_set(samples_groups)
-
+    # @unittest.skip("skipping test")
     def test_gender_unvocalized_mansoub(self):
         samples_groups = TestData_mansoub_GROUPS
         self.check_set(samples_groups, case=2)

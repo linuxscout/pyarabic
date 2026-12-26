@@ -254,6 +254,14 @@ class ArNumbers(object):
         }
         return gender_map.get(num_code,num_code)
 
+    def map_number_tag(self, num_code):
+        mapping = {
+            nbconst.NumberTag.SINGULAR:"مفرد",
+            nbconst.NumberTag.DUAL:"مثنى",
+            nbconst.NumberTag.PLURAL: "جمع",
+        }
+        return mapping.get(num_code, num_code)
+
     def int2str(self, number, output_charset=None, main=None):
         """
          Spell integer number in Arabic idiom
@@ -640,7 +648,7 @@ def number2text(anumber):
     if type(anumber) is int or type(anumber) is float:
         anumber = str(anumber)
     # if the given type is str/unicode, test if it's a valid number
-    elif type(anumber) is str or type(anumber) is unicode:
+    elif type(anumber) is str:
         try:
             a = float(anumber);
         except ValueError:
@@ -1096,7 +1104,6 @@ def pre_tashkeel_number(wordlist):
         vocalized_list.extend(vocalized)
         chunk = []
     return vocalized_list
-
 
 def number2ordinal(anumber, feminin=False, case=1):
     """
