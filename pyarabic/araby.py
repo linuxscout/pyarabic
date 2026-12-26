@@ -1290,6 +1290,14 @@ def vocalized_similarity(word1, word2):
                 last1 = stack1.pop()
                 last2 = stack2.pop()
                 err_count += 1
+    # the letters left in the longer word set a minimum of differences
+    extra = 0
+    for last, rest in ((last1, stack1), (last2, stack2)):
+        while last != None:
+            if last not in vowels and last != SHADDA:
+                extra += 1
+            last = rest.pop()
+    err_count = max(err_count, extra)
     if err_count > 0:
         return -err_count
     else:
