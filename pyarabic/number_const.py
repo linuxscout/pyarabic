@@ -23,11 +23,8 @@ try:
     from enum import StrEnum
 except ImportError:
     class StrEnum(str, Enum):
-        VALUE1 = "value1"
-        VALUE2 = "value2"
-        VALUE3 = "value3"
         def __str__(self):
-            return str.__str__(self)
+            return self.value
 
 class NumberTag(IntEnum):
     SINGULAR = 1
