@@ -128,7 +128,7 @@ class TestNumberFunctions(unittest.TestCase):
                 actual = araby.tokenize(case["text"])
                 expected = case["tokens"]
 
-                self.assertEqual(actual, expected, f"'{case["text"]}'")
+                self.assertEqual(actual, expected, f"'{case['text']}'")
 
     def test_extract_number_phrases(self):
         for case in self.test_cases:
