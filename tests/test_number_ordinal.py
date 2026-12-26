@@ -47,7 +47,9 @@ TestData_GROUPS = {
     (MASCULINE, '90', u"التسعون", "", CORRECT),
 ],
   "hundreds": [
-    (FEMININE, '300', u"الثلاثمئة", "", CORRECT),
+    (MASCULINE, '111', u"المئة والحادي عشر", "", CORRECT),
+    (FEMININE, '111', u"المئة والحادية عشرة", "", CORRECT),
+    (FEMININE, '211', u"المئة والحادية عشرة", "", CORRECT),
     (MASCULINE, '900', u"التسعمئة", "", CORRECT),
     (MASCULINE, '910', u"التسعمئة والعاشر", "", CORRECT),
     (FEMININE, '910', u"التسعمئة والعاشرة", "", CORRECT),
@@ -233,10 +235,10 @@ class NumberTestCase(unittest.TestCase):
         feminine = True if gender == 'feminine'else False
 
         output = nord.number2ordinal(number, feminine, case)
-        # output = nb.number2ordinal(number, feminine, case)
+        n2t = nb.number2text(number)
 
         self.assertEqual(output==words,expected_match,
-                              f"{message} -{gender}: {number} → {output!r}, expected {words!r}")
+                              f"{message} -{gender}: {number} → {output!r}, expected {words!r}  n2t:[{n2t!r}]")
 
     def check_set(self, test_data_groups, case=1):
         for group in test_data_groups:
