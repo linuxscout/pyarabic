@@ -1026,7 +1026,8 @@ def detect_numbers(wordlist):
             taglist.append("O")
     return taglist
 
-
+#TODO:To remove
+# @deprecated
 def detect_number_words(text):
     """
     Detect number words in a text.
@@ -1058,9 +1059,6 @@ def detect_number_words(text):
             sim_unit = araby.vocalized_similarity(voc_unit, nextword)
 
             if sim < 0:
-                # ~ print u'\t'.join([str(sim), u' '.join(numberedwords), vocalized,
-                # ~ str(numeric), u' '.join([previous, phrase, nextword]),
-                # ~ nextword, voc_unit, str(sim_unit)]).encode('utf8')
                 print(u'\t'.join([str(sim), u' '.join(numberedwords), u' '.join(vocalized)]))
                 print(str(numeric), u' '.join([previous, phrase, nextword]))
                 print(u'\t'.join([nextword, voc_unit, str(sim_unit)]))
