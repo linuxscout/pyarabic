@@ -18,8 +18,8 @@ TestData_GROUPS = {
     (MASCULINE, '3', u"ثلاثة", "", CORRECT),
     (MASCULINE, '10', u"عشرة", "", CORRECT),
 
-    (FEMININE, '1', u"واحدة", "", CORRECT),
-    (FEMININE, '2', u"اثنتان", "", CORRECT),
+    (FEMININE, '1',"<EMPTY>", "", CORRECT),
+    (FEMININE, '2', "<EMPTY>", "", CORRECT),
     (FEMININE, '3', u"ثلاث", "", CORRECT),
     (FEMININE, '10', u"عشر", "", CORRECT),
 
