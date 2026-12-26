@@ -166,6 +166,20 @@ class ArNumbers(object):
         """
         return self._gender == GENDER_ML
 
+    def is_marfou3(self, inflection):
+        return inflection == nbconst.InflectionTag.MARFOU3
+    def is_mansoub(self, inflection):
+        return inflection == nbconst.InflectionTag.MANSOUB
+    def is_majrour(self, inflection):
+        return inflection == nbconst.InflectionTag.MAJROUR
+
+    def is_signular(self, number_tag):
+        return number_tag == nbconst.NumberTag.SINGULAR
+    def is_dual(self, number_tag):
+        return number_tag == nbconst.NumberTag.DUAL
+    def is_plural(self, number_tag):
+        return number_tag == nbconst.NumberTag.PLURAL
+
     def reverse(self, gender):
         """
         Reverse the gender flag of the counted object
@@ -342,7 +356,7 @@ class ArNumbers(object):
                             repeated_thausands_word = self._get_thausands_multiples_words(i, repeated_complement_tags)
 
                             text += "" + WAW_JOINER.join([thausands_word, repeated_thausands_word])
-                            print("YYYY-", text, repeated_complement_tags)
+                            # print("YYYY-", text, repeated_complement_tags)
                         else:
                             text += " " + thausands_word
 
