@@ -129,7 +129,7 @@ def soundex(word:str , length:int = 6) -> str:
     # Diacritics and tatweel are not letters: left in the word they are
     # encoded as vowels, so identical codes around them were no longer merged
     # and a vocalized word got another code than the same word unvocalized.
-    word = araby.strip_tatweel(araby.strip_tashkeel(word))
+    word = araby.strip_tashkeel(araby.strip_tatweel(word))
     if not word:
         return ""
 
