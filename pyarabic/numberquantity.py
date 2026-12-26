@@ -123,11 +123,17 @@ class NumberQuantity(nb.ArNumbers):
         text = self.int2str(number)
         qty_tags, qty_tags_2nd = self._prepare_complement_tags(int(number), complement=True)
         qword = self._get_quantity_words(number, unity, qty_tags)
+        qword2nd = self._get_quantity_words(number, unity, qty_tags_2nd)
+
+        # حالة الواحد والاثنين
         if text == "<EMPTY>":
             text = qword
+        elif text.endswith("<EMPTY>"):
+            qty1000_tags, _ = self._prepare_complement_tags(1000, complement=True)
+            qword1000 = self._get_quantity_words(1000, unity, qty1000_tags)
+            text = text.replace("و<EMPTY>", nb.WAW_JOINER.join([qword1000,qword2nd]))
         elif text.endswith("<REPEAT>"):
             text = text.replace("و<REPEAT>", "")
-            qword2nd = self._get_quantity_words(number, unity, qty_tags_2nd)
             text += "" + nb.WAW_JOINER.join([qword, qword2nd])
         else:
             text += " " + qword

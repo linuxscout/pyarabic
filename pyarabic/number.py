@@ -329,7 +329,7 @@ class ArNumbers(object):
             i = blocks_num
             inflection = self.get_inflection()
             while i >= 0:  # (i = blocks_num i > = 0 i--):
-                is_last_bloc =  i==0  or (i!=0 and sums[i-1] == 0)
+                is_last_bloc =  i==0  or (i!=0 and sums[i-1] <= 2)
                 number = math.floor(int(blocks[i]))
                 gender = 1 if i!=0 else self.get_gender()
 
@@ -405,10 +405,13 @@ class ArNumbers(object):
         items = []
 
         if number > 99:
-            if number == 200 and complement:
+            if 200 <= number <= 202 and complement:
                 tags_200 = {"gender": gender, "inflection": inflection,
-                        "attached": complement
+                            "attached": complement
+
                             }
+                nword = self._get_numerical_word(200, tags_200)
+                print("PPPPPP", number,nword, tags_200)
                 items.append(self._get_numerical_word(200, tags_200))
             else:
                 hundred = (number // 100) * 100

@@ -312,6 +312,8 @@ TestData_majrour_GROUPS = {
         (MASCULINE, '110000', 'مئة وعشرة آلاف', "", CORRECT),
         (MASCULINE, '101000', 'مئة ألف وألف', "", CORRECT),
         (MASCULINE, '102000', 'مئة ألف وألفين', "", CORRECT),
+        (MASCULINE, '201000', 'مئتي ألف وألف', "", CORRECT),
+        (MASCULINE, '202000', 'مئتي ألف وألفين', "", CORRECT),
     ],
     "millions": [
     (FEMININE,'1000000', u"مليون", "", CORRECT),
