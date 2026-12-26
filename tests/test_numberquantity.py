@@ -3,6 +3,7 @@
 import unittest
 import pyarabic.number as nb
 import pyarabic.numberquantity as nq
+import pyarabic.number_const as nbconst
 
 NUMERIC = "number"
 MASCULINE="masculine"
@@ -64,5 +65,216 @@ class NumberQuantityTestCase(unittest.TestCase):
                 self.compare(unity, number, words)
 
 
+class TestNumberQuantity(unittest.TestCase):
+
+    def setUp(self):
+        self.converter = nq.NumberQuantity()
+
+        self.dinar = {
+            "gender": "مذكر",
+            "مفرد": {
+                "مرفوع": "دِينَارٌ",
+                "منصوب": "دِينَارًا",
+                "مجرور": "دِينَارٍ",
+            },
+            "مثنى": {
+                "مرفوع": "دِينَارَانِ",
+                "منصوب": "دِينَارَيْنِ",
+                "مجرور": "دِينَارَيْنِ",
+            },
+            "جمع": {
+                "مرفوع": "دَنَانِيرُ",
+                "منصوب": "دَنَانِيرَ",
+                "مجرور": "دَنَانِيرَ",
+            },
+        }
+
+        self.lira = {
+            "gender": "مؤنث",
+            "مفرد": {
+                "مرفوع": "لِيرَةٌ",
+                "منصوب": "لِيرَةً",
+                "مجرور": "لِيرَةٍ",
+            },
+            "مثنى": {
+                "مرفوع": "لِيرَتَانِ",
+                "منصوب": "لِيرَتَيْنِ",
+                "مجرور": "لِيرَتَيْنِ",
+            },
+            "جمع": {
+                "مرفوع": "لِيرَاتٌ",
+                "منصوب": "لِيرَاتٍ",
+                "مجرور": "لِيرَاتٍ",
+            },
+        }
+
+    # -------------------------
+    # Unit validation
+    # -------------------------
+
+    def test_validate_unit(self):
+        self.assertTrue(
+            self.converter.validate_unit(self.dinar)
+        )
+        self.assertTrue(
+            self.converter.validate_unit(self.lira)
+        )
+
+    def test_validate_invalid_unit(self):
+        invalid_units = [
+            None,
+            "",
+            [],
+            {},
+            {"gender": "مذكر"},
+        ]
+
+        for unit in invalid_units:
+            with self.subTest(unit=unit):
+                self.assertFalse(
+                    self.converter.validate_unit(unit)
+                )
+
+    def test_validate_missing_section(self):
+        unit = self.dinar.copy()
+        del unit["مثنى"]
+
+        self.assertFalse(
+            self.converter.validate_unit(unit)
+        )
+
+    def test_validate_missing_inflection(self):
+        unit = {
+            **self.dinar,
+            "مفرد": {
+                "مرفوع": "دِينَارٌ",
+                "منصوب": "دِينَارًا",
+            },
+        }
+
+        self.assertFalse(
+            self.converter.validate_unit(unit)
+        )
+
+    def test_validate_invalid_gender(self):
+        unit = {
+            **self.dinar,
+            "gender": "unknown",
+        }
+
+        self.assertFalse(
+            self.converter.validate_unit(unit)
+        )
+
+    def test_validate_invalid_value_type(self):
+        unit = {
+            **self.dinar,
+            "مفرد": {
+                **self.dinar["مفرد"],
+                "مرفوع": 123,
+            },
+        }
+
+        self.assertFalse(
+            self.converter.validate_unit(unit)
+        )
+
+    # -------------------------
+    # Unit template
+    # -------------------------
+
+    def test_make_unit_template(self):
+        unit = self.converter.make_unit_template(
+            unit="دينار",
+            gender="مذكر",
+            singular="دِينَار",
+            plural="دَنَانِير",
+        )
+
+        self.assertIsInstance(unit, dict)
+        self.assertNotIn("دينار", unit)
+        self.assertEqual(unit["gender"], "مذكر")
+
+        self.assertTrue(
+            self.converter.validate_unit(unit)
+        )
+
+    def test_make_unit_template_feminine(self):
+        unit = self.converter.make_unit_template(
+            unit="ليرة",
+            gender="مؤنث",
+            singular="لِيرَة",
+            plural="لِيرَات",
+        )
+
+        self.assertTrue(
+            self.converter.validate_unit(unit)
+        )
+
+        self.assertEqual(unit["gender"], "مؤنث")
+
+    # -------------------------
+    # Custom units
+    # -------------------------
+
+    def test_add_custom_unit(self):
+        self.converter.add_custom_unit("دينار", self.dinar)
+
+        self.assertIn(
+            "دينار",
+            self.converter.custom_unity_table
+        )
+
+        self.assertEqual(
+            self.converter.custom_unity_table["دينار"],
+            self.dinar
+        )
+
+    def test_add_invalid_custom_unit(self):
+        self.converter.add_custom_unit("invalid", {})
+
+        self.assertNotIn(
+            "invalid",
+            self.converter.custom_unity_table
+        )
+
+    def test_add_multiple_custom_units(self):
+        self.converter.add_custom_unit("دينار", self.dinar)
+        self.converter.add_custom_unit("ليرة", self.lira)
+
+        self.assertEqual(
+            len(self.converter.custom_unity_table), 2
+        )
+
+    def test_show_available_units(self):
+        self.converter.add_custom_unit("دينار", self.dinar)
+        self.converter.add_custom_unit("ليرة", self.lira)
+
+        units = self.converter.show_available_units("")
+
+        self.assertIn("دينار[custom]", units)
+        self.assertIn("ليرة[custom]", units)
+
+    # -------------------------
+    # Number tags
+    # -------------------------
+
+    def test_map_number_tag(self):
+        cases = [
+            (nbconst.NumberTag.SINGULAR, "مفرد"),
+            (nbconst.NumberTag.DUAL, "مثنى"),
+            (nbconst.NumberTag.PLURAL, "جمع"),
+        ]
+
+        for tag, expected in cases:
+            with self.subTest(tag=tag):
+                self.assertEqual(
+                    self.converter.map_number_tag(tag),
+                    expected
+                )
+
+
+if __name__ == "__main__":
+    unittest.main()
 if __name__ == '__main__':
     unittest.main()

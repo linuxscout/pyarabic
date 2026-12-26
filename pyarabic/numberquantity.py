@@ -9,7 +9,7 @@ class NumberQuantity(nb.ArNumbers):
         self.select_table = "default"
         self.default_unity_table = nbconst.VOCALIZED_UNITY_TABLE
         self.custom_unity_table = {}
-        self.custom_unity_short_table = {}
+
 
     def is_available_unit(self, unit):
         """
@@ -22,20 +22,91 @@ class NumberQuantity(nb.ArNumbers):
         Show available units
         """
         units = list(self.default_unity_table.keys())
-        custom_units = [unit+"[custom]" for u in self.custom_unity_table]
-        short_custom_units = [unit+"[short-custom]" for u in self.custom_unity_table]
-        return units + custom_units + short_custom_units
+        custom_units = [unit+"[custom]" for unit in self.custom_unity_table]
+        return units + custom_units
 
-    def add_custom_unit(self, unit):
+    def add_custom_unit(self, unit, unit_dict):
         """ Add costumized unit"""
         # check format
-        if True:
-            self.custom_unity_table[unit] = unit
-    def add_custom_short_unit(self, unit):
-        """ Add costumized short unit (needed cases only)"""
-        # check format
-        if True:
-            self.custom_unity_short_table[unit] = unit
+        if self.validate_unit(unit_dict):
+            self.custom_unity_table[unit] = unit_dict
+
+    @staticmethod
+    def validate_unit(unit):
+        """
+        Check whether a unit dictionary respects the expected template.
+
+        @param unit: Unit dictionary.
+        @return: True if valid, False otherwise.
+        """
+        if not isinstance(unit, dict):
+            return False
+
+        required_sections = {
+            "gender": None,
+            "مفرد": {"مرفوع", "منصوب", "مجرور"},
+            "مثنى": {"مرفوع", "منصوب", "مجرور"},
+            "جمع": {"مرفوع", "منصوب", "مجرور"},
+        }
+
+        if not required_sections.keys() <= unit.keys():
+            return False
+
+        if unit["gender"] not in ("مذكر", "مؤنث"):
+            return False
+
+        for section, keys in required_sections.items():
+            if section == "gender":
+                continue
+
+            values = unit[section]
+
+            if not isinstance(values, dict):
+                return False
+
+            if not keys <= values.keys():
+                return False
+
+            if not all(isinstance(values[key], str) for key in keys):
+                return False
+
+        return True
+
+    def make_unit_template(self, unit="", gender="", singular="", plural=""):
+        """
+        Create and customize a unit dictionary template.
+
+        @param unit: Unit name.
+        @param gender: Unit gender.
+        @param singular: Singular inflection.
+        @param plural: Plural inflection.
+        @return: Unit dictionary.
+        """
+        singular_d = {
+            "مرفوع": singular + araby.DAMMATAN,
+            "منصوب": singular + araby.FATHATAN + araby.ALEF,
+            "مجرور": singular + araby.KASRATAN
+        }
+        dual =  singular + araby.FATHA
+        dual_d = {
+            "مرفوع": dual + "انِ",
+            "منصوب": dual + "ينِ",
+            "مجرور":dual  + "ينِ",
+        }
+        # if plural can be broken or feminine
+
+        plural_d = {
+            "مرفوع": plural + araby.DAMMATAN,
+            "منصوب": plural + araby.KASRA if plural.endswith("ات") else plural + araby.FATHA,
+            "مجرور": plural + araby.KASRA if plural.endswith("ات") else plural + araby.FATHA,
+        }
+        return  {
+                "gender": gender,
+                "مفرد": singular_d,
+                "مثنى": dual_d,
+                "جمع": plural_d,
+            }
+
 
     def number2quantity(self, number, unity="", inflection = nb.CASE_RF3, vocalized=False):
         """
@@ -67,7 +138,7 @@ class NumberQuantity(nb.ArNumbers):
     def get_unity_gender(self, unity=""):
 
         gender = nbconst.VOCALIZED_UNITY_TABLE.get(unity, {}).get("gender", nb.GENDER_ML)
-        return nb.GENDER_FM if gender == "مؤنث" else nb.GENDER_ML
+        return nb.GENDER_FM if gender in ("مؤنث",2, "feminine") else nb.GENDER_ML
 
     def map_number_tag(self, num_code):
         mapping = {
@@ -89,12 +160,14 @@ class NumberQuantity(nb.ArNumbers):
         inf_tag_key = self.map_inflection(inflection)
 
         unit_nm = araby.strip_tashkeel(unity)
-        if self.select_table == "default":
-            unity_table = nbconst.VOCALIZED_UNITY_TABLE.get(unit_nm, {})
-        elif self.select_table == "custom":
-            unity_table = nbconst.custom_unity_table.get(unit_nm, {})
-        elif self.select_table == "short":
-            unity_table = nbconst.custom_unity_short_table.get(unit_nm, {})
+        # lookup in customized table, then if not exist, lookup in default table,
+        # by this way, we allow to a user, to use it's own configuation,
+        # and override available units
+        if self.select_table == "custom":
+            unity_table = self.custom_unity_table.get(unit_nm, {})
+        else:
+            unity_table = self.default_unity_table.get(unit_nm, {})
+
         if not unity_table:
             # return a unity with tags
             return f"{unity}-{number_tag}-{inflection}"
