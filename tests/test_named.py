@@ -106,6 +106,28 @@ class PlaceNounsTestCase(unittest.TestCase):
         self.assertEqual(named.extract_named(u"سافر محمد إلى الأردن"),
                          [u"محمد"])
 
+    def test_place_names_cleaned(self):
+        """TEXT2 has one clean name per line: spaces instead of "-",
+        no alternatives, no marks, and no name twice"""
+        places = propernouns.PLACE_NOUNS
+        self.assertEqual(places[u"الأبيض المتوسط"], (u"sea",))
+        self.assertEqual(places[u"الدار البيضاء"], (u"city",))
+        self.assertNotIn(u"الدار-البيضاء", places)
+        self.assertEqual(places[u"المجر"], (u"country",))
+        self.assertEqual(places[u"هنغاريا"], (u"country",))
+        self.assertEqual(places[u"كوبنهاجن"], (u"capital",))
+        self.assertEqual(places[u"لاو"], (u"city", u"country"))  # two lines merged
+        self.assertEqual(places[u"زائير"], (u"country", u"city"))
+        self.assertEqual(places[u"الكونغو الديمقراطية"], (u"country",))
+        self.assertIn(u"يونسكو", places)
+        self.assertIn(u"فرغانة", places)
+        self.assertIn(u"قناة", places)
+        for name in places:
+            self.assertFalse(set(name) & set(u"-/?\u200e\u200f"), name)
+            self.assertEqual(name, name.strip())
+        lines = [line for line in propernouns.TEXT2.split(u"\n") if line.strip()]
+        self.assertEqual(len(lines), len(places))
+
     def test_is_place_noun(self):
         """is_place_noun() finds place names only"""
         self.assertTrue(named.is_place_noun(u"الأردن"))

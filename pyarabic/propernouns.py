@@ -7482,7 +7482,7 @@ TEXT1 = u"""
 
 TEXT2 = u"""
 الأبيض  sea
-الأبيض-المتوسط  sea
+الأبيض المتوسط  sea
 الأحساء city
 الأحمدي city
 الأحمر  sea
@@ -7499,7 +7499,7 @@ TEXT2 = u"""
 الأغواط city
 الأقصر  city
 الأمازون    river,region
-الأمم-الجنوبية  city
+الأمم الجنوبية  city
 الأنبار city
 الأندلس city
 الأنصارية   city
@@ -7521,7 +7521,7 @@ TEXT2 = u"""
 الباطنة city
 البالياري   sea
 البترون city
-البحر-الأحمر    city
+البحر الأحمر  city
 البحرين country
 البحيرة city
 البداري city
@@ -7547,7 +7547,7 @@ TEXT2 = u"""
 البهاما country
 البوثنياني  sea
 البوران sea
-البوسنة-والهرسك country
+البوسنة والهرسك  country
 البوكمال    city
 البوليفار   city
 البويرة city
@@ -7560,10 +7560,11 @@ TEXT2 = u"""
 الترارزة    city
 التشيك  country
 التشيلي sea
-التل-الكبير city
+التل الكبير  city
 التليل  city
 التيراني    sea
-الجبل-الأسود - مونتينيغرو   country
+الجبل الأسود  country
+مونتينيغرو  country
 الجبيل  city
 الجبين  city
 الجديدة city
@@ -7573,7 +7574,7 @@ TEXT2 = u"""
 الجفير  city
 الجلفة  city
 الجمالية    city
-الجمهورية-العربية-الصحراوية-الديمقراطية country
+الجمهورية العربية الصحراوية الديمقراطية  country
 الجميجمة    city
 الجميلية    city
 الجناين city
@@ -7626,7 +7627,7 @@ TEXT2 = u"""
 الخوصر  river
 الخيام  city
 الداخلة city
-الدار-البيضاء   city
+الدار البيضاء  city
 الدامر  city
 الدامور city
 الداودية    city
@@ -7652,7 +7653,8 @@ TEXT2 = u"""
 الدير   city
 الذخيرة city
 الراشيدية   city
-الرأس-الأخضر - كاب-فيردي    country
+الرأس الأخضر  country
+كاب فيردي  country
 الرباط  capital
 الرحمانية   city
 الرفاع  city
@@ -7666,7 +7668,7 @@ TEXT2 = u"""
 الريحانية   city
 الزاب   river
 الزاوية city
-الزاوية-الحمراء city
+الزاوية الحمراء  city
 الزبارة city
 الزرارية    city
 الزرقا  city
@@ -7708,7 +7710,7 @@ TEXT2 = u"""
 السويسة city
 السويفية    city
 السيّاد city
-السيدة-زينب city
+السيدة زينب  city
 السيف   city
 السيم   city
 الشارقة city
@@ -7723,8 +7725,8 @@ TEXT2 = u"""
 الشهابية    city
 الشهداء city
 الشوف   city
-الشيخ-زويد  city
-الشيخ-محمد  city
+الشيخ زويد  city
+الشيخ محمد  city
 الصالحية    city
 الصرفند city
 الصف    city
@@ -7766,7 +7768,7 @@ TEXT2 = u"""
 العوجا  river
 العوينات    city
 العياط  city
-العين-السخنة    city
+العين السخنة  city
 العيون  capital,region
 الغابون country
 الغازية city
@@ -7794,7 +7796,7 @@ TEXT2 = u"""
 الفرض   city
 الفروانية   city
 الفشن   city
-الفقيه-بنصالح   city
+الفقيه بنصالح  city
 الفلبين country
 الفنيدق city
 الفيكة  city
@@ -7804,7 +7806,7 @@ TEXT2 = u"""
 القاهرة capital
 القبيات city
 القدس   capital
-القديس-توما city
+القديس توما  city
 القرقف  city
 القرم   city
 القرنة  city
@@ -7823,7 +7825,7 @@ TEXT2 = u"""
 القليعة city
 القليلة city
 القليوبية   city
-القناطر-الخيرية city
+القناطر الخيرية  city
 القنطرة city
 القنيطرة    city
 القوزح  city
@@ -7847,14 +7849,15 @@ TEXT2 = u"""
 الكورنيش    city
 الكوفة  city
 الكونغو country
-الكونغو-الديمقراطية - زائير country
+الكونغو الديمقراطية  country
+زائير  country,city
 الكويت  country,capital
 اللؤلؤ  river
 اللاذقية    city
 اللحية  city
 اللد    city
 اللعويسية   river
-الله-أباد   city
+الله أباد  city
 اللوبية city
 الليغوري    sea
 الليلكي city
@@ -7866,20 +7869,21 @@ TEXT2 = u"""
 المثنى  city
 المجادل city
 المجدل  city
-المجر - هنغاريا country
+المجر  country
+هنغاريا  country
 المجيدل city
 المحابشة    city
 المحرق  city
 المحطة  city
 المحفد  city
-المحلة-الكبرى   city
+المحلة الكبرى  city
 المحمدية    city
 المحمرة city
 المحمودية   city
 المحويت city
 المحيدلة    city
 المدية  city
-المدينة-المنورة city
+المدينة المنورة  city
 المراغة city
 المرة   city
 المرج   city
@@ -7903,7 +7907,9 @@ TEXT2 = u"""
 المكسيك country
 المكلا  city
 المكنونية   city
-المملكة-المتحدة - بريطانيا - إنجلترا    country
+المملكة المتحدة  country
+بريطانيا  country
+إنجلترا  country
 المناقل city
 المنامة capital
 المنزلة city
@@ -7926,8 +7932,8 @@ TEXT2 = u"""
 الناظور city
 الناقورة    city
 النبطية city
-النبي-شيت   city
-النبيه-صالح city
+النبي شيت  city
+النبيه صالح  city
 النجارية    city
 النجف   city
 النرويج country
@@ -7941,12 +7947,12 @@ TEXT2 = u"""
 النمسا  country
 النهر   city
 النوارة city
-النوبارية-الجديدة   city
+النوبارية الجديدة  city
 النورة  city
 النويدرات   city
 النيجر  country
 النيل   river
-النيل-المندرس   river
+النيل المندرس  river
 الهبريدز    sea
 الهد    city
 الهرمل  city
@@ -7955,9 +7961,9 @@ TEXT2 = u"""
 الهملة  city
 الهند   country
 الواحات city
-الواحات-البحرية city
+الواحات البحرية  city
 الوادي  city
-الوادي-الجديد   city
+الوادي الجديد  city
 الواسطى city
 الوايلي city
 الوزاني city
@@ -7965,7 +7971,8 @@ TEXT2 = u"""
 الوعب   city
 الوقف   city
 الوكرة  city
-الولايات-المتحدة - أمريكا   country
+الولايات المتحدة  country
+أمريكا  country
 اليابان country
 اليرموك river
 اليمن   country
@@ -7991,7 +7998,7 @@ TEXT2 = u"""
 آكرن    city
 آلبورغ  city
 آمور    river
-آن-لا-راي   city
+آن لا راي  city
 آنا city
 آنابار  city
 آنسي    city
@@ -7999,7 +8006,7 @@ TEXT2 = u"""
 آوغسبورغ    city
 آوموري  city
 آيتشي   city
-آيجا-إي-لي-تاي  city
+آيجا إي لي تاي  city
 آيراي   city
 آيزنشتات    city
 آيسلندا country
@@ -8020,16 +8027,16 @@ TEXT2 = u"""
 أبلاوا  city
 أبنوب   city
 أبها    city
-أبو-المطامير    city
-أبو-تشت city
-أبو-تيج city
-أبو-حماد    city
-أبو-حمص city
-أبو-شاش city
-أبو-صوير    city
-أبو-قرقاص   city
-أبو-كبير    city
-أبو-لحية    river
+أبو المطامير  city
+أبو تشت  city
+أبو تيج  city
+أبو حماد  city
+أبو حمص  city
+أبو شاش  city
+أبو صوير  city
+أبو قرقاص  city
+أبو كبير  city
+أبو لحية  river
 أبوجا   capital
 أبوريماك    city
 أبوظبي  capital
@@ -8040,8 +8047,8 @@ TEXT2 = u"""
 أبيا    capital
 أبيدجان city
 أبين    city
-أبينزيل-أوسيرهودن   city
-أبينزيل-إينرهودن    city
+أبينزيل أوسيرهودن  city
+أبينزيل إينرهودن  city
 أتابيو  city
 أتاكاما city
 أتاكورا city
@@ -8057,22 +8064,22 @@ TEXT2 = u"""
 أجاديز  city
 أجان    city
 أجانتا  city
-أجد-عبرين   city
+أجد عبرين  city
 أجينبي  city
-أحمد-أباد   city
-أحمد-بور-شرقية  city
+أحمد أباد  city
+أحمد بور شرقية  city
 أخالتسيخي   city
 أخميم   city
 أداماوا city
 أدرار   city
-أدرار-سطف   city
+أدرار سطف  city
 أدمور   city
 أدو city
-أديس-أبابا  capital
+أديس أبابا  capital
 أديليد  city
 أذربيجان    country
-أذربيجان-الشرقية    city
-أذربيجان-الغربية    city
+أذربيجان الشرقية  city
+أذربيجان الغربية  city
 أراتشينوفو  city
 أراد    city
 أرارات  city
@@ -8090,14 +8097,15 @@ TEXT2 = u"""
 أرتيك   city
 أرجاو   city
 أرجنتوي city
-أرخبيل-غالاباغوس    city
+أرخبيل غالاباغوس  city
 أردبيل  city
 أرده    city
 أردوباد city
 أردون   city
 أرزون   city
 أرزي    city
-أرض-الصومال - صوماليلاند    country
+أرض الصومال  country
+صوماليلاند  country
 أرعتا   city
 أرغوستولي   city
 أرغوليذا    city
@@ -8105,7 +8113,7 @@ TEXT2 = u"""
 أرفيل   city
 أركاديا city
 أركنسو  city
-أركونسكايا-موزدوك   city
+أركونسكايا موزدوك  city
 أرلنغتون    city
 أرلينغتون   city
 أرمافير city
@@ -8118,20 +8126,20 @@ TEXT2 = u"""
 أروسا   city
 أروشا   city
 أرومية  sea
-أرونجال-براديش  city
+أرونجال براديش  city
 أريانة  city
 أريحا   city
 أريزونا city
 أريكيبا city
 أزوا    city
-أزوا-دي-كومبوستيلا  city
+أزوا دي كومبوستيلا  city
 أزواي   city
 أزوف    sea
 أسام    city
 أساو    city
 أسبرطة  city
 أستارا  city
-أستراخان-أوبلاست    city
+أستراخان أوبلاست  city
 أستراليا    country
 أستلي   city
 أسطانا  capital
@@ -8142,7 +8150,7 @@ TEXT2 = u"""
 أسمرة   capital
 أسن city
 أسنابروك    city
-أسواق-بيروت city
+أسواق بيروت  city
 أسوان   city
 أسونسيون    capital
 أسيوط   city
@@ -8159,18 +8167,18 @@ TEXT2 = u"""
 أغواسكالينتس    city
 أغوردات city
 أغوز    city
-أغيوس-نيكولاوس  city
+أغيوس نيكولاوس  city
 أفابت   city
 أفجويي  city
-أفرو-أوراسيا    continent
+أفرو أوراسيا  continent
 أفريقيا continent
-أفريقيا-الوسطى  country
+أفريقيا الوسطى  country
 أفغانستان   country
 أفقا    city
 أفيرو   city
 أفيغا   city
 أفينيون city
-أقجه-ادي    city
+أقجه ادي  city
 أكادير  city
 أكجوجت  city
 أكرا    capital
@@ -8192,7 +8200,7 @@ TEXT2 = u"""
 ألاك    city
 ألانيا  country
 ألايباتا    city
-ألبا-يوليا  city
+ألبا يوليا  city
 ألباني  city
 ألبانيا country
 ألبختن  city
@@ -8203,58 +8211,58 @@ TEXT2 = u"""
 ألبي    city
 ألبيرفيل    city
 ألتا    city
-ألتا-فيراباز    city
-ألتو-باراغواي   city
-ألتو-بارانيا    city
-ألطاي-كراي  city
+ألتا فيراباز  city
+ألتو باراغواي  city
+ألتو بارانيا  city
+ألطاي كراي  city
 ألكسو   organization
 ألكمار  city
 ألماطي  city
 ألمانيا country
 ألميري  city
-ألوترا-مانغورو  city
-ألور-سيتار  city
+ألوترا مانغورو  city
+ألور سيتار  city
 أليبوري city
 أليتس   city
 أليكساندروبولي  city
 أليكساندريا city
-أم-الأفاعي  city
-أم-البواقي  city
-أم-الجماجم  city
-أم-الحصم    city
-أم-الرشراش  city
-أم-الزبار   city
-أم-الفحم    city
-أم-القيوين  city
-أم-المرادم  city
-أم-المقارين city
-أم-النمل    city
-أم-أعبيرية  city
-أم-باب  city
-أم-صلال-علي city
-أم-صلال-محمد    city
-أم-عوينة    city
-أم-نخلة river
+أم الأفاعي  city
+أم البواقي  city
+أم الجماجم  city
+أم الحصم  city
+أم الرشراش  city
+أم الزبار  city
+أم الفحم  city
+أم القيوين  city
+أم المرادم  city
+أم المقارين  city
+أم النمل  city
+أم أعبيرية  city
+أم باب  city
+أم صلال علي  city
+أم صلال محمد  city
+أم عوينة  city
+أم نخلة  river
 أمابا   city
 أمازوناس    city
 أمامبيا city
 أمباتو  city
 أمرسفورت    city
-أمريكا-الجنوبية continent
-أمريكا-الشمالية continent
+أمريكا الجنوبية  continent
+أمريكا الشمالية  continent
 أمستردام    capital
 أمعين   city
 أمفيسا  city
-أمنات-تشاروين   city
+أمنات تشاروين  city
 أمهرة   city
 أمهرست  city
 أمور    river
-أموروني-مانيا   city
+أموروني مانيا  city
 أموندسن sea
 أميان   city
 أمية    city
 أميون   city
-أن-جيانج    city
+أن جيانج  city
 أنابوليس    city
 أنالامانجا  city
 أنالانجيروفو    city
@@ -8267,24 +8275,24 @@ TEXT2 = u"""
 أنتيب   city
 أنتيبوكا    city
 أنتيبولو    city
-أنتيغوا-وباربودا    country
+أنتيغوا وباربودا  country
 أنجمينا capital
 أنجوان  city
 أنجولا  country
 أندامان sea
-أندرا-براديش    city
+أندرا براديش  city
 أندروس  city
 أندلوسيا    city
-أندمان-و-نيكوبار    city
+أندمان و نيكوبار  city
 أندورا  country
-أندورا-لافيلا   capital
+أندورا لافيلا  capital
 أنديجان city
 أنسخدي  city
 أنصار   city
 أنطاكيا city
 أنطاليا city
 أنطلياس city
-أنغ-ثونغ    city
+أنغ ثونغ  city
 أنغارا  river
 أنغاور  city
 أنغوليم city
@@ -8308,10 +8316,10 @@ TEXT2 = u"""
 أوبولسكي    city
 أوبولو  city
 أوبي    river
-أوت-أوجوي   city
+أوت أوجوي  city
 أوتاجو  city
-أوتار-أنتشال    city
-أوتار-براديش    city
+أوتار أنتشال  city
+أوتار براديش  city
 أوتاراديت   city
 أوتاوا  capital
 أوتحوزوندجوبا   city
@@ -8320,12 +8328,12 @@ TEXT2 = u"""
 أوجادين city
 أوجار   city
 أوجاين  city
-أوجوي-أفيندو    city
-أوجوي-لولو  city
+أوجوي أفيندو  city
+أوجوي لولو  city
 أوجيلانغ    city
 أوخريد  city
 أوخوتسك sea
-أودار-ميانتشياي city
+أودار ميانتشياي  city
 أوداغست city
 أودل    city
 أودمورتيا   city
@@ -8334,8 +8342,8 @@ TEXT2 = u"""
 أوديسا  city
 أوراديا city
 أوراسيا continent
-أورانج-واك  city
-أورتا-كور   city
+أورانج واك  city
+أورتا كور  city
 أوردينو city
 أورشوفا city
 أورغانش city
@@ -8351,12 +8359,12 @@ TEXT2 = u"""
 أوريسند sea
 أوريغون city
 أوريليا city
-أورينبرغ-أوبلاست    city
+أورينبرغ أوبلاست  city
 أورينبورغ   city
-أوزات-لو-كومبيلي    city
+أوزات لو كومبيلي  city
 أوزبكستان   country
 أوساكا  city
-أوست-أغدار  city
+أوست أغدار  city
 أوستا   city
 أوسترافا    city
 أوسترغوتلاند    city
@@ -8365,7 +8373,7 @@ TEXT2 = u"""
 أوسلو   capital
 أوسهيكوتو   city
 أوسولوتان   city
-أوسيتيا-الجنوبية    country
+أوسيتيا الجنوبية  country
 أوسير   city
 أوسيما  city
 أوش city
@@ -8383,11 +8391,11 @@ TEXT2 = u"""
 أوكرانيا    country
 أوكلاند city
 أوكلاهوما   city
-أوكوسي-أمبينو   city
+أوكوسي أمبينو  city
 أوكيناوا    city
-أولاد-التايمة   city
-أولاد-صقر   city
-أولان-باتور capital
+أولاد التايمة  city
+أولاد صقر  city
+أولان باتور  capital
 أولاند  city
 أولانشو city
 أولجي   city
@@ -8405,9 +8413,9 @@ TEXT2 = u"""
 أوماهيكي    city
 أومبريا city
 أومسك   city
-أومسك-أوبلاست   city
+أومسك أوبلاست  city
 أوموساتي    city
-أونتاريو‏   city
+أونتاريو  city
 أونجوجا city
 أونروا  organization
 أونس    city
@@ -8420,7 +8428,7 @@ TEXT2 = u"""
 أويسا   city
 أويغه   city
 أويمي   city
-أوين-ساوند  city
+أوين ساوند  city
 أياكوتشو    city
 أيداهو  city
 أيرلندا country
@@ -8436,8 +8444,8 @@ TEXT2 = u"""
 إبنبورن city
 إبيروس  city
 إبينال  city
-إتسيمو-اتسينانانا   city
-إتسيمو-إندريفانا    city
+إتسيمو اتسينانانا  city
+إتسيمو إندريفانا  city
 إثيوبيا country
 إجمياتسين   city
 إجيفان  city
@@ -8451,7 +8459,7 @@ TEXT2 = u"""
 إربد    city
 إرتريا  country
 إرفورت  city
-إركوتسك-أوبلاست city
+إركوتسك أوبلاست  city
 إركي    city
 إرلنجن  city
 إرميرا  city
@@ -8461,52 +8469,52 @@ TEXT2 = u"""
 إسبانيا country
 إسبايات city
 إسبو    city
-إسبيريتو-سانتو  city
+إسبيريتو سانتو  city
 إستونيا country
 إستوير  city
 إستيفن  city
 إسدود   city
 إسرائيل country
 إسطنبول city
-إسكالدس-إنجوردنى    city
+إسكالدس إنجوردنى  city
 إسكتلندا    city
 إسكندرونة   city
 إسكيله  city
-إسلام-أباد  capital
+إسلام أباد  capital
 إسماعيلي    city
 إسميرالداس  city
 إسن city
 إسوجياس city
-إسيك-كول    sea
+إسيك كول  sea
 إشبيلية city
 إصفهان  city
 إفروس   city
 إفريتانيا   city
 إكسوما  city
-إكسيانج-خوانج   city
+إكسيانج خوانج  city
 إكسيتر  city
 إكسينكورت   city
-إل-إييرو    city
-إل-باسو city
-إل-بروغريسو city
-إل-سيبو city
+إل إييرو  city
+إل باسو  city
+إل بروغريسو  city
+إل سيبو  city
 إلباسان city
 إلغين   city
 إلفسينا city
 إلوكوس  city
-إلياس-بينيا city
+إلياس بينيا  city
 إليزي   city
 إليس    city
 إلينوي  city
-إليوت-لايك  city
+إليوت لايك  city
 إليوثيرا    city
 إمبابة  city
 إمبابورا    city
 إمبالمي city
 إمدن    city
-إميليا-رومانيا  city
+إميليا رومانيا  city
 إناغوا  city
-إنتري-ريوس  city
+إنتري ريوس  city
 إنجمينا city
 إندبندنسيا  city
 إندروي  city
@@ -8534,12 +8542,12 @@ TEXT2 = u"""
 إيبين   city
 إيتابوا city
 إيتاسي  city
-إيتاي-البارود   city
-إيتوليا-أكارنانيا   city
+إيتاي البارود  city
+إيتوليا أكارنانيا  city
 إيجة    city
 إيجوو   city
 إيجيفسك city
-إيدا-فيرو   city
+إيدا فيرو  city
 إيراكليون   city
 إيران   country
 إيرتيش  river
@@ -8551,9 +8559,9 @@ TEXT2 = u"""
 إيزابيلا    city
 إيسكينتلا   city
 إيسه    city
-إيسولاسيو-دي-فيوموربوت  city
+إيسولاسيو دي فيوموربوت  city
 إيسيسكو organization
-إيسيك-كول   city
+إيسيك كول  city
 إيسيكويبو   city
 إيشيكاوا    city
 إيطاليا country
@@ -8566,7 +8574,7 @@ TEXT2 = u"""
 إيفيان  city
 إيكا    city
 إيكالويت    city
-إيل-أورو    city
+إيل أورو  city
 إيلات   city
 إيلام   city
 إيليا   city
@@ -8579,16 +8587,16 @@ TEXT2 = u"""
 إيواته  city
 إيورومبي    city
 إييكولان    city
-بئر-السبع   city
-بئر-العبد   city
+بئر السبع  city
+بئر العبد  city
 با  city
-باب-الشعرية city
+باب الشعرية  city
 بابل    city
 بابلية  city
-بابوا-غينيا-الجديدة country
+بابوا غينيا الجديدة  country
 بابونو  city
 بابيك   city
-بات-يام city
+بات يام  city
 باتامبانغ   city
 باتر    city
 باتراس  city
@@ -8599,20 +8607,20 @@ TEXT2 = u"""
 باتنة   city
 باتوليه city
 باتومي  city
-باتون-روج   city
+باتون روج  city
 باث city
-باثوم-ثاني  city
+باثوم ثاني  city
 باجة    city
 باجندا  city
-باخا-فيراباز    city
-باخا-كاليفورنيا city
-باد-هاغزبورغ    city
+باخا فيراباز  city
+باخا كاليفورنيا  city
+باد هاغزبورغ  city
 بادربورن    city
 بادغيس  city
 بادفايس city
-بادن-بادن   city
-بادن-فورتمبيرغ  city
-بار-لو-دوك  city
+بادن بادن  city
+بادن فورتمبيرغ  city
+بار لو دوك  city
 بارا    city
 باراغواري   city
 باراغواي    country
@@ -8641,7 +8649,7 @@ TEXT2 = u"""
 بازل    city
 بازيليكاتا  city
 باس sea
-باس-ساسندرا city
+باس ساسندرا  city
 باسارابياسكا    city
 باساري  city
 باستازا city
@@ -8659,13 +8667,13 @@ TEXT2 = u"""
 بافوسام city
 بافينج  city
 باقة    city
-باقة-الغربية    city
+باقة الغربية  city
 باك city
-باك-جيانج   city
-باك-كان city
-باك-ليو city
+باك جيانج  city
+باك كان  city
+باك ليو  city
 باكاو   city
-باكس-كسكن   city
+باكس كسكن  city
 باكسان  city
 باكستان country
 باكسي   city
@@ -8679,7 +8687,7 @@ TEXT2 = u"""
 بالتسي  city
 بالحاف  city
 بالك    sea
-بالما-دي-مايوركا    city
+بالما دي مايوركا  city
 بالمرستون   city
 بالي    city
 باليرمو city
@@ -8692,14 +8700,14 @@ TEXT2 = u"""
 بامبرغ  city
 بامندا  city
 باميان  city
-بان-هوايكساي    city
+بان هوايكساي  city
 بانتو   city
-بانتياي-مينتشي  city
+بانتياي مينتشي  city
 بانجول  capital
 باندا   sea
 باندرابوا   city
 باندريلي    city
-بانسكا-بيستريتسا    city
+بانسكا بيستريتسا  city
 بانغي   capital
 بانكوك  capital
 بانلونج city
@@ -8707,8 +8715,8 @@ TEXT2 = u"""
 باهوروكو    city
 باهيا   city
 باي city
-بايا-ماري   city
-بايات-هامي  city
+بايا ماري  city
+بايات هامي  city
 بايامون city
 بايتي   city
 بايرويت city
@@ -8720,10 +8728,10 @@ TEXT2 = u"""
 بايون   city
 ببا city
 ببنين   city
-بتاح-تكفا   city
+بتاح تكفا  city
 بتاحي   city
 بتخني   city
-بتدين-اللقش city
+بتدين اللقش  city
 بترومين city
 بترون   city
 بتعبورا city
@@ -8739,15 +8747,15 @@ TEXT2 = u"""
 بحرصاف  city
 بحصاص   city
 بحمدون  city
-بحيرة-تنجانيقا  city
+بحيرة تنجانيقا  city
 بخارى   city
 بدبهون  city
 بدخشان  city
 بدياس   city
 بديبا   city
-بر-إلياس    city
+بر إلياس  city
 برابنت  city
-براتشواب-خيري-خان   city
+براتشواب خيري خان  city
 براتيسلافا  capital
 برادفورد    city
 برازافيل    capital
@@ -8763,7 +8771,7 @@ TEXT2 = u"""
 برامبتون    city
 براندنبورغ  city
 برانيا  city
-براوناو-آم-إن   city
+براوناو آم إن  city
 براونشفايغ  city
 برايا   capital
 برايتون city
@@ -8773,12 +8781,12 @@ TEXT2 = u"""
 بربر    city
 بربرة   city
 بربودا  city
-برج-العرب   city
-برج-الملوك  city
-برج-بو-عريريج   city
-برج-حمود    city
-برج-رحال    city
-برج-قلاويه  city
+برج العرب  city
+برج الملوك  city
+برج بو عريريج  city
+برج حمود  city
+برج رحال  city
+برج قلاويه  city
 برجن    city
 برجين   city
 برحليون city
@@ -8796,11 +8804,11 @@ TEXT2 = u"""
 بركاما  city
 بركان   city
 بركة    city
-بركة-السبع  city
+بركة السبع  city
 برليس   city
 برلين   capital
 برمانا  city
-برمبال-القديمة  city
+برمبال القديمة  city
 برمينغهام   city
 برن capital
 برنغ    sea
@@ -8813,28 +8821,28 @@ TEXT2 = u"""
 بروكسل  capital
 بروكوبوندو  city
 بروناي  country
-بروناي-وموارا   city
-بري-فينغ    city
-بريا-فيار   city
+بروناي وموارا  city
+بري فينغ  city
+بريا فيار  city
 بريتوريا    capital
 برّيخ   city
 بريدا   city
 بريدة   city
-بريدج-تاون  capital
+بريدج تاون  capital
 بريزبين city
 بريزرن  city
 بريزي   city
-بريزيدنت-هايس   city
+بريزيدنت هايس  city
 بريست   city
-بريستول‏    city
+بريستول  city
 بريشوف  city
 بريغنز  city
 بريفيزا city
 بريقع   city
 بريليب  city
 بريمن   city
-بريمورسكي-كراي  city
-برينس-ألبرت city
+بريمورسكي كراي  city
+برينس ألبرت  city
 برينسيبي    city
 بزبدين  city
 بزعون   city
@@ -8875,7 +8883,7 @@ TEXT2 = u"""
 بغلان   city
 بفالو   city
 بفروة   city
-بقاع-صفرين  city
+بقاع صفرين  city
 بقرقاش  city
 بقسطة   city
 بقسميّا city
@@ -8893,7 +8901,7 @@ TEXT2 = u"""
 بلاتيك  city
 بلاط    city
 بلاغويفغراد city
-بلاك-بوينت  city
+بلاك بوينت  city
 بلاكبول city
 بلانتيري    city
 بلانفيل city
@@ -8904,7 +8912,7 @@ TEXT2 = u"""
 بلجيكا  country
 بلخ city
 بلخاش   sea
-بلد-وين city
+بلد وين  city
 بلطيق   sea
 بلغاريا country
 بلغراد  capital
@@ -8913,7 +8921,7 @@ TEXT2 = u"""
 بلفور   city
 بلقاس   city
 بلقان   city
-بلقان-آباد  city
+بلقان آباد  city
 بلمس    city
 بلموبان capital
 بلنتي   city
@@ -8928,20 +8936,21 @@ TEXT2 = u"""
 بلويمفونتاين    city
 بليتيو  city
 بليدا   city
-بليز - هندوراس-البريطانية   country
+بليز  country
+هندوراس البريطانية  country
 بليموث  city
 بلينو   city
 بمحرين  city
 بمريم   city
-بن-عروس city
+بن عروس  city
 بنابل   city
 بنادر   city
 بنانج   city
-بنت-جبيل    city
+بنت جبيل  city
 بنجاب   city
 بنجرير  city
 بنجشير  city
-بندر-سري-بكاوان capital
+بندر سري بكاوان  capital
 بنزرت   city
 بنسونفيل    city
 بنسيلفانيا  city
@@ -8958,35 +8967,35 @@ TEXT2 = u"""
 بنها    city
 بنهران  city
 بنواتي  city
-بنوم-بنه    capital
+بنوم بنه  capital
 بنون    city
-بنى-عبيد    city
-بني-براك    city
-بني-جمرة    city
-بني-حسن river
-بني-حيان    city
-بني-سويف    city
-بني-شنقول   city
-بني-مزار    city
-بني-ملال    city
+بنى عبيد  city
+بني براك  city
+بني جمرة  city
+بني حسن  river
+بني حيان  city
+بني سويف  city
+بني شنقول  city
+بني مزار  city
+بني ملال  city
 بنيالوكا    city
 بنين    country,region
 بهاولبور    city
 بهنج    city
 بهوبال  city
 بهيرهوا city
-بو-عشيرة    city
-بو-غزال city
-بو-كواره    city
-بو-ماهر city
-بوا-فيستا   city
+بو عشيرة  city
+بو غزال  city
+بو كواره  city
+بو ماهر  city
+بوا فيستا  city
 بواتييه city
 بوادا   city
 بوار    city
-بوانت-نوار  city
+بوانت نوار  city
 بواني   city
 بوبريسك city
-بوبودية-لاسو    city
+بوبودية لاسو  city
 بوبولو  city
 بوبونارو    city
 بوبيان  city
@@ -8999,7 +9008,7 @@ TEXT2 = u"""
 بوتوسيي city
 بوتوشاني    city
 بوتي    city
-بوثا-بوث    city
+بوثا بوث  city
 بوثنيا  sea
 بوجمبورا    capital
 بوخارست capital
@@ -9009,39 +9018,39 @@ TEXT2 = u"""
 بودلسكي city
 بودو    city
 بور city
-بور-لويس    capital
+بور لويس  capital
 بوربندر city
-بورت-أو-برانس   capital
-بورت-أوف-سبين   capital
-بورت-إليزابيث   city
-بورت-بابكس  city
-بورت-فيكتوريا   capital
-بورت-فيلا   capital
-بورت-مودي   city
-بورت-مورسبي capital
+بورت أو برانس  capital
+بورت أوف سبين  capital
+بورت إليزابيث  city
+بورت بابكس  city
+بورت فيكتوريا  capital
+بورت فيلا  capital
+بورت مودي  city
+بورت مورسبي  capital
 بورتاليجري  city
 بورتسموث    city
 بورتسودان   city
 بورتلاند    city
 بورتو   city
-بورتو-أليغري    city
-بورتو-ريكو  city
-بورتو-فاليو city
-بورتو-نوفو  capital
+بورتو أليغري  city
+بورتو ريكو  city
+بورتو فاليو  city
+بورتو نوفو  capital
 بورتوفيجو   city
-بورجو-ماجيوري   city
+بورجو ماجيوري  city
 بوردو   city
 بورسات  city
-بورسد-أباوج-زمبلن   city
+بورسد أباوج زمبلن  city
 بورسعيد city
 بورصة   city
-بورغ-أتشارد city
+بورغ أتشارد  city
 بورغاس  city
 بورغنلاند   city
 بورغو   city
-بورغوان-جاليو   city
+بورغوان جاليو  city
 بورفؤاد city
-بوركينا-فاسو    country
+بوركينا فاسو  country
 بورما   country,region
 بورنموث city
 بورنيو  city
@@ -9064,9 +9073,9 @@ TEXT2 = u"""
 بوغوفينيي   city
 بوغوميلا    city
 بوفور   sea
-بوكاس-ديل-تورو  city
+بوكاس ديل تورو  city
 بوكاكا  city
-بوكَان-فيل  city
+بوكَان فيل  city
 بوكهرا  city
 بوكي    city
 بوكيت   city
@@ -9079,8 +9088,8 @@ TEXT2 = u"""
 بولفا   city
 بولندا  country
 بولوكوان    city
-بولون-بيانكور   city
-بولوني-سور-مير  city
+بولون بيانكور  city
+بولوني سور مير  city
 بولونيا city
 بوليا   city
 بوليخاماسي  city
@@ -9107,34 +9116,34 @@ TEXT2 = u"""
 بوي city
 بويا    city
 بويبلا  city
-بويرتو-بكويريزو-مورينو  city
-بويرتو-بلاتا    city
-بويرتو-جواسيو   city
-بويرتو-فرانسيسكو-دي-ا-أوريانا   city
+بويرتو بكويريزو مورينو  city
+بويرتو بلاتا  city
+بويرتو جواسيو  city
+بويرتو فرانسيسكو دي ا أوريانا  city
 بويسي   city
-بوينس-آيريس capital
+بوينس آيريس  capital
 بويني   city
-بياترا-نيامتس   city
+بياترا نيامتس  city
 بياقوت  city
 بيانكور city
 بياوي   city
-بيت-الحاج   city
-بيت-الدين   city
-بيت-الفقس   city
-بيت-الكيكو  city
-بيت-أيوب    city
-بيت-حانون   city
-بيت-شباب    city
-بيت-شعار    city
-بيت-غطاس    city
-بيت-لاهيا   city
-بيت-لحم city
-بيت-لهيا    city
-بيت-ليف city
-بيت-مري city
-بيت-ملات    city
-بيت-ياحون   city
-بيت-يونس    city
+بيت الحاج  city
+بيت الدين  city
+بيت الفقس  city
+بيت الكيكو  city
+بيت أيوب  city
+بيت حانون  city
+بيت شباب  city
+بيت شعار  city
+بيت غطاس  city
+بيت لاهيا  city
+بيت لحم  city
+بيت لهيا  city
+بيت ليف  city
+بيت مري  city
+بيت ملات  city
+بيت ياحون  city
+بيت يونس  city
 بيترماريزبيرغ   city
 بيتروشاني   city
 بيتسبرغ city
@@ -9145,21 +9154,21 @@ TEXT2 = u"""
 بيتين   city
 بيخا    city
 بيدبورغ city
-بيدرو-خوان-كاباليرو city
+بيدرو خوان كاباليرو  city
 بيدوا   city
 بيديرنالس   city
 بير city
-بير-السناسل city
-بير-غنج city
+بير السناسل  city
+بير غنج  city
 بيرات   city
-بيرات-نغر   city
+بيرات نغر  city
 بيرافيا city
 بيراك   city
 بيراميد sea
 بيرايوس city
 بيربيس  city
 بيربينيا    city
-بيرة-   city
+بيرة  city
 بيرتوا  city
 بيرث    city
 بيرجو   city
@@ -9168,7 +9177,7 @@ TEXT2 = u"""
 بيركيركارا  city
 بيرلس   city
 بيرم    city
-بيرم-كراي   city
+بيرم كراي  city
 بيرمينغهام  city
 بيرنامبوكو  city
 بيرناي  city
@@ -9192,7 +9201,7 @@ TEXT2 = u"""
 بيشو    city
 بيشوات  city
 بيشينشا city
-بيضا-القاع  city
+بيضا القاع  city
 بيكار   city
 بيكانور city
 بيكاو   city
@@ -9203,14 +9212,15 @@ TEXT2 = u"""
 بيكيني  city
 بيلا    city
 بيلار   city
-بيلاروسيا - روسيا-البيضاء   country
+بيلاروسيا  country
+روسيا البيضاء  country
 بيلاقان city
 بيلزن   city
 بيلسيستا    city
 بيلكينغه    city
-بيله-جري    city
-بيله-سوار   city
-بيلو-هوروزنتي   city
+بيله جري  city
+بيله سوار  city
+بيلو هوروزنتي  city
 بيلوبونيز   city
 بيليت   city
 بيليفيل city
@@ -9220,22 +9230,22 @@ TEXT2 = u"""
 بيماغاتشيل  city
 بيمبا   city
 بيميني  city
-بينار-دل-ريو    city
+بينار دل ريو  city
 بيناما  city
 بينانج  city
 بيندر   city
-بينغ-تانغ   city
-بينغ-وو city
+بينغ تانغ  city
+بينغ وو  city
 بينو    river
 بيهار   city
-بيو-بيو city
+بيو بيو  city
 بيوا    city
 بيوتيا  city
 بيورا   city
-بيوكو-سور   city
-بيوكو-نورته city
-بيونغ-يانغ  capital
-بيونوس-آيرس city
+بيوكو سور  city
+بيوكو نورته  city
+بيونغ يانغ  capital
+بيونوس آيرس  city
 بيي city
 بييريا  city
 بييمونتي    city
@@ -9245,7 +9255,7 @@ TEXT2 = u"""
 تاباسكو city
 تابورا  city
 تاجورة  city
-تاخماو-تا   city
+تاخماو تا  city
 تاراباكا    city
 تاراناكي    city
 تاراوا  capital
@@ -9268,7 +9278,7 @@ TEXT2 = u"""
 تاكوما  city
 تاكيو   city
 تالاهاسي    city
-تاليا-  city
+تاليا  city
 تالين   capital
 تامالي  city
 تاماوليباس  city
@@ -9276,23 +9286,23 @@ TEXT2 = u"""
 تامباكوندا  city
 تامبيري city
 تامبيكو city
-تاميل-نادو  city
+تاميل نادو  city
 تانغا   city
 تاهلة   city
 تاهوا   city
-تاو-يوان    city
+تاو يوان  city
 تاورانغا    city
 تاوريرت city
-تاي-تانغ    city
-تاي-شانغ    city
-تاي-نن  city
+تاي تانغ  city
+تاي شانغ  city
+تاي نن  city
 تايبي   capital
 تايبيه  city
 تايلاند country
 تايليفو city
 تاينان  city
 تايوان  country
-تايين-جيانج city
+تايين جيانج  city
 تبسة    city
 تبليسي  capital
 تبنا    city
@@ -9300,10 +9310,10 @@ TEXT2 = u"""
 تبوك    city
 تتارستان    city
 تجكجة   city
-تحويطة-الغدير   city
-تحويطة-النهر    city
+تحويطة الغدير  city
+تحويطة النهر  city
 تخار    city
-ترا-فين city
+ترا فين  city
 ترات    city
 تراشيايانغتسي   city
 تراشيغانغ   city
@@ -9312,11 +9322,11 @@ TEXT2 = u"""
 ترانسنيستريا    country
 ترانغ   city
 ترتيج   city
-ترجو-جيو    city
-ترجو-موريش  city
+ترجو جيو  city
+ترجو موريش  city
 ترجوفيشت    city
 ترشيش   city
-تركمان-آباد city
+تركمان آباد  city
 تركمانستان  country
 تركيا   country
 ترمذ    city
@@ -9324,7 +9334,7 @@ TEXT2 = u"""
 ترنتون  city
 ترنجانو city
 تروا    city
-تروا-ريفيير city
+تروا ريفيير  city
 تروبردج city
 ترومسو  city
 تروندهايم   city
@@ -9336,20 +9346,20 @@ TEXT2 = u"""
 تريكومو city
 تريلاوني    city
 تريم    city
-ترينتا-إي-تري   city
+ترينتا إي تري  city
 ترينتشين    city
 ترينتو  city
-ترينتينو-ألتو-أديجي city
-ترينيتي-بالميتو-بوينت   city
+ترينتينو ألتو أديجي  city
+ترينيتي بالميتو بوينت  city
 ترينيداد    city
-ترينيداد-وتوباغو    country
+ترينيداد وتوباغو  country
 ترييستي city
 تزنيت   city
 تسخينفالي   capital
 تسمبيو  city
 تسني    city
 تسيرانغ city
-تسيل-أم-زيه city
+تسيل أم زيه  city
 تسيليه  city
 تسيمغانغ    city
 تسينغوني    city
@@ -9374,7 +9384,7 @@ TEXT2 = u"""
 تشوغوكو city
 تشوك    city
 تشوكشي  sea
-تشولا-فيستا city
+تشولا فيستا  city
 تشولوتيكا   city
 تشومفون city
 تشونبوري    city
@@ -9394,7 +9404,7 @@ TEXT2 = u"""
 تشيلبانسينغو    city
 تشيلي   country
 تشيليابينسك city
-تشيليابينسك-أوبلاست city
+تشيليابينسك أوبلاست  city
 تشيلينا city
 تشيمالتيناغو    city
 تشيناي  city
@@ -9407,8 +9417,8 @@ TEXT2 = u"""
 تفاحتا  city
 تكانت   city
 تكساس   city
-تل-الربيع   city
-تل-أبيب capital
+تل الربيع  city
+تل أبيب  capital
 تلا city
 تلاكسكالا   city
 تلبرغ   city
@@ -9419,15 +9429,15 @@ TEXT2 = u"""
 تمارة   city
 تمبكتو  city
 تمنراست city
-تمنين-التحتا    city
-تمنين-الفوقا    city
-تمى-الأمديد city
+تمنين التحتا  city
+تمنين الفوقا  city
+تمى الأمديد  city
 تناناريف    city
 تندوف   city
 تنريف   city
 تنزانيا country
 تنسي    city
-تنورة-  city
+تنورة  city
 تنورين  city
 تنيكي   city
 تواماساغا   city
@@ -9459,7 +9469,7 @@ TEXT2 = u"""
 توفول   city
 توكانتينس   city
 توكاي   city
-توكستلا-غوتييريز    city
+توكستلا غوتييريز  city
 توكوشيما    city
 توكومان city
 توكي    city
@@ -9478,34 +9488,35 @@ TEXT2 = u"""
 تومبا   city
 تومبكتو city
 تومبيس  city
-تونجا - تونغا   country
+تونجا  country
+تونغا  country
 تونجاتابو   city
 تونس    country,capital
 تونسبيرغ    city
 تونغوراهوا  city
 تونكين  sea
-تونله-ساب‏‏ sea
+تونله ساب  sea
 توهوكو  city
 تووز    city
 توياما  city
-توين-كانج   city
-تيار-كوروشيو    sea
+توين كانج  city
+تيار كوروشيو  sea
 تيارت   city
 تيانجين city
 تيبازة  city
 تيبيك   city
 تيتي    city
 تيجراي  city
-تيجوسي-جالبا    capital
+تيجوسي جالبا  capital
 تيراسبول    capital
 تيرانا  capital
 تيربون  city
 تيرس    city
-تيرس-زمور   city
+تيرس زمور  city
 تيرنوبيل    city
 تيرول   city
 تيريسينا    city
-تيزي-وزو    city
+تيزي وزو  city
 تيسمسيلت    city
 تيشيت   city
 تيفلت   city
@@ -9519,23 +9530,23 @@ TEXT2 = u"""
 تيمفو   capital
 تيموتو  city
 تيمور   sea
-تيمور-الشرقية   country
+تيمور الشرقية  country
 تيميشوارا   city
 تينا    city
 تيناينانو   city
 تيوتيهواكان city
 تيومين  city
-تيومين-أوبلاست  city
-تييرا-ديل-فويغو city
-ثابا-تسيكا  city
+تيومين أوبلاست  city
+تييرا ديل فويغو  city
+ثابا تسيكا  city
 ثاخيك   city
 ثانترال city
-ثاي-بن  city
-ثاي-نوجوين  city
+ثاي بن  city
+ثاي نوجوين  city
 ثراسيا  sea
 ثلا city
 ثمود    city
-ثو-ثاين-هاو city
+ثو ثاين هاو  city
 ثيساليا city
 ثيسبروتيا   city
 ثييس    city
@@ -9545,28 +9556,28 @@ TEXT2 = u"""
 جاردوني city
 جازا    city
 جازان   city
-جاس-ناغيكن-زلنوك    city
+جاس ناغيكن زلنوك  city
 جافار   city
 جاكرتا  capital
 جاكسون  city
 جاكسونفيل   city
 جالكعيو city
-جام-بور city
+جام بور  city
 جامايكا country
 جامبلا  city
-جامو-وكشمير city
+جامو وكشمير  city
 جانجانبوريه city
 جاهلية  city
 جاوا    city
 جاوة    sea
-جب-جنين city
+جب جنين  city
 جباع    city
-جبال-البطم  city
+جبال البطم  city
 جباليا  city
 جبراييل city
 جبشيت   city
-جبل-القديس-ميشيل    city
-جبل-أكروم   city
+جبل القديس ميشيل  city
+جبل أكروم  city
 جبلة    city
 جبيل    city
 جبيه    city
@@ -9574,10 +9585,10 @@ TEXT2 = u"""
 جدرا    city
 جدو city
 جديدة   city
-جديدة-القيطع    city
-جديدة-مرجعيون   city
-جراسياس-أديوس   city
-جراند-آنسي  city
+جديدة القيطع  city
+جديدة مرجعيون  city
+جراسياس أديوس  city
+جراند آنسي  city
 جرجا    city
 جرجوع   city
 جرداب   city
@@ -9586,28 +9597,28 @@ TEXT2 = u"""
 جرمق    city
 جرناي   city
 جرنايا  city
-جرنة-أرصون  city
+جرنة أرصون  city
 جروس    city
 جرينادا country
 جزاخ    city
-جزر-البليار city
-جزر-القمر   country
-جزر-الكناري city
-جزر-المالديف    country
-جزر-سليمان  country
-جزر-مارشال  country
+جزر البليار  city
+جزر القمر  country
+جزر الكناري  city
+جزر المالديف  country
+جزر سليمان  country
+جزر مارشال  country
 جزين    city
 جعيتا   city
-جفرسون-سيتي city
-جل-الديب    city
-جلال-أباد   city
+جفرسون سيتي  city
+جل الديب  city
+جلال أباد  city
 جلجدود  city
 جلفا    city
 جلكافا  city
-جليل-أباد   city
+جليل أباد  city
 جمامة   city
 جمصة    city
-جمهورية-مقدونيا country
+جمهورية مقدونيا  country
 جميجمة  city
 جناتا   city
 جنت city
@@ -9615,11 +9626,11 @@ TEXT2 = u"""
 جنجلاية city
 جنجن    river
 جندوبة  city
-جنكفور-دهام city
-جنوب-السودان    country
-جنوب-أفريقيا    country
-جنوب-بانداما    city
-جنوب-كوميه  city
+جنكفور دهام  city
+جنوب السودان  country
+جنوب أفريقيا  country
+جنوب بانداما  city
+جنوب كوميه  city
 جنوة    city
 جنيف    city
 جنين    city
@@ -9627,33 +9638,34 @@ TEXT2 = u"""
 جو  city
 جوادالكانال city
 جوادر   city
-جوار-الحشيش city
-جوار-الحوز  city
-جواو-بيسوا  city
+جوار الحشيش  city
+جوار الحوز  city
+جواو بيسوا  city
 جوبا    capital
 جوباو   city
 جوتنجن  city
 جورا    city
-جورة-الحص   city
-جورة-بدران  city
-جورة-ترمس   city
-جورة-محاد   city
-جورج-تاون   capital
+جورة الحص  city
+جورة بدران  city
+جورة ترمس  city
+جورة محاد  city
+جورج تاون  capital
 جورجتون city
 جورجيا  country,region
 جورجيو  city
 جورمالا city
 جوزجان  city
 جون city
-جونقلي‏ city
+جونقلي  city
 جونو    city
 جونيه   city
-جوهانسبورغ/جوهانسبيرغ   city
+جوهانسبورغ  city
+جوهانسبيرغ  city
 جوهر    city
 جوهور   city
-جوهور-بارو  city
+جوهور بارو  city
 جويّا   city
-جيا-لي  city
+جيا لي  city
 جيارندا city
 جيانغسو city
 جيانغشي city
@@ -9664,7 +9676,7 @@ TEXT2 = u"""
 جيجيانغ city
 جيحون   river
 جيراردوف    city
-جيرزي-سيتي  city
+جيرزي سيتي  city
 جيكابلس city
 جيلان   city
 جيلفورد city
@@ -9673,19 +9685,19 @@ TEXT2 = u"""
 جيلينو  city
 جيمس    sea
 جيمو    city
-جينغ-هاي    sea
+جينغ هاي  sea
 جيواننج city
 جيونجو  city
-چهار-محال-وبختياري  city
+چهار محال وبختياري  city
 حائل    city
-حاجي-قبول   city
-حارة-البلانة    city
-حارة-الخاصة city
-حارة-الست   city
-حارة-الفاعور    city
-حارة-حريك   city
-حارة-حمزة   city
-حارة-صيدا   city
+حاجي قبول  city
+حارة البلانة  city
+حارة الخاصة  city
+حارة الست  city
+حارة الفاعور  city
+حارة حريك  city
+حارة حمزة  city
+حارة صيدا  city
 حارتيه  city
 حاروف   city
 حاريص   city
@@ -9703,14 +9715,14 @@ TEXT2 = u"""
 حتى city
 حجة city
 حجولا   city
-حدائق-القبة city
+حدائق القبة  city
 حداثا   city
-حدث-الجبة   city
+حدث الجبة  city
 حدشيت   city
 حراجل   city
 حران    city
 حرحراي  city
-حرف-سياد    city
+حرف سياد  city
 حرفيش   city
 حريصا   city
 حصرايل  city
@@ -9737,25 +9749,25 @@ TEXT2 = u"""
 حوران   river
 حورة    city
 حوش city
-حوش-سنيد    city
-حوش-عيسى    city
-حوض-ميلن    city
-حوطة-لحج    city
+حوش سنيد  city
+حوش عيسى  city
+حوض ميلن  city
+حوطة لحج  city
 حولا    city
 حولون   city
 حولي    city
-حومين-التحتا    city
-حومين-الفوقا    city
-حي-الفوقاني city
+حومين التحتا  city
+حومين الفوقا  city
+حي الفوقاني  city
 حيات    city
 حيداب   city
-حيدر-أباد   city
+حيدر أباد  city
 حيران   city
 حيزوق   city
 حيطورة  city
 حيفا    city
 خاباروفسك   city
-خاباروفسك-كراي  city
+خاباروفسك كراي  city
 خاركوف  city
 خاشماز  city
 خاقماز  city
@@ -9765,28 +9777,28 @@ TEXT2 = u"""
 خاليسكو city
 خامواني city
 خانكندي city
-خانه-هوا    city
+خانه هوا  city
 خانيا   city
 خانيونس city
 خباري   city
 خبي city
 ختلان   city
-خراسان-الجنوبية city
-خراسان-الرضوية  city
-خراسان-الشمالية city
-خربة-البصل  city
-خربة-الجرد  city
-خربة-الدوير city
-خربة-داوود  city
-خربة-روحه   city
-خربة-سلم    city
+خراسان الجنوبية  city
+خراسان الرضوية  city
+خراسان الشمالية  city
+خربة البصل  city
+خربة الجرد  city
+خربة الدوير  city
+خربة داوود  city
+خربة روحه  city
+خربة سلم  city
 خرونينغن    city
 خريبة   city
-خريبة-الجندي    city
+خريبة الجندي  city
 خريبكة  city
-خسماتشال-براديش city
+خسماتشال براديش  city
 خصب city
-خط-البترول  city
+خط البترول  city
 خليج    sea
 خليفة   city
 خملنيتسكي   city
@@ -9803,27 +9815,27 @@ TEXT2 = u"""
 خوست    city
 خولنا   city
 خوماس   city
-خون-كاين    city
+خون كاين  city
 خيرسون  city
 خيزي    city
 خيلدرلند    city
 خيماني  city
 خيوا    city
 خيوس    city
-دا-نانج city
+دا نانج  city
 داخابون city
-داخلة-نواذيبو   city
-دادرا-ونكار-هاويلي  city
-دار-السلام  city
-دار-بعشتار  city
-دار-شنزين   city
-دار-كليب    city
+داخلة نواذيبو  city
+دادرا ونكار هاويلي  city
+دار السلام  city
+دار بعشتار  city
+دار شنزين  city
+دار كليب  city
 دارفور  city
 دارلنغ  river
 دارمشتات    city
 داروِن  city
 داريا   city
-داريا-زغرتا city
+داريا زغرتا  city
 دارين   city
 داشكاسان    city
 داشوغوز city
@@ -9831,25 +9843,25 @@ TEXT2 = u"""
 داغستان city
 دافاشي  city
 دافاو   city
-داك-لاك city
-داك-نونج    city
+داك لاك  city
+داك نونج  city
 داكار   capital
 داكوتا  city
 دالارنا city
 دالاس   city
 دالهوندين   city
-دامان-وديو  city
+دامان وديو  city
 دامبيني city
 داوجافبلس   city
 دايتن   city
 دايجيون city
 دايکندي city
-دبا-روا city
+دبا روا  city
 دبعال   city
 دبل city
 دبلن    capital
-دبوباوي-مبراغ   city
-دبوباوي-معراب   city
+دبوباوي مبراغ  city
+دبوباوي معراب  city
 دبي city
 دبين    city
 دترويت  city
@@ -9861,17 +9873,17 @@ TEXT2 = u"""
 دده city
 درامن   city
 دراو    city
-درب-السيم   city
+درب السيم  city
 دردغيا  city
 درعا    city
 درنة    city
 درهام   city
-دروبيتا-تورنو-سيفيرين   city
+دروبيتا تورنو سيفيرين  city
 دروغوفو city
 درومونفيل   city
 دريسدن  city
 دزودزي  city
-دساو-روسلاو city
+دساو روسلاو  city
 دسوق    city
 دشنا    city
 دغيمحاري    city
@@ -9919,77 +9931,77 @@ TEXT2 = u"""
 دوروغ   city
 دوريس   city
 دوسلدورف    city
-دوسن-كريك   city
+دوسن كريك  city
 دوسو    city
 دوشنبه  capital
 دوفان   city
 دوفر    city
-دولنا-بانجيكا   city
+دولنا بانجيكا  city
 دولنوشلنسكي city
 دولنيني city
 دوما    city
 دومانيانو   city
-دومبيير-سور-شالارون city
+دومبيير سور شالارون  city
 دوموني  city
 دومينيكا    country
 دون river
 دوناوشينغن  city
 دونتشيري    city
-دونج-ثاب    city
-دونج-ناي    city
+دونج ثاب  city
+دونج ناي  city
 دونسدين city
 دونغا   city
 دونكيرك city
 دونيتسك city
 دونيدين city
 دوير    city
-دوير-عدوية  city
+دوير عدوية  city
 دويسبورغ    city
 دويه    city
-دي-أو-مونتيج    city
-دي-لا-باهيا city
-دي-موين city
-ديار-بكر    city
+دي أو مونتيج  city
+دي لا باهيا  city
+دي موين  city
+ديار بكر  city
 ديالي   city
 ديانا   city
 ديبار   city
 ديبر    city
 ديترويت city
 ديجون   city
-دير-الأحمر  city
-دير-البلح   city
-دير-الحرف   city
-دير-الزهراني    city
-دير-الزور   city
-دير-القمر   city
-دير-انطار   city
-دير-جنين    city
-دير-دلوم    city
-دير-دوريت   city
-دير-سريان   city
-دير-عامص    city
-دير-عشاير   city
-دير-قانون   city
-دير-كوش city
-دير-مواس    city
-دير-ميماس   city
-دير-نبوح    city
-ديرا-غازي-خان   city
-ديرب-نجم    city
+دير الأحمر  city
+دير البلح  city
+دير الحرف  city
+دير الزهراني  city
+دير الزور  city
+دير القمر  city
+دير انطار  city
+دير جنين  city
+دير دلوم  city
+دير دوريت  city
+دير سريان  city
+دير عامص  city
+دير عشاير  city
+دير قانون  city
+دير كوش  city
+دير مواس  city
+دير ميماس  city
+دير نبوح  city
+ديرا غازي خان  city
+ديرب نجم  city
 ديربي   city
-ديرة-داوا   city
+ديرة داوا  city
 ديرعمار city
 ديروط   city
 ديريامبا    city
-ديستريتو-كابيتال    city
-ديسين-شاربيو    city
+ديستريتو كابيتال  city
+ديسين شاربيو  city
 ديشونية city
 ديغورا  city
 ديفا    city
 ديفردينغن   city
 ديفس    sea
 ديفيس   sea
-ديك-المحدي  city
+ديك المحدي  city
 ديكرش   city
 ديلاوير city
 ديلتشيفو    city
@@ -9998,41 +10010,41 @@ TEXT2 = u"""
 ديليجان city
 ديمونة  city
 ديميانكا    river
-ديمير-كابيا city
-ديمير-هيسار city
+ديمير كابيا  city
+ديمير هيسار  city
 ديميرارا    city
-دين-بين city
+دين بين  city
 دينيري  city
 دينيغومودو  city
 ديوربيل city
 ذراما   city
 ذمار    city
-ذوق-الحبالصة    city
-ذوق-الحصنية city
-ذوق-الخرب   city
-ذوق-مصبح    city
-ذوق-مكايل   city
-ذي-قار  city
+ذوق الحبالصة  city
+ذوق الحصنية  city
+ذوق الخرب  city
+ذوق مصبح  city
+ذوق مكايل  city
+ذي قار  city
 را  city
 رابلا   city
-رابية-  city
+رابية  city
 راتاناكيري  city
 راتشابوري   city
 راجستان city
 راجشاهي city
-راس-الحرف   city
-راس-العين   city
-راس-أوسطة   city
-راس-بعلبك   city
-راس-كيفا    city
+راس الحرف  city
+راس العين  city
+راس أوسطة  city
+راس بعلبك  city
+راس كيفا  city
 راستات  city
 راشيا   city
-راشيا-الفخار    city
+راشيا الفخار  city
 رافد    city
 رافينيل city
 رالي    city
 رام city
-رام-الله    city
+رام الله  city
 رامية   city
 راندستاد    city
 رانس    city
@@ -10043,21 +10055,21 @@ TEXT2 = u"""
 راينلاند    city
 راينه   city
 رايونغ  city
-رأس-الخيمة  city
-رأس-المتن   city
-رأس-سدر city
-رأس-غارب    city
-رأس-لفان    city
-رب-ثلاثين   city
+رأس الخيمة  city
+رأس المتن  city
+رأس سدر  city
+رأس غارب  city
+رأس لفان  city
+رب ثلاثين  city
 ربَك    city
-رجم-بيت-حسين    city
-رجم-بيت-خلف city
-رجم-بيت-عيسى    city
+رجم بيت حسين  city
+رجم بيت خلف  city
+رجم بيت عيسى  city
 رحوفوت  city
 رحيت    city
-رحيم-يار-خان    city
-رد-دير  city
-رسول-زاده   city
+رحيم يار خان  city
+رد دير  city
+رسول زاده  city
 رشاف    city
 رشعين   city
 رشكنانيه    city
@@ -10065,14 +10077,14 @@ TEXT2 = u"""
 رعشين   city
 رعنانا  city
 رفح city
-رم-كاي  city
-رمات-غان    city
+رم كاي  city
+رمات غان  city
 رماح    city
 رمادية  city
 رموسكي  city
 رميش    city
 رميلة   city
-رمينكو-فيلتشا   city
+رمينكو فيلتشا  city
 رنشون   city
 رهط city
 روالبندي    city
@@ -10084,21 +10096,21 @@ TEXT2 = u"""
 روتشيستر    city
 روتوروا city
 روجالاند    city
-رود-آيلاند  city
+رود آيلاند  city
 رودس    city
 روذوبي  city
 رورايما city
 روس sea
 روستافي city
-روستوف-أوبلاست  city
-روستوف-نا-دونو  city
+روستوف أوبلاست  city
+روستوف نا دونو  city
 روستوك  city
 روسكيلد city
 روسكيلده    city
 روسيا   country
 روسياو  capital
 روصو    city
-روض-الفرج   city
+روض الفرج  city
 روفانييمي   city
 روفوما  city
 روكا    city
@@ -10111,9 +10123,9 @@ TEXT2 = u"""
 رومين   city
 رونجيرك city
 روندونيا    city
-روي-إت  city
+روي إت  city
 رويتلينين   city
-رويسات-البلوط   city
+رويسات البلوط  city
 رياق    city
 ريبنتينيي   city
 ريبي    city
@@ -10127,7 +10139,7 @@ TEXT2 = u"""
 ريزيكني city
 ريسيفي  city
 ريشدبين city
-ريشون-لتسيون    city
+ريشون لتسيون  city
 ريشيتسا city
 ريغا    capital
 ريغنسبورغ   city
@@ -10139,17 +10151,16 @@ TEXT2 = u"""
 رين city
 رينجكوبنج   city
 رينو    city
-رينيل-وبيلونا   city
-ريو-برانكو  city
-ريو-جراندي-دو-سول   city
-ريو-دي-جانيرو   city
-ريو-غراندي-دو-نورتي city
-ريو-نيغرو   city
+رينيل وبيلونا  city
+ريو برانكو  city
+ريو جراندي دو سول  city
+ريو دي جانيرو  city
+ريو غراندي دو نورتي  city
+ريو نيغرو  city
 ريوا    city
 ريوبامبا    city
 ريوكيو  city
 ريوم    city
-زائير   city
 زابل    city
 زابورزيا    city
 زاجاس   city
@@ -10165,13 +10176,13 @@ TEXT2 = u"""
 زالاو   city
 زالتسغيتر   city
 زالنجي  city
-زام-نو  city
+زام نو  city
 زامبوانغا   city
 زامبيا  country
 زامبيزيا    city
 زامورا  city
 زان city
-زان-زان city
+زان زان  city
 زانستد  city
 زبقين   city
 زحلة    city
@@ -10197,12 +10208,12 @@ TEXT2 = u"""
 زهيرية  city
 زو  city
 زوترمير city
-زوطر-الشرقية    city
-زوطر-الغربية    city
+زوطر الشرقية  city
+زوطر الغربية  city
 زوغديدي city
 زويدرو  city
 زويندريخت   city
-زي-مانزيني  city
+زي مانزيني  city
 زيتا    city
 زيتوسي  city
 زيتومير city
@@ -10213,22 +10224,23 @@ TEXT2 = u"""
 زيلاند  city
 زيلع    city
 زيلينيكوفو  city
-زيمبابوي - روديسيا-الجنوبية country
+زيمبابوي  country
+روديسيا الجنوبية  country
 زيندر   city
-سا-كايو city
+سا كايو  city
 ساباراغاموا city
 سابوبان city
-سابولكس-ساتمار-بيريغ    city
+سابولكس ساتمار بيريغ  city
 ساتاكونتا   city
-ساتو-ماري   city
+ساتو ماري  city
 ساتوبايتيا  city
 ساتون   city
-ساحل-سليم   city
-سادا-مايوطي city
+ساحل سليم  city
+سادا مايوطي  city
 سار city
 سارابوري    city
 ساراتوف city
-ساراتوف-أوبلاست city
+ساراتوف أوبلاست  city
 ساراماكا    city
 ساربانغ city
 ساربروكن    city
@@ -10256,19 +10268,19 @@ TEXT2 = u"""
 ساكاتيباكيز city
 ساكرامنتو   city
 ساكسونيا    city
-ساكون-ناخون city
+ساكون ناخون  city
 سال city
 سالافان city
 سالامومو    city
-سالامومو-أوتو   city
+سالامومو أوتو  city
 سالتا   city
 سالتو   city
-سالتون‏‏    sea
+سالتون  sea
 سالتيو  city
 سالزبورغ    city
 سالسيدو city
 سالفادو city
-سالفاليون-دي-هيغواي city
+سالفاليون دي هيغواي  city
 سالونيك city
 ساليان  city
 سالياولا    city
@@ -10279,158 +10291,158 @@ TEXT2 = u"""
 سامانا  city
 سامتريديا   city
 سامتسي  city
-سامدروب-جونغخار city
+سامدروب جونغخار  city
 سامراونغ    city
 ساموا   country
-ساموت-براكان    city
-ساموت-ساخون city
-ساموت-سونغخرام  city
+ساموت براكان  city
+ساموت ساخون  city
+ساموت سونغخرام  city
 ساموخ   city
 ساموس   city
-سان-أغناسيو-دي-سابانيتا city
-سان-أنطونيو city
-سان-باول    city
-سان-بيتر    city
-سان-بيدرو   city
-سان-بيدرو-دي-ماكونيس    city
-سان-بيدرو-سولا  city
-سان-تياغو   city
-سان-جان-سور-ريشليو  city
-سان-جورج    city
-سان-جون city
-سان-جيروم   city
-سان-خوان    city
-سان-خوان-دي-لا-ماغوانا  city
-سان-خوسيه   capital
-سان-خوسيه-دي-أوكوا  city
-سان-خوسيه-دي-مايو   city
-سان-دمنجو   capital
-سان-دوني    city
-سان-دينس    city
-سان-دييغو   city
-سان-سلفادور capital
-سان-فرانسيسكو   city
-سان-فرانسيسكو-دي-ماكوريس    city
-سان-فرناندو-دي-مونتيكريستي  city
-سان-فيسينتي city
-سان-فيليب   city
-سان-فيليبي-دي-بويرتو-بلاتا  city
-سان-كريستوبال   city
-سان-لورنزو  city
-سان-لويس    city
-سان-لويس-بوتوسي city
-سان-مارتان-ديريس    city
-سان-مارتن   city
-سان-ماركوس  city
-سان-ماري    city
-سان-مارينو  country
-سان-ميغيل   city
-سان-هوان    city
-سان-هوزيه   city
-سانت-آن city
-سانت-آن-ساندي-بوينت city
-سانت-ألبرت  city
-سانت-أندرو  city
-سانت-أوستاش city
-سانت-إتيان  city
-سانت-إليزابيث   city
-سانت-باتريك city
-سانت-بريست  city
-سانت-بريوك  city
-سانت-بطرسبرغ    city
-سانت-بول    city
-سانت-بول-تشارلز-تاون    city
-سانت-بول-كابستير    city
-سانت-بيتر   city
-سانت-بيتر-باستير    city
-سانت-توماس  city
-سانت-توماس-لولاند   city
-سانت-توماس-مدل-آيلاند   city
-سانت-جورج   city
-سانت-جورج-باستير    city
-سانت-جورج-جنجرلاند  city
-سانت-جورجز  capital
-سانت-جوزيف  city
-سانت-جوليا-دي-لوريا city
-سانت-جوليان-لابورس  city
-سانت-جون    city
-سانت-جون-فيغتري city
-سانت-جون-كابستير    city
-سانت-جونز   capital
-سانت-جيمس   city
-سانت-جيمس-ويندوارد  city
-سانت-دافيد  city
-سانت-ديفيد  city
-سانت-رافاييل    city
-سانت-سير-إكول   city
-سانت-فالير  city
-سانت-فنسنت  sea
-سانت-فيليب  city
-سانت-كاترين city
-سانت-كيتس-ونيفيس    country
-سانت-لورنس  sea
-سانت-لوسي   city
-سانت-لوسيا  country
-سانت-لوقا   city
-سانت-لويس   city
-سانت-مارك   city
-سانت-ماري   city
-سانت-ماري-كايون city
-سانت-مايكل  city
-سانت-هيلانة city
-سانتا-آنا   city
-سانتا-باربارا-دي-سامانا city
-سانتا-بربارا    city
-سانتا-روزا  city
-سانتا-فيه   city
-سانتا-كاتارينا  city
-سانتا-كروز  city
-سانتا-كروز-دل-سيبو  city
-سانتا-كروز-دي-باراهونا  city
-سانتا-كروز-دي-لا-سييرا  city
+سان أغناسيو دي سابانيتا  city
+سان أنطونيو  city
+سان باول  city
+سان بيتر  city
+سان بيدرو  city
+سان بيدرو دي ماكونيس  city
+سان بيدرو سولا  city
+سان تياغو  city
+سان جان سور ريشليو  city
+سان جورج  city
+سان جون  city
+سان جيروم  city
+سان خوان  city
+سان خوان دي لا ماغوانا  city
+سان خوسيه  capital
+سان خوسيه دي أوكوا  city
+سان خوسيه دي مايو  city
+سان دمنجو  capital
+سان دوني  city
+سان دينس  city
+سان دييغو  city
+سان سلفادور  capital
+سان فرانسيسكو  city
+سان فرانسيسكو دي ماكوريس  city
+سان فرناندو دي مونتيكريستي  city
+سان فيسينتي  city
+سان فيليب  city
+سان فيليبي دي بويرتو بلاتا  city
+سان كريستوبال  city
+سان لورنزو  city
+سان لويس  city
+سان لويس بوتوسي  city
+سان مارتان ديريس  city
+سان مارتن  city
+سان ماركوس  city
+سان ماري  city
+سان مارينو  country
+سان ميغيل  city
+سان هوان  city
+سان هوزيه  city
+سانت آن  city
+سانت آن ساندي بوينت  city
+سانت ألبرت  city
+سانت أندرو  city
+سانت أوستاش  city
+سانت إتيان  city
+سانت إليزابيث  city
+سانت باتريك  city
+سانت بريست  city
+سانت بريوك  city
+سانت بطرسبرغ  city
+سانت بول  city
+سانت بول تشارلز تاون  city
+سانت بول كابستير  city
+سانت بيتر  city
+سانت بيتر باستير  city
+سانت توماس  city
+سانت توماس لولاند  city
+سانت توماس مدل آيلاند  city
+سانت جورج  city
+سانت جورج باستير  city
+سانت جورج جنجرلاند  city
+سانت جورجز  capital
+سانت جوزيف  city
+سانت جوليا دي لوريا  city
+سانت جوليان لابورس  city
+سانت جون  city
+سانت جون فيغتري  city
+سانت جون كابستير  city
+سانت جونز  capital
+سانت جيمس  city
+سانت جيمس ويندوارد  city
+سانت دافيد  city
+سانت ديفيد  city
+سانت رافاييل  city
+سانت سير إكول  city
+سانت فالير  city
+سانت فنسنت  sea
+سانت فيليب  city
+سانت كاترين  city
+سانت كيتس ونيفيس  country
+سانت لورنس  sea
+سانت لوسي  city
+سانت لوسيا  country
+سانت لوقا  city
+سانت لويس  city
+سانت مارك  city
+سانت ماري  city
+سانت ماري كايون  city
+سانت مايكل  city
+سانت هيلانة  city
+سانتا آنا  city
+سانتا باربارا دي سامانا  city
+سانتا بربارا  city
+سانتا روزا  city
+سانتا فيه  city
+سانتا كاتارينا  city
+سانتا كروز  city
+سانتا كروز دل سيبو  city
+سانتا كروز دي باراهونا  city
+سانتا كروز دي لا سييرا  city
 سانتاريم    city
 سانتاكروز   city
 سانتس   city
-سانتو-أنتاو city
-سانتو-دومينجو-دي-غوزمان city
-سانتو-دومينغو   city
-سانتو-دومينغو-إيستي city
-سانتو-دومينغو-دي-لوس-كولورادوس  city
+سانتو أنتاو  city
+سانتو دومينجو دي غوزمان  city
+سانتو دومينغو  city
+سانتو دومينغو إيستي  city
+سانتو دومينغو دي لوس كولورادوس  city
 سانتياغو    capital
-سانتياغو-دي-كوبا    city
-سانتياغو-دي-لوس-كاباييروس   city
-سانتياغو-ديل-استيرو city
-سانتياغو-رودريغز    city
+سانتياغو دي كوبا  city
+سانتياغو دي لوس كاباييروس  city
+سانتياغو ديل استيرو  city
+سانتياغو رودريغز  city
 ساندفيورد   city
-سانشيز-راميريز  city
-سانكت-بولتن city
-سانكتي-سبيريتوس city
+سانشيز راميريز  city
+سانكت بولتن  city
+سانكتي سبيريتوس  city
 سانما   city
 سانيكيلي    city
-ساو-باولو   city
-ساو-تومي    capital
-ساو-تومي-وبرينسيبي  country
-ساو-فيسونت  city
-ساو-لويز    city
-ساو-نيكولو  city
-ساوث-كارولاينا  city
+ساو باولو  city
+ساو تومي  capital
+ساو تومي وبرينسيبي  country
+ساو فيسونت  city
+ساو لويز  city
+ساو نيكولو  city
+ساوث كارولاينا  city
 ساوثامبتون  city
-ساوثند-أون-سي   city
+ساوثند أون سي  city
 ساوسيللو    city
 سايتاما city
 سايذيبولي   city
 سايغون  city
 سايلم   city
 سبرنغفيلد   city
-سبروس-غرووف city
-سبرينج-فيلد city
+سبروس غرووف  city
+سبرينج فيلد  city
 سبعل    city
 سبنسر   sea
 سبها    city
 سبيتاك  city
 ستارازاغورا city
 ستافانغر    city
-ستان-كريك   city
+ستان كريك  city
 ستاينشير    city
 ستباناكيرت  capital
 ستراسبورغ   city
@@ -10438,10 +10450,10 @@ TEXT2 = u"""
 ستروغا  city
 ستروميكا    city
 ستورستروم   city
-ستوك-أون-ترنت   city
+ستوك أون ترنت  city
 ستوكتن  city
 ستوكهولم    capital
-ستونغ-ترينغ city
+ستونغ ترينغ  city
 ستيبانافان  city
 ستيوردال    city
 سخنين   city
@@ -10459,10 +10471,10 @@ TEXT2 = u"""
 سرحد    city
 سرداريا city
 سردينيا city
-سرس-الليان  city
+سرس الليان  city
 سرعل    city
-سرعين-التحتا    city
-سرعين-الفوقا    city
+سرعين التحتا  city
+سرعين الفوقا  city
 سرغومين city
 سرقسطة  city
 سرقودة  city
@@ -10473,15 +10485,15 @@ TEXT2 = u"""
 سطيف    city
 سعيدة   city
 سفاجا   city
-سفاي-رينغ   city
-سفنتو-جيورجي    city
-سفيردلوفسك-أوبلاست  city
-سفينة-الدريب    city
-سفينة-القيطع    city
+سفاي رينغ  city
+سفنتو جيورجي  city
+سفيردلوفسك أوبلاست  city
+سفينة الدريب  city
+سفينة القيطع  city
 سقنيتي  city
 سكاكا   city
 سكرامنتو    city
-سكسونيا-أنهالت  city
+سكسونيا أنهالت  city
 سكوبجي  city
 سكوبيه  capital
 سكوتسديل    city
@@ -10491,11 +10503,11 @@ TEXT2 = u"""
 سلا city
 سلاتينا city
 سلانغور city
-سلتيك‏‏     sea
-سلطان-بتيري city
-سلطان-بور   city
-سلطان-يعقوب city
-سلطنة-عمان  country
+سلتيك  sea
+سلطان بتيري  city
+سلطان بور  city
+سلطان يعقوب  city
+سلطنة عمان  country
 سلعا    city
 سلعاتا  city
 سلفاية  city
@@ -10506,7 +10518,7 @@ TEXT2 = u"""
 سلوفاكيا    country
 سلوفينيا    country
 سليانة  city
-سمارا-أوبلاست   city
+سمارا أوبلاست  city
 سمالوط  city
 سماهيج  city
 سمرقند  city
@@ -10517,7 +10529,7 @@ TEXT2 = u"""
 سمنود   city
 سموخة   city
 سميلان  city
-سن-الفيل    city
+سن الفيل  city
 سنابس   city
 سناج    city
 سنار    city
@@ -10527,7 +10539,7 @@ TEXT2 = u"""
 سند city
 سندرلاند    city
 سنسناتي city
-سنغ-بوري    city
+سنغ بوري  city
 سنغافورة    country,capital
 سنغوا   river
 سنورس   city
@@ -10544,9 +10556,9 @@ TEXT2 = u"""
 سوخومي  city
 سود city
 سودرمانلاند city
-سور-تروندلاغ    city
+سور تروندلاغ  city
 سورات   city
-سورات-ثاني  city
+سورات ثاني  city
 سوردس   city
 سورو    city
 سوريا   country
@@ -10558,8 +10570,8 @@ TEXT2 = u"""
 سوفالا  city
 سوفانبوري   city
 سوفريير city
-سوق-الغرب   city
-سوق-أهراس   city
+سوق الغرب  city
+سوق أهراس  city
 سوكسكسارغن  city
 سوكوتاي city
 سوكوده  city
@@ -10568,7 +10580,7 @@ TEXT2 = u"""
 سول city
 سولاوسي city
 سولاويسي    sea
-سولت-ليك-سيتي   city
+سولت ليك سيتي  city
 سولو    sea
 سولولا  city
 سولينا  city
@@ -10578,7 +10590,7 @@ TEXT2 = u"""
 سوموغي  city
 سومي    city
 سوميدا  river
-سون-وفيوردان    city
+سون وفيوردان  city
 سونجكلا city
 سوندرلاند   city
 سونسورول    city
@@ -10587,15 +10599,15 @@ TEXT2 = u"""
 سوهاج   city
 سويري   city
 سويسرا  country
-سويفت-كورنت city
+سويفت كورنت  city
 سويندون city
-سي-سا-كت    city
+سي سا كت  city
 سيئون   city
 سياتل   city
 سيارا   city
 سيازان  city
-سيال-كوت    city
-سيام-ريب    city
+سيال كوت  city
+سيام ريب  city
 سيانوكفيل   city
 سيباتاك     city
 سيباليويني  city
@@ -10612,21 +10624,22 @@ TEXT2 = u"""
 سيحون   river
 سيدادي دي مابوتو    city
 سيدني   city
-سيدي-بلعباس city
-سيدي-بوزيد  city
-سيدي-سالم   city
-سيدي-سليمان city
-سيدي-قاسم   city
-سير-الضنية  city
-سير-الغربية city
+سيدي بلعباس  city
+سيدي بوزيد  city
+سيدي سالم  city
+سيدي سليمان  city
+سيدي قاسم  city
+سير الضنية  city
+سير الغربية  city
 سيرافالـي   city
-سيراليون - رومادونج country
+سيراليون  country
+رومادونج  country
 سيرجبيل city
 سيرجيبي city
 سيرس    city
-سيرو-لارغو  city
+سيرو لارغو  city
 سيروا   city
-سيستان-وبلوتشستان   city
+سيستان وبلوتشستان  city
 سيسوفون city
 سيسوق   city
 سيسيان  city
@@ -10634,7 +10647,7 @@ TEXT2 = u"""
 سيشيل   country
 سيغن    city
 سيغو    city
-سيغو-دي-أفيلا   city
+سيغو دي أفيلا  city
 سيغيشوارا   city
 سيفاستوبول  city
 سيفان   city
@@ -10644,23 +10657,23 @@ TEXT2 = u"""
 سيكيم   city
 سيلهت   city
 سيليبابي    city
-سيليبي-بيكوي    city
+سيليبي بيكوي  city
 سيلييه  city
 سيمبو   city
 سيميشليا    city
-سيميناوي-مبراغ  city
-سيميناوي-معراب  city
-سين-شو  city
+سيميناوي مبراغ  city
+سيميناوي معراب  city
+سين شو  city
 سيناء   city
 سيناكي  city
 سينالوا city
 سيناي   city
 سينايا  city
-سينت-بول    city
-سينت-بيترسبرغ   city
-سينت-دي city
-سينت-لويس   city
-سينترو-سور  city
+سينت بول  city
+سينت بيترسبرغ  city
+سينت دي  city
+سينت لويس  city
+سينترو سور  city
 سينجيدا city
 سينسيناتي   city
 سينفويغوس   city
@@ -10668,45 +10681,45 @@ TEXT2 = u"""
 سينوي   city
 سينويجو city
 سينيق   river
-سيوداد-خواريز   city
-سيوداد-دي-بوينس-آيرس-الاتحادية  city
-سيوداد-ديل-إستي city
+سيوداد خواريز  city
+سيوداد دي بوينس آيرس الاتحادية  city
+سيوداد ديل إستي  city
 سيول    capital
 سيونغنام    city
 سيونيك  city
-شاتو-بيلير  city
+شاتو بيلير  city
 شارلوت  city
 شارلوروا    city
 شارينتاسافان    city
 شاشوينجساو  city
 شاكو    city
-شاكي-زاقاتالا   city
+شاكي زاقاتالا  city
 شالا    city
 شالاتينانغو city
 شاله    city
 شاما    city
 شاماخي  city
 شامبيشي river
-شامبيني-سور-مارني   city
+شامبيني سور مارني  city
 شان city
 شاندونغ city
-شانغ-هوا    city
+شانغ هوا  city
 شانكشي  city
-شاه-بوز city
-شاه-علم city
+شاه بوز  city
+شاه علم  city
 شاهوميان    city
 شاوينيغان   city
 شايان   city
 شبانية  city
 شبرا    city
-شبرا-الخيمة city
+شبرا الخيمة  city
 شبراخيت city
 شبعا    city
 شبلي    city
 شبوة    city
 شبيلي   city
-شبين-القناطر    city
-شبين-الكوم  city
+شبين القناطر  city
+شبين الكوم  city
 شتاتشن  city
 شتاده   city
 شتايرمارك   city
@@ -10717,30 +10730,31 @@ TEXT2 = u"""
 شحيم    city
 شخلار   city
 شربين   city
-شرم-الشيخ   city
+شرم الشيخ  city
 شرور    city
-شط-العرب    river
-شط-الكوفة   river
-شط-ملغيغ    sea
+شط العرب  river
+شط الكوفة  river
+شط ملغيغ  sea
 شعب city
-شفا-عمرو    city
+شفا عمرو  city
 شفاعمرو city
 شفيرين  city
 شفيلد   city
 شفينتوكشيسكي    city
 شقاديف  city
 شقرا    city
-شقيب-السلام city
+شقيب السلام  city
 شكودر   city
 شكي city
 شلاتين  city
-شلتنهام‏    city
+شلتنهام  city
 شلنسكي  city
 شليزين  city
 شليسفغ  city
 شليفا   city
-شمال-الراين city
-شمال-قبرص-التركية - قبرص-الشمالية   country
+شمال الراين  city
+شمال قبرص التركية  country
+قبرص الشمالية  country
 شمبقّو  city
 شمبورازو    city
 شمسطار  city
@@ -10753,8 +10767,8 @@ TEXT2 = u"""
 شهارة   city
 شهركان  city
 شواسول  city
-شواغير-التحتا   city
-شواغير-الفوقا   city
+شواغير التحتا  city
+شواغير الفوقا  city
 شوشا    city
 شوشي    city
 شوكية   city
@@ -10766,8 +10780,8 @@ TEXT2 = u"""
 شويت    city
 شويفات  city
 شياح    city
-شيانج-ري    city
-شيانج-ماي   city
+شيانج ري  city
+شيانج ماي  city
 شيبيلي  river
 شيتاجونج    city
 شيتومال city
@@ -10785,17 +10799,17 @@ TEXT2 = u"""
 شيمانه  city
 شيملا   city
 شين city
-شين-سو  city
+شين سو  city
 شينجيانغ    city
 شينيانغا    city
 شيواوا  city
 شييزانوفا   city
 شييفا   city
-صابر-أباد   city
+صابر أباد  city
 صاليما  city
 صباح    city
 صحار    city
-صخور-ليانكورت   sea
+صخور ليانكورت  sea
 صدد city
 صدفا    city
 صديقين  city
@@ -10811,7 +10825,7 @@ TEXT2 = u"""
 صفاريه  city
 صفاقس   city
 صفد city
-صفد-البطيخ  city
+صفد البطيخ  city
 صفرو    city
 صقلية   city
 صلالة   city
@@ -10821,25 +10835,25 @@ TEXT2 = u"""
 صور city
 صوفر    city
 صوفيا   city
-صوفيا-أنتيبوليس city
+صوفيا أنتيبوليس  city
 صول city
 صيدا    city
 صيدون   city
 ضبيه    city
-ضهر-الأحمر  city
-ضهر-الحسين  city
-ضهر-الصوان  city
-ضهر-العوادة city
-ضهر-العين   city
-ضهر-المغارة city
-ضهر-حدارة   city
-ضهور-الشوير city
+ضهر الأحمر  city
+ضهر الحسين  city
+ضهر الصوان  city
+ضهر العوادة  city
+ضهر العين  city
+ضهر المغارة  city
+ضهر حدارة  city
+ضهور الشوير  city
 طابا    city
 طاجيكستان   country
 طاريا   city
 طامية   city
 طانطان  city
-طاووق-صو    river
+طاووق صو  river
 طبرجا   city
 طبرق    city
 طبرقة   city
@@ -10863,8 +10877,8 @@ TEXT2 = u"""
 طوكيو   capital
 طولكرم  city
 طيبة    city
-طير-حرفا    city
-طير-دبا city
+طير حرفا  city
+طير دبا  city
 طيرفلسيه    city
 ظفار    city
 ظهيرة   city
@@ -10890,19 +10904,19 @@ TEXT2 = u"""
 عجمان   city
 عدبل    city
 عدشيت   city
-عدشيت-الشقيف    city
+عدشيت الشقيف  city
 عدل city
 عدلون   city
 عدن city
 عدوسية  city
-عدي-تكليزان city
-عدي-خوالا   city
-عدي-قيّح    city
+عدي تكليزان  city
+عدي خوالا  city
+عدي قيّح  city
 عديسة   city
 عراد    city
-عرب-الجل    city
-عرب-سكر city
-عرب-طبايا   city
+عرب الجل  city
+عرب سكر  city
+عرب طبايا  city
 عربانية city
 عربصاليم    city
 عرتا    city
@@ -10922,7 +10936,7 @@ TEXT2 = u"""
 عسقلان  city
 عسكر    city
 عسير    city
-عشق-آباد    capital
+عشق آباد  capital
 عشقوت   city
 عصب city
 عطار    city
@@ -10937,13 +10951,13 @@ TEXT2 = u"""
 عكفا    city
 عكيكة   river
 علالية  city
-علما-الشعب  city
+علما الشعب  city
 علمات   city
 علمان   city
-على-سبح city
-علي-الطاهر  city
-عمار-البيكات    city
-عمارة-شلهوب city
+على سبح  city
+علي الطاهر  city
+عمار البيكات  city
+عمارة شلهوب  city
 عماطور  city
 عمان    sea
 عمّان   capital
@@ -10959,63 +10973,63 @@ TEXT2 = u"""
 عوالي   city
 عوكر    city
 عوهة    city
-عيتا-الجبل  city
-عيتا-الشعب  city
-عيتا-الفخار city
+عيتا الجبل  city
+عيتا الشعب  city
+عيتا الفخار  city
 عيتانيت city
 عيترون  city
 عيتيت   city
 عيدمون  city
 عيرون   city
 عيسى    city
-عيلا-برعد   city
+عيلا برعد  city
 عيما    city
 عين city
-عين-التينة  city
-عين-الدفلى  city
-عين-الرمانة city
-عين-الريحانة    city
-عين-الزيت   city
-عين-السنديانة   city
-عين-الصفصاف city
-عين-أبو-عبدالله city
-عين-إبل city
-عين-بعال    city
-عين-بوسوار  city
-عين-تنتا    city
-عين-تيموشنت city
-عين-حرشا    city
-عين-خالد    city
-عين-زبدة    city
-عين-زحلتا   city
-عين-سعادة   city
-عين-شمس city
-عين-عار city
-عين-عرب city
-عين-عطا city
-عين-عكرين   city
-عين-قانا    city
-عين-قاني    city
-عين-قنيا    city
-عين-كفرزبد  city
-عين-وزين    city
+عين التينة  city
+عين الدفلى  city
+عين الرمانة  city
+عين الريحانة  city
+عين الزيت  city
+عين السنديانة  city
+عين الصفصاف  city
+عين أبو عبدالله  city
+عين إبل  city
+عين بعال  city
+عين بوسوار  city
+عين تنتا  city
+عين تيموشنت  city
+عين حرشا  city
+عين خالد  city
+عين زبدة  city
+عين زحلتا  city
+عين سعادة  city
+عين شمس  city
+عين عار  city
+عين عرب  city
+عين عطا  city
+عين عكرين  city
+عين قانا  city
+عين قاني  city
+عين قنيا  city
+عين كفرزبد  city
+عين وزين  city
 عينات   city
 عيناتا  city
 عينبال  city
 عينطورة city
 عينطورين    city
 عيون    city
-عيون-الغزلان    city
-غابة-بولونيا    city
+عيون الغزلان  city
+غابة بولونيا  city
 غابورون capital
-غابون-قماطية    city
+غابون قماطية  city
 غات city
 غاردابير    city
 غاردان  city
 غارلاند city
-غارميش-بارتنكيرخن   city
+غارميش بارتنكيرخن  city
 غاروا   city
-غاروي‎  city
+غاروي  city
 غاسا    city
 غاغايفوماوغا    city
 غاغايماوغا  city
@@ -11037,14 +11051,14 @@ TEXT2 = u"""
 غراتس   city
 غرادسكو city
 غرانبي  city
-غراند-باسا  city
-غراند-براري city
-غراند-غيدي  city
-غراند-كاي   city
-غراند-كرو   city
+غراند باسا  city
+غراند براري  city
+غراند غيدي  city
+غراند كاي  city
+غراند كرو  city
 غرانما  city
 غراوبوندن   city
-غربي-بعلبك  city
+غربي بعلبك  city
 غرداية  city
 غرفنماخر    city
 غرودنو  city
@@ -11070,7 +11084,7 @@ TEXT2 = u"""
 غندوانا continent
 غوا city
 غواتيمالا   country
-غواتيمالا-سيتي  capital
+غواتيمالا سيتي  capital
 غوادالاخارا city
 غوام    city
 غواناخواتو  city
@@ -11082,7 +11096,7 @@ TEXT2 = u"""
 غوتنبرغ city
 غودش    city
 غور city
-غورنو-باداخشان  city
+غورنو باداخشان  city
 غوري    city
 غوريس   city
 غوزيليورت   city
@@ -11110,23 +11124,23 @@ TEXT2 = u"""
 غيلان   city
 غيلسنكيرشن  city
 غينيا   country
-غينيا-الاستوائية    country
-غينيا-بيساو country
+غينيا الاستوائية  country
+غينيا بيساو  country
 غينيه   city
-غيور-موسون-سبرون    city
+غيور موسون سبرون  city
 غيومري  city
 فاتالونغ    city
 فاتر    city
 فاتس    city
-فاتوفافي-فيتوفيناني city
+فاتوفافي فيتوفيناني  city
 فاتيك   city
 فاثي    city
 فادسو   city
 فادوز   capital
 فارس    city
 فارسكور city
-فارسينايس-سوومي city
-فارمينسكو-مازورسكي  city
+فارسينايس سوومي  city
+فارمينسكو مازورسكي  city
 فارنا   city
 فارو    city
 فاريا   city
@@ -11156,10 +11170,10 @@ TEXT2 = u"""
 فانادزور    city
 فانانو  city
 فانتا   city
-فانج-تاو    city
+فانج تاو  city
 فانسين  city
-فانغ-فينغ   city
-فانغ-نغا    city
+فانغ فينغ  city
+فانغ نغا  city
 فانكوفر city
 فانواتو country
 فاو organization
@@ -11171,36 +11185,36 @@ TEXT2 = u"""
 فايلوا  city
 فايمر   city
 فآساليليغا  city
-فآو-فونوتي  city
+فآو فونوتي  city
 فتسلار  city
 فتقة    city
 فثيوتيس city
 فخش river
-فرا-ناخون-سي-أيوتثايا   city
+فرا ناخون سي أيوتثايا  city
 فرابسيستي   city
 فراتنيكا    city
 فراكسرن city
 فرانسيستاون city
-فرانسيسكو-مورازان   city
+فرانسيسكو مورازان  city
 فرانكفورت   city
 فرانيستيكا  city
 فراه    city
 فراي    city
-فراي-بينتوس city
+فراي بينتوس  city
 فرايبورغ    city
-فرجينيا-بيتش    city
+فرجينيا بيتش  city
 فرزل    city
 فرزنو   city
 فرساي   city
 فرشوط   city
-فرغانة? city
-فرن-الشباك  city
-فرناندو-دي-لا-مورا  city
+فرغانة  city
+فرن الشباك  city
+فرناندو دي لا مورا  city
 فرنسا   country
 فروتسلاو    city
 فروتوك  city
 فرون    city
-فري-ستيت    city
+فري ستيت  city
 فريبورت city
 فريبورغ city
 فريتاون capital
@@ -11211,7 +11225,7 @@ TEXT2 = u"""
 فريديس  city
 فريسنو  city
 فريمونت city
-فريولي-فينيتسيا-جوليا   city
+فريولي فينيتسيا جوليا  city
 فزبرم   city
 فسايا   sea
 فستفولد city
@@ -11232,8 +11246,8 @@ TEXT2 = u"""
 فلورينا city
 فليفولند    city
 فليوه   city
-فن-فوك  city
-فن-لونج city
+فن فوك  city
+فن لونج  city
 فنار    city
 فندرانج city
 فندى    sea
@@ -11242,19 +11256,19 @@ TEXT2 = u"""
 فنلو    city
 فنمارك  city
 فنيدق   city
-فو-ثو   city
-فو-ين   city
+فو ثو  city
+فو ين  city
 فوارون  city
 فوبرتال city
 فوجيان  city
-فور-دو-فرانس    city
+فور دو فرانس  city
 فورامجيه    city
 فورآرلبرغ   city
 فوربومرن    city
-فورت-ساسكاتشوان city
-فورت-ورث    city
-فورت-وورث   city
-فورت-وين    city
+فورت ساسكاتشوان  city
+فورت ورث  city
+فورت وورث  city
+فورت وين  city
 فورتاليزا   city
 فورتسبورغ   city
 فورتو   city
@@ -11264,7 +11278,7 @@ TEXT2 = u"""
 فورموسا city
 فورو    city
 فورونيج city
-فورونيج-أوبلاست city
+فورونيج أوبلاست  city
 فوعارة  city
 فوغو    city
 فوكشاني city
@@ -11276,7 +11290,7 @@ TEXT2 = u"""
 فولدا   city
 فولغا   river
 فولغوغراد   city
-فولغوغراد-أوبلاست   city
+فولغوغراد أوبلاست  city
 فولفسبورغ   city
 فولوس   city
 فولين   city
@@ -11290,10 +11304,10 @@ TEXT2 = u"""
 فويرط   city
 فويفودينا   city
 فوينجاما    city
-في-في   city
-في-ناخيتشيفان   city
+في في  city
+في ناخيتشيفان  city
 فياردابيغد  city
-فيانا-دو-كاستيلو    city
+فيانا دو كاستيلو  city
 فيانارانتسوا    city
 فيبورغ  city
 فيتري   city
@@ -11315,8 +11329,8 @@ TEXT2 = u"""
 فيراغواس    city
 فيراكروز    city
 فيرجينيا    city
-فيرجينيا-الغربية    city
-فيرجينيا-بيتش   city
+فيرجينيا الغربية  city
+فيرجينيا بيتش  city
 فيردان  city
 فيرملاند    city
 فيرمونت city
@@ -11324,29 +11338,29 @@ TEXT2 = u"""
 فيسان   city
 فيسبادن city
 فيسبي   city
-فيست-أغدار  city
-فيسترا-غوتالاند city
+فيست أغدار  city
+فيسترا غوتالاند  city
 فيستربوتن   city
 فيسترنورلاند    city
 فيستسجلاند  city
 فيستمانلاند city
 فيسيو   city
-فيش-تاون    city
+فيش تاون  city
 فيشي    city
-فيصل-آباد   city
+فيصل آباد  city
 فيطرون  city
 فيع city
 فيفتشاني    city
 فيفيرز  city
 فيكتوريا    city
 فيكيكي  city
-فيلا-ريال   city
-فيلا-كلارا  city
+فيلا ريال  city
+فيلا كلارا  city
 فيلادلفيا   city
 فيلاريكا    city
 فيلاهيرموسا city
 فيلبينتي    city
-فيلفرانش-سور-مير    city
+فيلفرانش سور مير  city
 فيلفونتين   city
 فيلكا   city
 فيلنيوس capital
@@ -11355,7 +11369,7 @@ TEXT2 = u"""
 فيلياندي    city
 فيليس   city
 فيليشتا city
-فيليكو-ترنوفو   city
+فيليكو ترنوفو  city
 فيلينيه city
 فين city
 فينالي  river
@@ -11367,7 +11381,7 @@ TEXT2 = u"""
 فينيتو  city
 فينيكا  city
 فينيكس  city
-فيو-فورت    city
+فيو فورت  city
 فيورنتينو   city
 فيير    city
 فيين    city
@@ -11375,20 +11389,20 @@ TEXT2 = u"""
 فيينتيان    capital
 قابس    city
 قاخ city
-قاخاز-نك    city
+قاخاز نك  city
 قاراجوخور   city
 قاروه   city
 قازاخ   city
 قازان   city
-قاع-الريم   city
-قالّا-نفحي  city
+قاع الريم  city
+قالّا نفحي  city
 قالمة   city
 قالويه  city
 قانا    city
 قانسو   city
-قب-الياس    city
+قب الياس  city
 قبادلي  city
-قبة-بشمرا   city
+قبة بشمرا  city
 قبرص    country
 قبريخا  city
 قبله    city
@@ -11398,7 +11412,7 @@ TEXT2 = u"""
 قدابيك  city
 قدح     city
 قراقورم city
-قرة-باغ country
+قرة باغ  country
 قرحة    city
 قردحو   city
 قرشي    city
@@ -11411,29 +11425,29 @@ TEXT2 = u"""
 قرعون   city
 قرغيزستان   country
 قرقشونه city
-قُرَقَل-باغستان city
+قُرَقَل باغستان  city
 قرنايل  city
-قرنة-شهوان  city
-قره-باش city
+قرنة شهوان  city
+قره باش  city
 قرورة   city
 قرية    city
-قرية-الحجة  city
-قرية-بعبدا  city
+قرية الحجة  city
+قرية بعبدا  city
 قزوين   sea,region
 قسنطينة city
 قشقدار  city
 قشن city
 قصير    city
-قضاء-الضنية city
+قضاء الضنية  city
 قطر country
 قطمون   city
 قطور    city
 قطين    city
 قعطبة   city
 قعقعية  city
-قعقعية-الجسر    city
-قعقعية-الصنوبر  city
-قعقعية-للجسر    city
+قعقعية الجسر  city
+قعقعية الصنوبر  city
+قعقعية للجسر  city
 قفصة    city
 قفط city
 قلالي   city
@@ -11441,29 +11455,29 @@ TEXT2 = u"""
 قلب city
 قلحات   city
 قلعالو  city
-قلعة-بعبدا  city
+قلعة بعبدا  city
 قلقيلية city
 قلنسوة  city
 قلوج    city
-قلود-الباقية    city
+قلود الباقية  city
 قليعات  city
 قلين    city
 قليوب   city
 قم  city
 قماز    city
 قنا city
-قناة-   city
+قناة  city
 قناريت  city
-قنبات-برمانا    city
+قنبات برمانا  city
 قندع    city
 قندهار  city
 قنية    city
 قنيطرة  city
 قوانغشي city
 قوبا    city
-قوبا-خاشماز city
+قوبا خاشماز  city
 قوثنغ   city
-قوريولي‎    city
+قوريولي  city
 قوسايا  city
 قوسقو   city
 قوص city
@@ -11479,7 +11493,7 @@ TEXT2 = u"""
 كابان   city
 كابانياس    city
 كابريفي city
-كابو-دلجادجو    city
+كابو دلجادجو  city
 كابول   capital
 كابوي   city
 كابيسا  city
@@ -11506,7 +11520,7 @@ TEXT2 = u"""
 كارتشى  city
 كارديف  city
 كارذيتسا    city
-كارسون-سيتي city
+كارسون سيتي  city
 كارلسروه    city
 كارناتاكا   city
 كارنوليس    city
@@ -11517,7 +11531,7 @@ TEXT2 = u"""
 كاساما  city
 كاستريس capital
 كاستوريا    city
-كاستيلو-برانكو  city
+كاستيلو برانكو  city
 كاسل    city
 كاشاتاغ city
 كاغاوا  city
@@ -11546,22 +11560,22 @@ TEXT2 = u"""
 كامبتشه sea
 كامبراي city
 كامبريدج    city
-كامبو-غراندي    city
+كامبو غراندي  city
 كامبوباسو   city
 كامبوت  city
-كامبونغ-تشام    city
-كامبونغ-تشينانغ city
-كامبونغ-توم city
-كامبونغ-سبو city
+كامبونغ تشام  city
+كامبونغ تشينانغ  city
+كامبونغ توم  city
+كامبونغ سبو  city
 كامبيتشي    city
-كامد-اللوز  city
+كامد اللوز  city
 كامروز  city
-كامفاينغ-فيت    city
+كامفاينغ فيت  city
 كاموتس  sea
 كان city
 كاناغاوا    city
 كانبرا  capital
-كانتا-هامي  city
+كانتا هامي  city
 كانتربري    city
 كانتربيري   city
 كانتشانابوري    city
@@ -11571,14 +11585,14 @@ TEXT2 = u"""
 كاندهلة city
 كاندي   city
 كاندية  city
-كانزاس-سيتي city
-كانزس-سيتي  city
+كانزاس سيتي  city
+كانزس سيتي  city
 كانساس  city
 كانساي  city
 كانغار  city
 كانكان  city
 كانكون  city
-كاني-كيلي   city
+كاني كيلي  city
 كانيلو  city
 كانينديو    city
 كاوناس  city
@@ -11602,13 +11616,13 @@ TEXT2 = u"""
 كراتييه city
 كراجوي  city
 كراسنودار   city
-كراسنودار-كراي  city
+كراسنودار كراي  city
 كراسنويارسك city
-كراسنويارسك-كراي    city
+كراسنويارسك كراي  city
 كراكاس  capital
 كراكاو  city
 كرانيي  city
-كرايست-تشرتش    city
+كرايست تشرتش  city
 كرايستشيرش  city
 كرايوفا city
 كرباباد city
@@ -11616,28 +11630,28 @@ TEXT2 = u"""
 كرخا    city
 كردامير city
 كردستان city
-كردستان-العراق  city
+كردستان العراق  city
 كردفان  city
 كرزكان  city
 كركبت   city
 كركوك   city
-كرم-زبدين   city
-كرم-سدة city
-كرمة-بني-سعيد   river
-كرمة-علي    river
+كرم زبدين  city
+كرم سدة  city
+كرمة بني سعيد  river
+كرمة علي  river
 كرن city
 كرواتيا country
 كروز    city
 كروسيفو city
-كروم-عرب    city
+كروم عرب  city
 كرونوبيرغ   city
-كريات-آتا   city
-كريات-شمونة city
-كريات-موصقين    city
+كريات آتا  city
+كريات شمونة  city
+كريات موصقين  city
 كريت    city
 كريتر   city
 كريتيل  city
-كريستيان-سان    city
+كريستيان سان  city
 كريفلد  city
 كسانثي  city
 كسرنبا  city
@@ -11646,27 +11660,27 @@ TEXT2 = u"""
 كسليك   city
 كسونغراد    city
 كشمير   city
-كفار-سابا   city
+كفار سابا  city
 كفتون   city
 كفر city
-كفر-الدوار  city
-كفر-الزيات  city
-كفر-الزيت   city
-كفر-الشيخ   city
-كفر-بيت city
-كفر-جرة city
-كفر-حتى city
-كفر-حرة city
-كفر-حزير    city
-كفر-دنيس    city
-كفر-دونين   city
-كفر-سعد city
-كفر-شكر city
-كفر-شيما    city
-كفر-صقر city
-كفر-عقاب    city
-كفر-فوق city
-كفر-مشكي    city
+كفر الدوار  city
+كفر الزيات  city
+كفر الزيت  city
+كفر الشيخ  city
+كفر بيت  city
+كفر جرة  city
+كفر حتى  city
+كفر حرة  city
+كفر حزير  city
+كفر دنيس  city
+كفر دونين  city
+كفر سعد  city
+كفر شكر  city
+كفر شيما  city
+كفر صقر  city
+كفر عقاب  city
+كفر فوق  city
+كفر مشكي  city
 كفرا    city
 كفربدا  city
 كفربعل  city
@@ -11716,9 +11730,9 @@ TEXT2 = u"""
 كلباتا  city
 كلبجر   city
 كلكتا   city
-كلوج-نابوكا city
+كلوج نابوكا  city
 كلوني   city
-كليرمون-فيران   city
+كليرمون فيران  city
 كليفلاند    city
 كليمنجارو   city
 كمبالا  capital
@@ -11727,27 +11741,27 @@ TEXT2 = u"""
 كمونة   city
 كمينز   city
 كنار    city
-كناريا-الكبرى   city
+كناريا الكبرى  city
 كنتاكي  city
 كنجة    city
-كنجة-قازاخ  city
+كنجة قازاخ  city
 كنجرلي  city
 كندا    country
 كندز    city
 كنر city
-كو-تابو city
-كو-في-في-لي city
-كو-كونغ city
+كو تابو  city
+كو في في لي  city
+كو كونغ  city
 كواخ    city
-كوازولو-ناتال   city
-كواسي-يونغ  city
-كوالا-ترنجانو   city
-كوالا-ترنغانو   city
+كوازولو ناتال  city
+كواسي يونغ  city
+كوالا ترنجانو  city
+كوالا ترنغانو  city
 كوالالمبور  capital
 كوانتان city
-كوانج-بن    city
-كوانج-نام   city
-كواندو-كوبانغو  city
+كوانج بن  city
+كوانج نام  city
+كواندو كوبانغو  city
 كوانزا  city
 كواهويلا    city
 كوبا    country
@@ -11755,11 +11769,13 @@ TEXT2 = u"""
 كوبان   city
 كوبر    city
 كوبلنس  city
-كوبنهاغن/كوبنهاجن   capital
+كوبنهاغن  capital
+كوبنهاجن  capital
 كوبورغ  city
-كوت-ديفوار - ساحل-العاج country
-كوتا-بارو   city
-كوتا-كينابالو   city
+كوت ديفوار  country
+ساحل العاج  country
+كوتا بارو  city
+كوتا كينابالو  city
 كوتايسي city
 كوتايك  city
 كوتبوس  city
@@ -11776,10 +11792,10 @@ TEXT2 = u"""
 كوثرية  city
 كورال   sea
 كورانبوي    city
-كوربس-كريستي    city
+كوربس كريستي  city
 كوربفوا city
 كورة    city
-كورتا-دي-أرجيش  city
+كورتا دي أرجيش  city
 كورتشي  city
 كورتيز  city
 كوردوبا city
@@ -11793,9 +11809,9 @@ TEXT2 = u"""
 كورور   city
 كوروزال city
 كوروني  city
-كورونيل-أوفيدو  city
-كوريا-الجنوبية  country
-كوريا-الشمالية  country
+كورونيل أوفيدو  city
+كوريا الجنوبية  country
+كوريا الشمالية  country
 كوريتيبا    city
 كورينثيا    city
 كوريينتس    city
@@ -11811,7 +11827,7 @@ TEXT2 = u"""
 كوسوفو  country
 كوشا    city
 كوشيتسه city
-كوفا-ليما   city
+كوفا ليما  city
 كوفاسنا city
 كوفنتري city
 كوفو    city
@@ -11824,34 +11840,34 @@ TEXT2 = u"""
 كولاك   city
 كولاينيس    city
 كولتشاك sea
-كولد-لايك   city
+كولد لايك  city
 كولدا   city
 كولشيستر    city
 كولمار  city
 كولمبوس city
 كولمبيا city
 كولورادو    city
-كولورادو-سبرينغس    city
+كولورادو سبرينغس  city
 كولومبو capital
 كولومبوس    city
 كولومبيا    country
-كولومبيا-البريطانية city
+كولومبيا البريطانية  city
 كولون   city
 كولونيا city
-كولونيا-بوهنباي city
-كولونيا-ديل-ساكرمينتو   city
-كولونيا-ياب city
+كولونيا بوهنباي  city
+كولونيا ديل ساكرمينتو  city
+كولونيا ياب  city
 كولياكن city
 كوليكورو    city
 كوليما  city
-كوم-أمبو    city
-كوم-حمادة   city
-كوماروم-إزترغون city
+كوم أمبو  city
+كوم حمادة  city
+كوماروم إزترغون  city
 كوماسي  city
 كوماموتو    city
 كوماياجوا   city
 كوماياغوا   city
-كومبي-صالح  city
+كومبي صالح  city
 كومرات  city
 كومنلاكسو   city
 كومنولث organization
@@ -11859,26 +11875,26 @@ TEXT2 = u"""
 كوميكون organization
 كوميندادور  city
 كوميويجني   city
-كون-توم city
+كون توم  city
 كوناكت  city
 كوناكري capital
 كونتيكت city
 كونسبثيون   city
 كونستانتسا  city
 كونستانس    city
-كونسيبسيون-لا-فيغا  city
+كونسيبسيون لا فيغا  city
 كونغدنغ city
 كونغسبيرغ   city
 كونغو   city
 كونكورد city
 كونين   city
-كوه-تشانغ   city
-كوه-ساموي   city
-كوه-سميت    city
+كوه تشانغ  city
+كوه ساموي  city
+كوه سميت  city
 كووبيو  city
 كويابا  city
 كَويارا city
-كويافسكو-بومورسكي   city
+كويافسكو بومورسكي  city
 كويتا   city
 كويته   city
 كويدو   city
@@ -11889,10 +11905,10 @@ TEXT2 = u"""
 كوينزلاند   city
 كوينكا  city
 كوينينج city
-كي-لانغ city
+كي لانغ  city
 كيب city
-كيب-تاون    city
-كيب-هابيتان city
+كيب تاون  city
+كيب هابيتان  city
 كيبك    city
 كيت city
 كيتا    city
@@ -11907,7 +11923,8 @@ TEXT2 = u"""
 كيرنتن  city
 كيروفوغراد  city
 كيرونا  city
-كيريباتي - كيريباس  country
+كيريباتي  country
+كيريباس  country
 كيرينيا city
 كيريوان city
 كيزون   city
@@ -11929,20 +11946,20 @@ TEXT2 = u"""
 كيمبيرلي    city
 كيمنتس  city
 كيميروفو    city
-كيميروفو-أوبلاست    city
-كين-جيانج   city
-كين-مين city
-كينتانا-رو  city
+كيميروفو أوبلاست  city
+كين جيانج  city
+كين مين  city
+كينتانا رو  city
 كينجستون    city
 كينديا  city
 كينشاسا capital
 كينغستاون   capital
 كينغستن city
 كينغستون    capital
-كينغستون-أبون-هل    city
+كينغستون أبون هل  city
 كينكي   city
 كينيا   country
-كيه-نتيم    city
+كيه نتيم  city
 كيهيدي  city
 كيوتو   city
 كيوشو   city
@@ -11951,19 +11968,18 @@ TEXT2 = u"""
 كييل    city
 کرمان   city
 کرمانشاه    city
-کهکيلويه-وبوير-أحمد city
+کهکيلويه وبوير أحمد  city
 گولستان city
-لا-التاغراسيا   city
-لا-بالما    city
-لا-خوفينتود city
-لا-روشيل    city
-لا-رومانا   city
-لا-غراسيوسا city
-لا-غوميرا   city
-لا-فيغا city
-لا-ليبرتاد  city
-لا-ليبرتاد  city
-لا-يونيون   city
+لا التاغراسيا  city
+لا بالما  city
+لا خوفينتود  city
+لا روشيل  city
+لا رومانا  city
+لا غراسيوسا  city
+لا غوميرا  city
+لا فيغا  city
+لا ليبرتاد  city
+لا يونيون  city
 لاباز   capital
 لاباسا  city
 لابتف   sea
@@ -11982,10 +11998,10 @@ TEXT2 = u"""
 لاريدو  city
 لاريسا  city
 لاريوخا city
-لاس-بالماس  city
-لاس-بالماس-دي-جران-كناريا   city
-لاس-توناس   city
-لاس-فيغاس   city
+لاس بالماس  city
+لاس بالماس دي جران كناريا  city
+لاس توناس  city
+لاس فيغاس  city
 لاسا    city
 لاسيثي  city
 لاصعانود    city
@@ -11998,29 +12014,29 @@ TEXT2 = u"""
 لاكونيا city
 لاكويلا city
 لالا    city
-لام-دونج    city
+لام دونج  city
 لامبانغ city
 لامسانا city
 لامفون  city
 لامي    city
 لاميا   city
-لانج-سون    city
+لانج سون  city
 لاندسهوت    city
 لانزاروته   city
 لانسينغ city
 لانكاران    city
-لانكاران-أستارا city
+لانكاران أستارا  city
 لانه    city
-لانه-فيرو   city
+لانه فيرو  city
 لانيون  city
 لاهاي   city
 لاهور   city
-لاو city
-لاو-كاي city
-لاوس - لاو  country
-لاي-شو  city
+لاو  city,country
+لاو كاي  city
+لاوس  country
+لاي شو  city
 لايبزيغ city
-لايك-بلاسيد city
+لايك بلاسيد  city
 لايكود  city
 لاينستر city
 لايو    city
@@ -12041,12 +12057,12 @@ TEXT2 = u"""
 لشبونة  capital
 لعت city
 لعصابة  city
-لعلاي-قاش   city
+لعلاي قاش  city
 لعيون   city
 لغمان   city
 لفيف    city
 لقلوق   city
-لقّو-عنسبا  city
+لقّو عنسبا  city
 لكديف   sea
 لكنو    city
 لمباييكه    city
@@ -12055,10 +12071,10 @@ TEXT2 = u"""
 لنس city
 لنكولن  sea
 لهتي    city
-لو-مان  city
-لو-هافر city
+لو مان  city
+لو هافر  city
 لواندا  capital
-لوانغ-برابانغ   city
+لوانغ برابانغ  city
 لوباتسي city
 لوبامبا city
 لوبلانا capital
@@ -12076,10 +12092,10 @@ TEXT2 = u"""
 لوريتو  city
 لورينسكوغ   city
 لوزون   city
-لوس-أنجلس   city
-لوس-ريوس    city
-لوس-سانتوس  city
-لوس-لاجوس   city
+لوس أنجلس  city
+لوس ريوس  city
+لوس سانتوس  city
+لوس لاجوس  city
 لوساكا  capital
 لوسيرن  city
 لوغا    city
@@ -12097,9 +12113,9 @@ TEXT2 = u"""
 لومبارديا   city
 لومي    capital
 لونتسي  city
-لونج-آن city
+لونج آن  city
 لونغ    city
-لونغ-بيتش   city
+لونغ بيتش  city
 لونغوي  city
 لونغياربيين city
 لونيبورغ    city
@@ -12109,16 +12125,16 @@ TEXT2 = u"""
 لويفيل  city
 لويي    city
 لوييفيل city
-لي-ين-شيانغ city
+لي ين شيانغ  city
 لياوفا  city
 لياونينغ    city
 ليباجا  city
-ليبراتادور-جنرال-بيرناردو-أوهيجينز  city
+ليبراتادور جنرال بيرناردو أوهيجينز  city
 ليبرفيل capital
 ليبيا   country
 ليبيريا country
 ليبيريتس    city
-ليتل-روك    city
+ليتل روك  city
 ليتوانيا    country
 ليتورال city
 ليثبريدج    city
@@ -12168,20 +12184,20 @@ TEXT2 = u"""
 ماتام   city
 ماتانزاس    city
 ماتشالا city
-ماتو-غروسو  city
-ماتو-غروسو-دو-سول   city
-ماجلان-دي-لا-أنتركتيكا  city
+ماتو غروسو  city
+ماتو غروسو دو سول  city
+ماجلان دي لا أنتركتيكا  city
 ماجنكا  city
 ماجورو  city
 مادبا   city
-مادري-دي-ديوس   city
+مادري دي ديوس  city
 مادستو  city
-ماديا-براديش    city
+ماديا براديش  city
 ماديرا  city
 ماديسون city
-مار-روكز    city
-مار-مخايل   city
-مار-موسى    city
+مار روكز  city
+مار مخايل  city
+مار موسى  city
 مارا    city
 مارادي  city
 مارانهاو    city
@@ -12190,20 +12206,19 @@ TEXT2 = u"""
 مارتن   city
 مارتوما city
 مارتوني city
-ماردة   city
-ماردة   city
+ماردة  city
 مارغاو  city
 مارغي   city
 ماركي   city
 مارنون  river
 ماروا   city
-مارون-الراس city
+مارون الراس  city
 مارويجيني   city
 مارويه  city
 ماري    city
-ماريا-ترينيداد-سانشيز   city
+ماريا ترينيداد سانشيز  city
 ماريانا city
-ماريانو-روكي-ألونسو city
+ماريانو روكي ألونسو  city
 ماريبور city
 ماريلاند    city
 مازندران    city
@@ -12212,7 +12227,7 @@ TEXT2 = u"""
 ماساتشوستس  city
 ماسالي  city
 ماسايو  city
-ماسترخت‏    city
+ماسترخت  city
 ماسن    city
 ماسياس  city
 ماسيرو  capital
@@ -12226,7 +12241,7 @@ TEXT2 = u"""
 ماكاو   city
 ماكواتا city
 ماكون   city
-ماكيرا-ولوا city
+ماكيرا ولوا  city
 ماكينزي river
 مالابو  capital
 مالاكا  city
@@ -12236,7 +12251,7 @@ TEXT2 = u"""
 مالدونادو   city
 مالطا   country
 مالكشم  city
-مالكية-الساحل   city
+مالكية الساحل  city
 مالمو   city
 مالوكو  city
 مالي    country
@@ -12251,9 +12266,9 @@ TEXT2 = u"""
 ماناغوا capital
 ماناواتو    city
 ماناوس  city
-مانسا-كونكو city
+مانسا كونكو  city
 مانسفيلد    city
-مانشستر‏    city
+مانشستر  city
 مانشيستر    city
 مانغلور city
 مانكونكو    city
@@ -12262,17 +12277,17 @@ TEXT2 = u"""
 مانوفاهي    city
 مانونو  city
 مانيبور city
-مانيتوبا‏   city
+مانيتوبا  city
 مانيكا  city
 مانيلا  capital
-ماها-ساراخام    city
+ماها ساراخام  city
 ماهاجانغا   city
 ماهاراشترا  city
 ماهي    city
 ماو city
-ماي-عيني    city
-ماي-منيه    city
-ماي-هونج-سون    city
+ماي عيني  city
+ماي منيه  city
+ماي هونج سون  city
 ماياغوانا   city
 مايدوغوري   city
 مايسور  city
@@ -12292,40 +12307,40 @@ TEXT2 = u"""
 متوارا  city
 متين    city
 مجدل    city
-مجدل-بلحيس  city
-مجدل-ترشيش  city
-مجدل-زون    city
-مجدل-عنجر   city
-مجدل-معوش   city
+مجدل بلحيس  city
+مجدل ترشيش  city
+مجدل زون  city
+مجدل عنجر  city
+مجدل معوش  city
 مجدلا   city
 مجدلون  city
 مجدليا  city
 مجزوب   city
 مجيدية  city
-محج-قلعة    city
+محج قلعة  city
 محرونة  city
 محيبيب  city
 محيدش   city
 مختارة  city
 مدانك   city
 مدريد   capital
-مدسين-هات   city
+مدسين هات  city
 مدغشقر  country
 مدق city
 مدلين   city
 مدنين   city
 مدوخة   city
 مذيخرة  city
-مراح-الخوخ  city
-مراح-السراج city
+مراح الخوخ  city
+مراح السراج  city
 مراكش   city
-مرج-الزهور  city
+مرج الزهور  city
 مرجبا   city
 مرجعيون city
 مرزق    city
 مرسته   city
-مرسى-علم    city
-مرسى-مطروح  city
+مرسى علم  city
+مرسى مطروح  city
 مرسية   city
 مرسيليا city
 مرسين   city
@@ -12341,33 +12356,33 @@ TEXT2 = u"""
 مريجات  city
 مريجة   city
 مزبود   city
-مزرعة-الاوساميات    city
-مزرعة-البويضة   city
-مزرعة-التفاح    city
-مزرعة-الجرين    city
-مزرعة-الحسينية  city
-مزرعة-الحمرا    city
-مزرعة-الخريبة   city
-مزرعة-السيد city
-مزرعة-الشوف city
-مزرعة-الضهر city
-مزرعة-المصيلح   city
-مزرعة-الواسطة   city
-مزرعة-بصفور city
-مزرعة-بلدة  city
-مزرعة-بوراشد    city
-مزرعة-تولا  city
-مزرعة-جميجم city
-مزرعة-دمول  city
-مزرعة-دير-تقلا  city
-مزرعة-زقية  city
-مزرعة-سردة  city
-مزرعة-سنيبر city
-مزرعة-شلبعل city
-مزرعة-طير-سمحات city
-مزرعة-عية   city
-مزرعة-مشرف  city
-مزرعة-يشوع  city
+مزرعة الاوساميات  city
+مزرعة البويضة  city
+مزرعة التفاح  city
+مزرعة الجرين  city
+مزرعة الحسينية  city
+مزرعة الحمرا  city
+مزرعة الخريبة  city
+مزرعة السيد  city
+مزرعة الشوف  city
+مزرعة الضهر  city
+مزرعة المصيلح  city
+مزرعة الواسطة  city
+مزرعة بصفور  city
+مزرعة بلدة  city
+مزرعة بوراشد  city
+مزرعة تولا  city
+مزرعة جميجم  city
+مزرعة دمول  city
+مزرعة دير تقلا  city
+مزرعة زقية  city
+مزرعة سردة  city
+مزرعة سنيبر  city
+مزرعة شلبعل  city
+مزرعة طير سمحات  city
+مزرعة عية  city
+مزرعة مشرف  city
+مزرعة يشوع  city
 مزكة    city
 مزهر    city
 مزوزو   city
@@ -12379,9 +12394,9 @@ TEXT2 = u"""
 مسيعيد  city
 مسيلة   city
 مشتاغا  city
-مشتول-السوق city
-مشتى-حسن    city
-مشتى-حمود   city
+مشتول السوق  city
+مشتى حسن  city
+مشتى حمود  city
 مشحة    city
 مشرف    city
 مشغرة   city
@@ -12393,14 +12408,14 @@ TEXT2 = u"""
 مصوع    city
 مطاي    city
 مطروح   city
-مطرية-الشومر    city
+مطرية الشومر  city
 مطماطة  city
 مطوبس   city
 معاد    city
-معاصر-الشوف city
-معاصر-بيت-الدين city
+معاصر الشوف  city
+معاصر بيت الدين  city
 معافر   city
-معاليه-أدوميم   city
+معاليه أدوميم  city
 معان    city
 معركة   city
 معروب   city
@@ -12417,11 +12432,11 @@ TEXT2 = u"""
 مقوسا   city
 مقولو   city
 مقيبلة  city
-مكة-المكرمة city
+مكة المكرمة  city
 مكسي    city
 مكسيكالي    city
 مكسيكو  city
-مكسيكو-سيتي capital
+مكسيكو سيتي  capital
 مكلس    city
 مكنا    city
 مكناس   city
@@ -12442,35 +12457,35 @@ TEXT2 = u"""
 مندناو  city
 مندوسا  city
 منروفيا capital
-منشأة-ناصر  city
+منشأة ناصر  city
 منصف    city
 منصورة  city
 منصوريه city
-منغروف-كاي  city
+منغروف كاي  city
 منغوليا country,region
 منفلوط  city
 منوبة   city
 منورقة  city
 منوف    city
-منيا-القمح  city
+منيا القمح  city
 منيابوليس   city
 منيارة  city
-منية-النصر  city
+منية النصر  city
 موانزا  city
-موانغ-خاي   city
-موانغ-فون-هونغ  city
+موانغ خاي  city
+موانغ فون هونغ  city
 موبتي   city
 موخوتلنغ    city
 مودوغ   city
 مور city
-مورا-ورومسدال   city
+مورا ورومسدال  city
 مورازان city
 موراي   river
 مورتس   city
 مورفو   city
 موروب   city
 موروغورو    city
-مورونا-سانتياغو city
+مورونا سانتياغو  city
 موروني  capital
 موريتانيا   country
 موريشيوس    country
@@ -12480,7 +12495,7 @@ TEXT2 = u"""
 موسجاو  city
 موسفلسبير   city
 موسكوأستراخان   capital
-موسكوفسكاجا-أوبلاست city
+موسكوفسكاجا أوبلاست  city
 موسيا   city
 موغيليوف    city
 موكا    city
@@ -12489,7 +12504,7 @@ TEXT2 = u"""
 موكيوا  city
 مولدا   city
 مولدوفا country
-مولدوفا-نوا city
+مولدوفا نوا  city
 مولقي   city
 مولهاوزن    city
 مولهايم city
@@ -12499,7 +12514,7 @@ TEXT2 = u"""
 مومباسا city
 مومباي  city
 موناكو  country
-موناكو-فيل  capital
+موناكو فيل  capital
 مونبيلييه   city
 مونتارغيس   city
 مونتانا city
@@ -12508,7 +12523,7 @@ TEXT2 = u"""
 مونتسيرادو  city
 مونتغومري   city
 مونتفيرميل  city
-مونتي-بلاتا city
+مونتي بلاتا  city
 مونتيبيليارد    city
 مونتيجياردينو   city
 مونتيري city
@@ -12519,39 +12534,39 @@ TEXT2 = u"""
 مونسة   city
 مونستر  city
 مونسترمايفلد    city
-مونسنيور-نويل   city
+مونسنيور نويل  city
 مونشنغلادباخ    city
 مونغار  city
 مونكتون city
 مونمورانسي  city
 مونو    city
 موهون   city
-موهيلز-هوك  city
+موهيلز هوك  city
 موهيلي  city
-موين-أوجوي  city
-موين-سافالي city
-موين-كوميه  city
+موين أوجوي  city
+موين سافالي  city
+موين كوميه  city
 ميازاكي city
 مياغي   city
 ميامي   city
-مياو-لي city
-ميت-سلسيل   city
-ميت-غمر city
+مياو لي  city
+ميت سلسيل  city
+ميت غمر  city
 ميتز    city
 ميتشواكان   city
 ميتيليني    city
 ميدلزبره    city
 ميرتون  sea
 ميرسيديس    city
-ميركورا-تشيوك   city
+ميركورا تشيوك  city
 ميروبا  city
 ميريامبولي  city
 ميريدا  city
 ميزورام city
 ميزوري  city
-ميزون-ألفور city
+ميزون ألفور  city
 ميزيوناس    city
-ميس-الجبل   city
+ميس الجبل  city
 ميسا    city
 ميسان   city
 ميسن    city
@@ -12585,11 +12600,11 @@ TEXT2 = u"""
 مينا    city
 مينابي  city
 ميناس   city
-ميناس-جيرايس    city
+ميناس جيرايس  city
 مينسك   capital
-مينشي-تبينج city
-مينغا-جوير  city
-مينغه-شوير  city
+مينشي تبينج  city
+مينغا جوير  city
+مينغه شوير  city
 مينيابوليس  city
 مينيسوتا    city
 مينينغ  city
@@ -12601,18 +12616,18 @@ TEXT2 = u"""
 نابو    city
 نابولي  city
 نابيه   city
-نابيير-هاستينغ  city
+نابيير هاستينغ  city
 ناتال   city
 ناتيتانغو   city
 ناجالاند    city
-ناخون-باتوم city
-ناخون-راتشاسيما city
-ناخون-ساوان city
-ناخون-سي-تاممارات   city
-ناخون-فانوم city
-ناخون-نايوك city
+ناخون باتوم  city
+ناخون راتشاسيما  city
+ناخون ساوان  city
+ناخون سي تاممارات  city
+ناخون فانوم  city
+ناخون نايوك  city
 ناخيتشيفان  city
-نادروكَا-نافوسا city
+نادروكَا نافوسا  city
 نادي    city
 ناديكادك    city
 نارا    city
@@ -12628,7 +12643,7 @@ TEXT2 = u"""
 ناغوا   city
 نافبليو city
 نالوت   city
-نام-دن  city
+نام دن  city
 نامبولا city
 نامتسو  sea
 ناموزي  city
@@ -12647,24 +12662,24 @@ TEXT2 = u"""
 نايميخين    city
 نبراسكا city
 نبروه   city
-نبع-الصفا   city
-نبي-أيلا    city
-نبي-شيت city
-نبي-عثمان   city
+نبع الصفا  city
+نبي أيلا  city
+نبي شيت  city
+نبي عثمان  city
 نتانيا  city
 نجد city
-نجد-عكار    city
+نجد عكار  city
 نجران   city
-نجري-سمبيلن city
-نجع-حمادي   city
-نجي-آن  city
-نجيري-سمبيلن    city
+نجري سمبيلن  city
+نجع حمادي  city
+نجي آن  city
+نجيري سمبيلن  city
 نخل city
 نخلة    city
 ندولا   city
 نزوى    city
 نزيريكوري   city
-نصر-النوبة  city
+نصر النوبة  city
 نغاتبانغ    city
 نغارأرد city
 نغارتشيلونغ city
@@ -12684,26 +12699,26 @@ TEXT2 = u"""
 نمنگان  city
 نمور    city
 نميرية  city
-نن-بن   city
-نن-ثوان city
+نن بن  city
+نن ثوان  city
 ننكرهار city
 نهاريا  city
-نهر-إبراهيم city
-نهر-إيراوادي    city
-نهر-حلوان   river
-نهر-سيس city
-نهر-غي  city
+نهر إبراهيم  city
+نهر إيراوادي  city
+نهر حلوان  river
+نهر سيس  city
+نهر غي  city
 نواذيبو city
 نواكشوط capital
 نواوي   city
 نوتنغهام    city
 نوربوتن city
-نورث-باتلفورد   city
-نورث-كارولاينا  city
+نورث باتلفورد  city
+نورث كارولاينا  city
 نورثامبتون  city
 نورثلاند    city
 نورد    city
-نورد-تروندلاغ   city
+نورد تروندلاغ  city
 نوردلاند    city
 نورستان city
 نورشوبينغ   city
@@ -12712,24 +12727,24 @@ TEXT2 = u"""
 نوسا    city
 نوغال   city
 نوغراد  city
-نوفا-سكوشيا city
-نوفو-ميستو  city
+نوفا سكوشيا  city
+نوفو ميستو  city
 نوفوسيبيرسك city
-نوفوسيبيرسك-أوبلاست city
+نوفوسيبيرسك أوبلاست  city
 نوفوكوزنتسك city
-نوفي-ساد    city
+نوفي ساد  city
 نوكافيتاو   city
-نوكو-ألوفا  capital
+نوكو ألوفا  capital
 نونثابوري   city
-نونغ-خاي    city
-نونغبوا-لامفو   city
+نونغ خاي  city
+نونغبوا لامفو  city
 نوني    river
 نووسافي city
 نوولوبا city
 نويبع   city
 نويس    city
-نويفا-وخا   city
-نويفو-ليون  city
+نويفا وخا  city
+نويفو ليون  city
 نياسا   city
 نيالا   city
 نيامي   capital
@@ -12740,9 +12755,9 @@ TEXT2 = u"""
 نيبس    city
 نيبوك   city
 نيترا   city
-نيتزي-كوميه city
-نيجني-نوفغورود  city
-نيجني-نوفغورود-أوبلاست  city
+نيتزي كوميه  city
+نيجني نوفغورود  city
+نيجني نوفغورود أوبلاست  city
 نيجيريا country
 نيحا    city
 نيروبي  capital
@@ -12753,7 +12768,7 @@ TEXT2 = u"""
 نيقوسيا capital
 نيكاراجوا   country
 نيكارسولم   city
-نيكولا-تاون city
+نيكولا تاون  city
 نيكيري  city
 نيلسون  city
 نيم city
@@ -12763,7 +12778,7 @@ TEXT2 = u"""
 نين city
 نينغشيا city
 نينوى   city
-نيو-ساوث-ويلز   city
+نيو ساوث ويلز  city
 نيواس   city
 نيوأورلينز  city
 نيوبليموث   city
@@ -12771,26 +12786,28 @@ TEXT2 = u"""
 نيودلهي capital
 نيور    city
 نيورك   city
-نيوزيلندا - أوتياروا - ماوري    country
+نيوزيلندا  country
+أوتياروا  country
+ماوري  country
 نيوشاتل city
-نيوكاسل-أبون-تاين   city
+نيوكاسل أبون تاين  city
 نيوكوين city
 نيومكسيكو   city
 نيوهامبشير  city
-نيويلي-سور-مارني    city
+نيويلي سور مارني  city
 نيويورك city
 نييغاتا city
 ها  city
-ها-ألف  city
-ها-تينا city
-ها-جيانج    city
-ها-دال  city
-ها-نام  city
+ها ألف  city
+ها تينا  city
+ها جيانج  city
+ها دال  city
+ها نام  city
 هاباي   city
-هاتو-مايور  city
-هاتو-مايور-دل-راي   city
+هاتو مايور  city
+هاتو مايور دل راي  city
 هاتوهوبي    city
-هاجدو-بيهار city
+هاجدو بيهار  city
 هادروت  city
 هاربر   city
 هارتفورد    city
@@ -12814,13 +12831,13 @@ TEXT2 = u"""
 هامشي   sea
 هاميلتون    city
 هامينلينا   city
-هانج-ين city
+هانج ين  city
 هانوفر  city
 هانوي   capital
-هاو-جينج    city
+هاو جينج  city
 هاواي   city
-هاي-دونج    city
-هاي-فونج    city
+هاي دونج  city
+هاي فونج  city
 هاياليا city
 هايتي   country
 هايدلبرغ    city
@@ -12849,23 +12866,23 @@ TEXT2 = u"""
 هلينا   city
 همدان   city
 هندوراس country
-هنلي-أون-تيمز   city
+هنلي أون تيمز  city
 ههيا    city
-هو-ساسندار  city
-هوا-بن  city
-هوا-فان city
-هوالي-ين    city
+هو ساسندار  city
+هوا بن  city
+هوا فان  city
+هوالي ين  city
 هوامبو  city
-هوب-تاون    city
+هوب تاون  city
 هوبارت  city
 هوباي   city
 هوبستن  city
-هوت-ماتسياترا   city
+هوت ماتسياترا  city
 هورالاند    city
 هورة    city
 هوسان   city
 هوشاي   city
-هوشي-منه    city
+هوشي منه  city
 هوف city
 هوك باي city
 هوكايدو city
@@ -12875,8 +12892,8 @@ TEXT2 = u"""
 هومبورج city
 هومنباد city
 هونان   city
-هونغ-كونغ   city
-هونغ-هي river
+هونغ كونغ  city
+هونغ هي  river
 هونغتشون    city
 هونولولو    city
 هونيارا capital
@@ -12887,7 +12904,7 @@ TEXT2 = u"""
 هيتلا   city
 هيدالجو city
 هيدمارك city
-هيرماناس-ميرابال    city
+هيرماناس ميرابال  city
 هيرموسيلو   city
 هيرنه   city
 هيروشيما    city
@@ -12907,53 +12924,53 @@ TEXT2 = u"""
 هيو city
 هيوستن  city
 هيوغو   city
-هيومان-رايتس-ووتش   organization
+هيومان رايتس ووتش  organization
 هييريس  city
 واترفورد    city
 واترلو  city
 وادان   city
-وادي-الحور  city
-وادي-الدلم  city
-وادي-الست   city
-وادي-النطرون    city
-وادي-بانداما    city
-وادي-جاموس  city
-وادي-جزين   city
-وادي-جيلو   city
-وادي-خالد   city
-وادي-زم city
-وادي-شحرور  city
-وادي-فعرا   city
+وادي الحور  city
+وادي الدلم  city
+وادي الست  city
+وادي النطرون  city
+وادي بانداما  city
+وادي جاموس  city
+وادي جزين  city
+وادي جيلو  city
+وادي خالد  city
+وادي زم  city
+وادي شحرور  city
+وادي فعرا  city
 واراب   city
 وارسو   capital
 وارن    city
 واري    city
 واسط    city
 واشنطن  capital
-واشنطن-دي-سي    city
+واشنطن دي سي  city
 واغادوغو    capital
 واكاياما    city
 والونيا city
 وان     sea
 وانجانوي    city
-وانغ-نامثا  city
+وانغ نامثا  city
 وانغاري city
 وانغاني city
-وانغدو-فودرانغ  city
+وانغدو فودرانغ  city
 وانكافيليكا city
 وانوكو  city
 وانيكا  city
 وايكاتو city
-واينر-نوستادت   city
+واينر نوستادت  city
 وايومينغ    city
-وبون-راتشاثاني  city
+وبون راتشاثاني  city
 وتاسكوين    city
 وجدة    city
 ودتش    city
 ودزكي   city
 ودل sea
 ودمدني  city
-ودون-تاني   city
+ودون تاني  city
 وربة    city
 ورحانية city
 وردانية city
@@ -12964,11 +12981,11 @@ TEXT2 = u"""
 وزامورا city
 وزان    city
 وستفاليا    city
-وصاب-السافل city
-وطى-الجوز   city
-وطى-المروج  city
-وطى-فارس    city
-وقويي-غلبيد city
+وصاب السافل  city
+وطى الجوز  city
+وطى المروج  city
+وطى فارس  city
+وقويي غلبيد  city
 ولاتة   city
 ولسينج  city
 ولكرل   city
@@ -12979,18 +12996,18 @@ TEXT2 = u"""
 وولسول  city
 وولف    city
 وولفرهامبتون    city
-ووليو-نتام  city
+ووليو نتام  city
 ويبرن   city
 ويتشيتا city
 ويسبري  city
-ويست-أورنج  city
+ويست أورنج  city
 ويستمورلاند city
 ويسكنسن city
 ويكيبيديا   organization
 ويكيليكس    organization
-ويل-نزاس    city
+ويل نزاس  city
 ويلتشير city
-ويلز‏   city
+ويلز  city
 ويلينغتون   capital
 ويندزر  city
 ويندهوك capital
@@ -13001,7 +13018,7 @@ TEXT2 = u"""
 يارديملي    city
 يارفا   city
 ياروسلافل   city
-ياروسلافل-أوبلاست   city
+ياروسلافل أوبلاست  city
 يارون   city
 يارين   capital
 ياسوثون city
@@ -13021,23 +13038,23 @@ TEXT2 = u"""
 ياوندي  capital
 يحشوش   city
 يحمر    city
-يحمر-الشقيف city
+يحمر الشقيف  city
 يريفان  capital
 يزد city
 يلسبرويت    city
 يلونايف city
 يمتلاند city
 يمونة   city
-ين-باي  city
+ين باي  city
 ينسي    river
 ينغستاون    city
 يني city
 يهودية  city
 يو  city
 يوتا    city
-يوثاي-ثاني  city
+يوثاي ثاني  city
 يوجياكرتا   city
-يوخاري-قره-باغ  city
+يوخاري قره باغ  city
 يوراسيك organization
 يورك    city
 يوركتن  city
@@ -13048,8 +13065,8 @@ TEXT2 = u"""
 يوكاتان city
 يولاخ   city
 يولاند  city
-يون-لين city
-يونسكو‏ organization
+يون لين  city
+يونسكو  organization
 يونسيف  organization
 يونشوبينغ   city
 يونكتاد organization
@@ -13058,7 +13075,7 @@ TEXT2 = u"""
 يونين   city
 يوينسو  city
 يي  river
-يي-لان  city
+يي لان  city
 ييكاتيرينبرغ    city
 """
 
