@@ -180,6 +180,10 @@ def unshaping_line(line):
 def unshaping_word(word):
     """ Unshape a word
 
+    Glyphs that are not in UNSHAPING_TABLE, such as the ligature
+    U+FDF2 (Allah), are replaced with their standard letters, as in
+    glyphs_to_letters().
+
     Example:
         >>> word = u'العربية'
         >>> print(unshaping_word(word))
@@ -194,6 +198,9 @@ def unshaping_word(word):
     for char in word:
         if char in UNSHAPING_TABLE.keys():
             unshaped_word = UNSHAPING_TABLE[char] + unshaped_word
+        elif _is_presentation_form(char):
+            # glyphs missing from the table, such as the ligature U+FDF2 (Allah)
+            unshaped_word = _glyph_to_letters(char) + unshaped_word
         else:
             unshaped_word = char + unshaped_word
     return unshaped_word

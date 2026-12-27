@@ -6,7 +6,7 @@ import unittest
 import unicodedata
 
 import pyarabic.araby as ar
-from pyarabic.unshape import glyphs_to_letters, unshaping_text
+from pyarabic.unshape import glyphs_to_letters, unshaping_text, unshaping_word
 
 try:
     unichr
@@ -80,6 +80,15 @@ class UnshapingTestCase(unittest.TestCase):
                 "\uFE8E\uFE92\uFEA3\uFEAE\uFEE3")                                    # مرحبا
         self.assertEqual(unshaping_text(text), "السلام عليكم\nمرحبا")
         self.assertEqual(unshaping_text(""), "")
+
+    def test_unshaping_word_forms_a(self):
+        """ unshaping_word converts glyphs that are not in its table, like the
+        ligature U+FDF2 (Allah), as glyphs_to_letters does """
+        self.assertEqual(unshaping_word("\uFDF2"), "الله")
+        line = "\uFDF2 \uFEFB\uFE87 \uFEEA\uFEDF\uFE87 \uFEFB"   # لا إله إلا الله
+        self.assertEqual(unshaping_text(line), "لا إله إلا الله")
+        for code in list(range(0xFB50, 0xFE00)) + list(range(0xFE70, 0xFF00)):
+            self.assertEqual(unshaping_word(unichr(code)), glyphs_to_letters(unichr(code)), hex(code))
 
 
 if __name__ == '__main__':
