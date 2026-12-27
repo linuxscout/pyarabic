@@ -13079,3 +13079,8 @@ def _read_lexicon(text):
 
 # text+=text2;
 PROPER_NOUNS = _read_lexicon(TEXT)
+
+# Phrases found around names, they are not names themselves:
+# Ma3rouf: before a name (اسمه, يلقب ب), Tardhia: after a companion's
+# name (رضي الله عنه), rasoul: titles of the Prophet (نبي الله)
+NAME_CLUES = _read_lexicon(TEXT1)

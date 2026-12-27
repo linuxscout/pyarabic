@@ -57,5 +57,22 @@ class ReadLexiconTestCase(unittest.TestCase):
                          {u"محمد": u"nom", u"أبا زيد": u"konia"})
 
 
+class NameCluesTestCase(unittest.TestCase):
+    """Tests for `propernouns.NAME_CLUES`."""
+
+    def test_name_clues_loaded(self):
+        """The phrases of TEXT1 are loaded with their labels"""
+        self.assertEqual(propernouns.NAME_CLUES[u"اسمه"], u"Ma3rouf")
+        self.assertEqual(propernouns.NAME_CLUES[u"رضي الله عنه"], u"Tardhia")
+        self.assertEqual(propernouns.NAME_CLUES[u"نبي الله"], u"rasoul")
+        self.assertEqual(set(propernouns.NAME_CLUES.values()),
+                         {u"Ma3rouf", u"Tardhia", u"rasoul"})
+
+    def test_name_clues_are_not_proper_nouns(self):
+        """Clue words such as هو are not added to the proper nouns"""
+        self.assertIn(u"هو", propernouns.NAME_CLUES)
+        self.assertFalse(named.is_proper_noun(u"هو"))
+
+
 if __name__ == '__main__':
     unittest.main()
