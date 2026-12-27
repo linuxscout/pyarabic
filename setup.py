@@ -23,6 +23,7 @@ setup (name='PyArabic', version='0.6.16',
         install_requires=[
            'six>=1.14.0',
         ],
+        python_requires='>=3.8',
       classifiers=[
           'Development Status :: 5 - Production/Stable',
           'Natural Language :: Arabic',
