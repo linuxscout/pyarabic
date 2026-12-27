@@ -1,5 +1,7 @@
 
 import unittest
+from itertools import product
+import random
 
 from pyarabic import araby
 from pyarabic.number import (
@@ -200,11 +202,21 @@ class TestNumberFunctions(unittest.TestCase):
                 expected = case["context"]
                 self.assertEqual(actual, expected)
 
-    def test_text2number_set(self):
-        for n in range(100000):
+
+    def test_text2number_random(self):
+        min_value = 0
+        max_value = 10**14
+        length = 10000
+        nlist  = [
+        random.randint(min_value, max_value)
+        for _ in range(length)
+            ]
+
+        for n in nlist:
             with self.subTest(text=n):
                 expected = n
-                actual = text2number(number2text(n))
-                self.assertEqual(actual, expected)
+                nstr = number2text(n)
+                actual = text2number(nstr)
+                self.assertEqual(actual, expected, f"'{n}': {nstr}")
 if __name__ == "__main__":
     unittest.main()
