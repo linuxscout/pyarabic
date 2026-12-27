@@ -6,7 +6,7 @@ import unittest
 import unicodedata
 
 import pyarabic.araby as ar
-from pyarabic.unshape import glyphs_to_letters, unshaping_word
+from pyarabic.unshape import glyphs_to_letters, unshaping_text, unshaping_word
 
 try:
     unichr
@@ -70,21 +70,25 @@ class GlyphsToLettersTestCase(unittest.TestCase):
                                 for c in result), hex(code))
 
 
-class UnshapingWordTestCase(unittest.TestCase):
+class UnshapingTestCase(unittest.TestCase):
+    """ unshaping_* take glyphs in visual order, as in text copied from
+    programs that do not support Arabic, and return letters in logical order """
 
-    def test_lam_alef(self):
-        """ Isolated and final lam-alef ligatures expand to letters """
-        # words in display order, as written by a renderer without bidi support
-        self.assertEqual(unshaping_word("\ufea9\ufefb\ufeed\ufe83"), "أولاد")
-        self.assertEqual(unshaping_word("\ufee1\ufefc\ufeb3"), "سلام")
-        self.assertEqual(unshaping_word("\ufee5\ufef5\ufe8d"), "الآن")
+    def test_unshaping_text_lines(self):
+        """ unshaping_text unshapes each line, without adding an empty first line """
+        text = ("\uFEE2\uFEDC\uFEF4\uFEE0\uFECB \uFEE1\uFEFC\uFEB4\uFEDF\uFE8D\n"   # السلام عليكم
+                "\uFE8E\uFE92\uFEA3\uFEAE\uFEE3")                                    # مرحبا
+        self.assertEqual(unshaping_text(text), "السلام عليكم\nمرحبا")
+        self.assertEqual(unshaping_text(""), "")
 
-    def test_every_letter_form(self):
-        """ Every Arabic letter form is replaced by its standard letters """
-        for code in range(0xFE80, 0xFEFD):
-            char = unichr(code)
-            self.assertEqual(unshaping_word(char),
-                             unicodedata.normalize("NFKC", char), hex(code))
+    def test_unshaping_word_forms_a(self):
+        """ unshaping_word converts glyphs that are not in its table, like the
+        ligature U+FDF2 (Allah), as glyphs_to_letters does """
+        self.assertEqual(unshaping_word("\uFDF2"), "الله")
+        line = "\uFDF2 \uFEFB\uFE87 \uFEEA\uFEDF\uFE87 \uFEFB"   # لا إله إلا الله
+        self.assertEqual(unshaping_text(line), "لا إله إلا الله")
+        for code in list(range(0xFB50, 0xFE00)) + list(range(0xFE70, 0xFF00)):
+            self.assertEqual(unshaping_word(unichr(code)), glyphs_to_letters(unichr(code)), hex(code))
 
 
 if __name__ == '__main__':
