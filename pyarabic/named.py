@@ -168,15 +168,16 @@ def extract_named(text):
 
 def extract_named_within_context(text):
     """
-    Extract number words in a text.
+    Extract named entities in a text, with the word before and the word
+    after each one.
     Example:
         >>> extract_named_within_context(u"تصدق عبد الله بن عمر بدينار")
-        ("تصدق"، "عبد الله بن عمر"، "بدينار")
+        [('تصدق', 'عبد الله بن عمر', 'بدينار')]
 
     @param text: input text
     @type text: unicode
-    @return: number words extracted from text
-    @rtype: integer
+    @return: (previous word, named phrase, next word) for each named phrase
+    @rtype: list of tuple
     """
     phrases = []
     wordlist = araby.tokenize(text)
