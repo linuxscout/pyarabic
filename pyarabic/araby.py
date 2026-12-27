@@ -315,6 +315,11 @@ EMAIL_PATTERN = (r"(?<![A-Za-z0-9._%+-])(?=[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]{1,64}
 # A mention may follow an attached Arabic letter (و@sara), but not a Latin
 # letter or a digit (ali@mail). Its name may carry harakat (@مُحَمَّد).
 MENTION_PATTERN = r"(?<![A-Za-z0-9_@])@\w[\w" + _MARKS + "]*"
+# A hashtag may follow attached Arabic letters (و#وسم, بال#لغة), but not a
+# Latin letter, a digit, & or # (C#, a#b, &#1234;, ##python). It needs at
+# least one letter: #1 and #2022 are numbers.
+HASHTAG_PATTERN = (r"(?<![A-Za-z0-9_#&])#(?=[\w" + _MARKS + r"]*[^\W\d_])"
+                   r"[\w" + _MARKS + "]+")
 # One group around all the patterns: split() returns every group, and
 # tokenize() relies on a single one. At the same position, the first pattern
 # in the list wins.
@@ -322,6 +327,7 @@ SPECIAL_TOKEN_PATTERN = re.compile("(%s)" % "|".join([
     URL_PATTERN,
     EMAIL_PATTERN,
     MENTION_PATTERN,
+    HASHTAG_PATTERN,
 ]))
 
 # Arabic string
@@ -1608,6 +1614,8 @@ def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=False):
         ['راسلونا', 'info@example.com']
         >>> tokenize("تابعوا @pyarabic", preserve_special_tokens=True)
         ['تابعوا', '@pyarabic']
+        >>> tokenize("استخدم #تعلم_البرمجة", preserve_special_tokens=True)
+        ['استخدم', '#تعلم_البرمجة']
 
     @param text: the input text.
     @type text: unicode.
@@ -1616,8 +1624,8 @@ def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=False):
     @param morphs: a list of morphological change functions to be applied on tokens, like striping tashkeel or normalizing tokens.
     @type morphs: one or list of morphological functions .
     @param preserve_special_tokens: keep each special token whole, instead of
-        splitting it at its punctuation: URLs, ASCII email addresses and
-        @mentions. Default False.
+        splitting it at its punctuation: URLs, ASCII email addresses, @mentions
+        and #hashtags. Default False.
     @type preserve_special_tokens: bool.
     @return: list of words.
     @rtype: list.

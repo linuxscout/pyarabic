@@ -206,5 +206,69 @@ class TokenizeMentionTestCase(unittest.TestCase):
     def test_long_input_is_fast(self):
         self.assertTrue(is_fast(tokenize, "@" + "\u064f" * 100000))
 
+class TokenizeHashtagTestCase(unittest.TestCase):
+
+    def test_hashtag_is_one_token(self):
+        for tag in ["#السلام_عليكم", "#كأس_العالم_2022", "#عام_٢٠٢٢",
+                    "#مصرُ_أُمُّ_الدنيا", "#a1"]:
+            with self.subTest(tag=tag):
+                self.assertEqual(tokenize("مبروك %s للجميع" % tag), ["مبروك", tag, "للجميع"])
+
+    def test_hashtag_after_arabic_letters(self):
+        for text, tokens in [("و#وسم", ["و", "#وسم"]),
+                             ("بال#لغة", ["بال", "#لغة"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_hashtag_combining_marks(self):
+        # the superscript alef stays in a hashtag; a Quranic sign ends it, as it
+        # ends a word
+        self.assertEqual(tokenize("#الصلوٰة"), ["#الصلوٰة"])
+        self.assertEqual(tokenize("#قُلْ\u06da"), ["#قُلْ", "\u06da"])
+
+    def test_not_a_hashtag(self):
+        for text, tokens in [("C#", ["C", "#"]),
+                             ("a#b", ["a", "#", "b"]),
+                             ("&#1234;", ["&#", "1234", ";"]),
+                             ("##python", ["##", "python"]),
+                             ("a@b.com#وسم", ["a@b.com", "#", "وسم"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_hashtag_needs_a_letter(self):
+        for text, tokens in [("رقم #1", ["رقم", "#", "1"]),
+                             ("#123", ["#", "123"]),
+                             ("#2022", ["#", "2022"]),
+                             ("#٢٠٢٢", ["#", "٢٠٢٢"]),
+                             ("#_", ["#", "_"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_mixed_special_tokens(self):
+        for text, tokens in [("https://x.com، a@b.com #وسم @ali",
+                              ["https://x.com", "،", "a@b.com", "#وسم", "@ali"]),
+                             ("(https://x.com)@ali", ["(", "https://x.com", ")", "@ali"]),
+                             # , @ # and Arabic letters are all valid in a URL
+                             ("https://x.com,a@b.com#وسم", ["https://x.com,a@b.com#وسم"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_samples(self):
+        for text, tokens in [
+                ("Visit https://example.com.", ["Visit", "https://example.com", "."]),
+                ("Email me at user@example.com!", ["Email", "me", "at", "user@example.com", "!"]),
+                ("تابعني @username", ["تابعني", "@username"]),
+                ("استخدم #تعلم_البرمجة", ["استخدم", "#تعلم_البرمجة"]),
+                ("زوروا www.example.com،", ["زوروا", "www.example.com", "،"]),
+                ("test@example.com and https://example.com",
+                 ["test@example.com", "and", "https://example.com"]),
+                ("رابط الموقع https://example.com/مرحبا",
+                 ["رابط", "الموقع", "https://example.com/مرحبا"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_long_input_is_fast(self):
+        self.assertTrue(is_fast(tokenize, "#" + "1" * 100000))
+
 if __name__ == "__main__":
     unittest.main()
