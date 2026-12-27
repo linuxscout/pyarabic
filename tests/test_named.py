@@ -106,6 +106,13 @@ class PlaceNounsTestCase(unittest.TestCase):
         self.assertEqual(named.extract_named(u"سافر محمد إلى الأردن"),
                          [u"محمد"])
 
+    def test_is_place_noun(self):
+        """is_place_noun() finds place names only"""
+        self.assertTrue(named.is_place_noun(u"الأردن"))
+        self.assertTrue(named.is_place_noun(u"القاهرة"))
+        self.assertFalse(named.is_place_noun(u"محمد"))
+        self.assertFalse(named.is_place_noun(u"كتاب"))
+
 
 if __name__ == '__main__':
     unittest.main()
