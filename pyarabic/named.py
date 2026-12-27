@@ -148,12 +148,12 @@ def extract_named(text):
 
     Example:
         >>> extract_named(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
-        ("خالد بن رافع"، "أحمد بن عنبر ")
+        ['خالد بن رافع', 'أحمد بن عنبر']
 
     @param text: input text
     @type text: unicode
     @return: named enteties words extracted from text
-    @rtype: integer
+    @rtype: list of unicode
     """
     phrases = []
     wordlist = araby.tokenize(text)
