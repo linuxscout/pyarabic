@@ -357,5 +357,22 @@ class TokenizeWithLocationTestCase(unittest.TestCase):
                         self.assertEqual(text[tok["start"]:tok["end"]], tok["token"])
                         previous_end = tok["end"]
 
+class DefaultTestCase(unittest.TestCase):
+
+    def test_special_tokens_preserved_by_default(self):
+        text = "زرت https://example.com وراسلني a.b@x.org"
+        self.assertEqual(araby.tokenize(text),
+                         ["زرت", "https://example.com", "وراسلني", "a.b@x.org"])
+        self.assertEqual([tok["token"] for tok in araby.tokenize_with_location(text)],
+                         ["زرت", "https://example.com", "وراسلني", "a.b@x.org"])
+
+    def test_is_arabicrange_drops_special_tokens(self):
+        # the behavior change: a special token is not made of Arabic letters only
+        text = "أحب #مصر و @محمد"
+        self.assertEqual(araby.tokenize(text, conditions=araby.is_arabicrange), ["أحب", "و"])
+        self.assertEqual(araby.tokenize(text, conditions=araby.is_arabicrange,
+                                        preserve_special_tokens=False),
+                         ["أحب", "مصر", "و", "محمد"])
+
 if __name__ == "__main__":
     unittest.main()

@@ -1583,7 +1583,7 @@ def sentence_tokenize(text):
     sentences = re.split("<SPLIT>", text)
     return sentences 
 
-def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=False):
+def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=True):
     u"""
     Tokenize text into words.
 
@@ -1608,14 +1608,16 @@ def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=False):
     
     Example 4 (keep special tokens whole; trailing punctuation is treated as
     sentence punctuation):
-        >>> tokenize("زوروا https://example.com/ar.", preserve_special_tokens=True)
+        >>> tokenize("زوروا https://example.com/ar.")
         ['زوروا', 'https://example.com/ar', '.']
-        >>> tokenize("راسلونا info@example.com", preserve_special_tokens=True)
+        >>> tokenize("راسلونا info@example.com")
         ['راسلونا', 'info@example.com']
-        >>> tokenize("تابعوا @pyarabic", preserve_special_tokens=True)
+        >>> tokenize("تابعوا @pyarabic")
         ['تابعوا', '@pyarabic']
-        >>> tokenize("استخدم #تعلم_البرمجة", preserve_special_tokens=True)
+        >>> tokenize("استخدم #تعلم_البرمجة")
         ['استخدم', '#تعلم_البرمجة']
+        >>> tokenize("زوروا https://example.com/ar.", preserve_special_tokens=False)
+        ['زوروا', 'https', '://', 'example', '.', 'com', '/', 'ar', '.']
 
     @param text: the input text.
     @type text: unicode.
@@ -1625,7 +1627,7 @@ def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=False):
     @type morphs: one or list of morphological functions .
     @param preserve_special_tokens: keep each special token whole, instead of
         splitting it at its punctuation: URLs, ASCII email addresses, @mentions
-        and #hashtags. Default False.
+        and #hashtags. Default True.
     @type preserve_special_tokens: bool.
     @return: list of words.
     @rtype: list.
@@ -1662,7 +1664,7 @@ def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=False):
     else:
         return []
 
-def tokenize_with_location(text: str, preserve_special_tokens: bool = False) -> list:
+def tokenize_with_location(text: str, preserve_special_tokens: bool = True) -> list:
     """
     Tokenize text into words with their positions.
 
@@ -1681,8 +1683,7 @@ def tokenize_with_location(text: str, preserve_special_tokens: bool = False) -> 
         
    
     Example 2 (keep special tokens whole):
-        >>> araby.tokenize_with_location("راسلونا info@example.com",
-        ...                              preserve_special_tokens=True)
+        >>> araby.tokenize_with_location("راسلونا info@example.com")
         [{'token': 'راسلونا', 'start': 0, 'end': 7},
          {'token': 'info@example.com', 'start': 8, 'end': 24}]
 
@@ -1690,7 +1691,7 @@ def tokenize_with_location(text: str, preserve_special_tokens: bool = False) -> 
     @type text: unicode.
     @param preserve_special_tokens: keep each special token whole, instead of
         dropping its punctuation: URLs, ASCII email addresses, @mentions and
-        #hashtags. Default False.
+        #hashtags. Default True.
     @type preserve_special_tokens: bool.
     @return: list of dict of (tokens, starts, ends).
     @rtype: list of dict.
