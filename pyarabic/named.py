@@ -2,7 +2,7 @@
 # -*- coding=utf-8 -*-
 #
 """
-Arabic Named enteties recognation pyarabic.named
+Arabic Named entities recognition pyarabic.named
 @author: Taha Zerrouki
 @contact: taha dot zerrouki at gmail dot com
 @copyright: Arabtechies,  Arabeyes,   Taha Zerrouki
@@ -69,7 +69,7 @@ def is_place_noun(word):
 
 def detect_named_position(wordlist):
     """
-    Detect named enteties words in a text and return positions of each phrase.
+    Detect named entities words in a text and return positions of each phrase.
 
     Example:
         >>> wordlist = araby.tokenize(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
@@ -144,7 +144,7 @@ def detect_named_position(wordlist):
 
 def extract_named(text):
     """
-    Extract named enteties words in a text.
+    Extract named entities words in a text.
 
     Example:
         >>> extract_named(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
@@ -152,7 +152,7 @@ def extract_named(text):
 
     @param text: input text
     @type text: unicode
-    @return: named enteties words extracted from text
+    @return: named entities words extracted from text
     @rtype: list of unicode
     """
     phrases = []
@@ -269,7 +269,7 @@ def vocalize_named(wordlist, syn_tags=""):
 
 def detect_named(wordlist):
     """
-    Detect named enteties words in a text and return a tag for each word.
+    Detect named entities words in a text and return a tag for each word.
 
     Example:
         >>> wordlist = araby.tokenize(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
