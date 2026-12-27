@@ -141,9 +141,9 @@ def unshaping_text(text):
     """ Unshape a text
 
     Example:
-        >>> TEXTS = u'لو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
-        >>> print unshaping_text(TEXTS).encode('utf8')
-        باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+        >>> TEXTS = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
+        >>> print(unshaping_text(TEXTS))
+        باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
     @param text: input text
     @type text: unicode
@@ -158,8 +158,8 @@ def unshaping_line(line):
 
     Example:
         >>> line = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
-        >>> print unshaping_line(line).encode('utf8')
-        باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+        >>> print(unshaping_line(line))
+        باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
     @param line: input line
     @type line: unicode
@@ -182,7 +182,7 @@ def unshaping_word(word):
 
     Example:
         >>> word = u'العربية'
-        >>> print unshaping_word(word).encode('utf8')
+        >>> print(unshaping_word(word))
         ةيبرعلا
 
     @param word: input word

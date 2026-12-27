@@ -565,9 +565,9 @@ Unshape a text
 .. code:: python
 
     >>> from pyarabic.unshape import unshaping_text
-    >>> TEXTS = u'لو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
-    >>> print(unshaping_text(TEXTS).encode('utf8'))
-    باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+    >>> TEXTS = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
+    >>> print(unshaping_text(TEXTS))
+    باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
 -  قلب سطر
 
@@ -577,8 +577,8 @@ Unshape a line
 
     >>> from pyarabic.unshape import unshaping_line
     >>> line = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
-    >>> print(unshaping_line(line).encode('utf8'))
-    باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+    >>> print(unshaping_line(line))
+    باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
 -  قلب كلمة
 
@@ -588,7 +588,7 @@ Unshape a word
 
     >>> from pyarabic.unshape import unshaping_word
     >>> word = u'العربية'
-    >>> print(unshaping_word(word).encode('utf8'))
+    >>> print(unshaping_word(word))
     ةيبرعلا
 
 -  تحويل أشكال العرض (الحروف المنسوخة من PDF) إلى حروف عادية
