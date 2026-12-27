@@ -7,6 +7,19 @@ class TestStringMethods(unittest.TestCase):
         text = ""
         self.assertEqual(araby.tokenize_with_location(text), [])
 
+    def test_tokenize_decomposed_letters(self):
+        # NFD forms of آدم، أمل إيناس
+        text = "ا\u0653دم، ا\u0654مل ا\u0655يناس"
+        self.assertEqual(araby.tokenize(text), ["ا\u0653دم", "،", "ا\u0654مل", "ا\u0655يناس"])
+
+    def test_decomposed_letters_keep_original_offsets(self):
+        text = "ا\u0653دم، ا\u0654مل ا\u0655يناس"
+        self.assertEqual(araby.tokenize_with_location(text), [
+            {"token": "ا\u0653دم", "start": 0, "end": 4},
+            {"token": "ا\u0654مل", "start": 6, "end": 10},
+            {"token": "ا\u0655يناس", "start": 11, "end": 17},
+        ])
+
     def test_with_one_word(self):
         text = "قال"
         text_with_tashkeel = "قَالَ"
