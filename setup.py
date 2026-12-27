@@ -20,9 +20,6 @@ setup (name='PyArabic', version='0.6.16',
       package_data = {
         'pyarabic': ['doc/*.*','doc/html/*'],
         },
-        install_requires=[
-           'six>=1.14.0',
-        ],
         python_requires='>=3.8',
       classifiers=[
           'Development Status :: 5 - Production/Stable',
