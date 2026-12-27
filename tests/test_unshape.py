@@ -6,7 +6,7 @@ import unittest
 import unicodedata
 
 import pyarabic.araby as ar
-from pyarabic.unshape import glyphs_to_letters
+from pyarabic.unshape import glyphs_to_letters, unshaping_word
 
 try:
     unichr
@@ -68,6 +68,23 @@ class GlyphsToLettersTestCase(unittest.TestCase):
             result = glyphs_to_letters(char)
             self.assertTrue(all(not (0xFB50 <= ord(c) <= 0xFDFF or 0xFE70 <= ord(c) <= 0xFEFF)
                                 for c in result), hex(code))
+
+
+class UnshapingWordTestCase(unittest.TestCase):
+
+    def test_lam_alef(self):
+        """ Isolated and final lam-alef ligatures expand to letters """
+        # words in display order, as written by a renderer without bidi support
+        self.assertEqual(unshaping_word("\ufea9\ufefb\ufeed\ufe83"), "أولاد")
+        self.assertEqual(unshaping_word("\ufee1\ufefc\ufeb3"), "سلام")
+        self.assertEqual(unshaping_word("\ufee5\ufef5\ufe8d"), "الآن")
+
+    def test_every_letter_form(self):
+        """ Every Arabic letter form is replaced by its standard letters """
+        for code in range(0xFE80, 0xFEFD):
+            char = unichr(code)
+            self.assertEqual(unshaping_word(char),
+                             unicodedata.normalize("NFKC", char), hex(code))
 
 
 if __name__ == '__main__':

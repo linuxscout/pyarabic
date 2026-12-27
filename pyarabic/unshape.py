@@ -132,8 +132,12 @@ UNSHAPING_TABLE = {
     u'\uFEAF':u'\u0632',
     u'\uFEB0':u'\u0632',
     u'\uFEF5':u'\u0644\u0622',#LAM_ALEF_MADDA_ABOVE
+    u'\uFEF6':u'\u0644\u0622',#LAM_ALEF_MADDA_ABOVE final form
     u'\uFEF7':u'\u0644\u0623',#LAM_ALEF_HAMZA_ABOVE
+    u'\uFEF8':u'\u0644\u0623',#LAM_ALEF_HAMZA_ABOVE final form
     u'\uFEF9':u'\u0644\u0625',#LAM_ALEF_HAMZA_BELOW
+    u'\uFEFA':u'\u0644\u0625',#LAM_ALEF_HAMZA_BELOW final form
+    u'\uFEFB':u'\u0644\u0627',# LAM ALEF isolated form
     u'\uFEFC':u'\u0644\u0627',# LAM ALEF
 
 }
