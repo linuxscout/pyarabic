@@ -13075,10 +13075,16 @@ def _read_lexicon(text):
     return lexicon
 
 
-# text+=text2;
 PROPER_NOUNS = _read_lexicon(TEXT)
 
 # Phrases found around names, they are not names themselves:
 # Ma3rouf: before a name (اسمه, يلقب ب), Tardhia: after a companion's
 # name (رضي الله عنه), rasoul: titles of the Prophet (نبي الله)
 NAME_CLUES = _read_lexicon(TEXT1)
+
+# Place names, each with one or more labels, such as ("country", "capital"):
+# country, capital, city (city, province or region), region (province or
+# region), sea (sea, gulf or strait), river (river or lake), ocean,
+# continent and organization (international organization)
+PLACE_NOUNS = dict((name, tuple(labels.split(',')))
+                   for name, labels in _read_lexicon(TEXT2).items())

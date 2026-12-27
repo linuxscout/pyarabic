@@ -74,5 +74,38 @@ class NameCluesTestCase(unittest.TestCase):
         self.assertFalse(named.is_proper_noun(u"هو"))
 
 
+class PlaceNounsTestCase(unittest.TestCase):
+    """Tests for `propernouns.PLACE_NOUNS` and `named.is_place_noun`."""
+
+    def test_place_nouns_loaded(self):
+        """The place names of TEXT2 are loaded"""
+        self.assertGreater(len(propernouns.PLACE_NOUNS), 5000)
+
+    def test_place_labels(self):
+        """A place has one label per type, in the order TEXT2 gives them"""
+        places = propernouns.PLACE_NOUNS
+        self.assertEqual(places[u"الأردن"], (u"country",))
+        self.assertEqual(places[u"الكويت"], (u"country", u"capital"))
+        self.assertEqual(places[u"طرابلس"], (u"capital", u"region"))
+        self.assertEqual(places[u"آسيا"], (u"continent",))
+        self.assertEqual(places[u"يونيسيف"], (u"organization",))
+        labels = set(label for labels in places.values() for label in labels)
+        self.assertEqual(labels, {u"country", u"capital", u"city", u"region",
+                                  u"sea", u"river", u"ocean", u"continent",
+                                  u"organization"})
+
+    def test_header_and_person_removed(self):
+        """TEXT2 has no header line, and السيسي is a person, in TEXT"""
+        self.assertNotIn(u"العلم", propernouns.PLACE_NOUNS)
+        self.assertNotIn(u"السيسي", propernouns.PLACE_NOUNS)
+        self.assertTrue(named.is_proper_noun(u"السيسي"))
+
+    def test_places_are_not_proper_nouns(self):
+        """Places are kept apart, so extract_named() does not change"""
+        self.assertFalse(named.is_proper_noun(u"الأردن"))
+        self.assertEqual(named.extract_named(u"سافر محمد إلى الأردن"),
+                         [u"محمد"])
+
+
 if __name__ == '__main__':
     unittest.main()
