@@ -1,6 +1,5 @@
 
 import unittest
-from itertools import product
 import random
 
 from pyarabic import araby
