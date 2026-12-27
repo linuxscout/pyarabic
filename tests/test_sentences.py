@@ -23,12 +23,12 @@
 #  
 
 import re
-TOKEN_PATTERN = re.compile(u"([^\w\u064b-\u0652']+)", re.UNICODE)
+TOKEN_PATTERN = re.compile(r"([^\w\u064b-\u0652']+)", re.UNICODE)
 # ~ """ pattern to tokenize a text"""
-TOKEN_REPLACE = re.compile(u'\t|\r|\f|\v| ')
+TOKEN_REPLACE = re.compile(r'\t|\r|\f|\v| ')
 
-DEFAULT_SENTENCE_BOUNDARIES = ['(?<=[0-9]|[^0-9.])(\.)(?=[^0-9.]|[^0-9.]|[\s]|$)','\.{2,}','\!+','\:+','\?+']
-"""
+DEFAULT_SENTENCE_BOUNDARIES = [r'(?<=[0-9]|[^0-9.])(\.)(?=[^0-9.]|[^0-9.]|[\s]|$)',r'\.{2,}',r'\!+',r'\:+',r'\?+']
+r"""
 Breaking it down:
 (?<=[0-9]|[^0-9.])(\.)(?=[^0-9.]|[^0-9.]|[\s]|$) -> looks for ant period that is not preceded or succeded by a digit or other period. 
 This avoids the algorithm to split sentences at decimal numbers or reticences.
@@ -38,12 +38,12 @@ This avoids the algorithm to split sentences at decimal numbers or reticences.
 \?+ -> captures series of question marks.
 """
 
-DEFAULT_PUNCTUATIONS = ['(?<=[0-9]|[^0-9.])(\.)(?=[^0-9.]|[^0-9.]|[\s]|$)','\.{2,}',
-                        '\!+','\:+','\?+','\,+', r'\(|\)|\[|\]|\{|\}|\<|\>',
-                        '\:+',u'\؟+',u'\،+', 
+DEFAULT_PUNCTUATIONS = [r"(?<=[0-9]|[^0-9.])(\.)(?=[^0-9.]|[^0-9.]|[\s]|$)",
+                        r"\.{2,}",
+                        r"\!+",r"\:+",r"\?+",r"\,+", r"\(|\)|\[|\]|\{|\}|\<|\>",
+                        r"\:+",r"\؟+",r"\،+",
                         ]
-
-"""
+r"""
 The only difference here are in:
 \,+ -> captures series of commas
 \(|\)|\[|\]|\{|\}|\<|\> -> captures any parenthesis (the pipe | sign means 'or')
@@ -66,7 +66,7 @@ def sentencize(raw_input_document, sentence_boundaries = DEFAULT_SENTENCE_BOUNDA
     working_document = raw_input_document
     punctuation_patterns = sentence_boundaries
     for punct in punctuation_patterns:
-        working_document = re.sub(punct, '\g<0>'+delimiter_token, working_document, flags=re.UNICODE)
+        working_document = re.sub(punct, r'\g<0>'+delimiter_token, working_document, flags=re.UNICODE)
     list_of_string_sentences = [x.strip() for x in working_document.split(delimiter_token) if x.strip() != ""]
     return list_of_string_sentences
     list_of_sentences = []
