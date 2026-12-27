@@ -17,7 +17,14 @@ try:
 except:
     from . import araby
     from . import normalize
-from enum import IntEnum, StrEnum
+from enum import IntEnum, Enum
+
+try:
+    from enum import StrEnum
+except ImportError:
+    class StrEnum(str, Enum):
+        def __str__(self):
+            return self.value
 
 class NumberTag(IntEnum):
     SINGULAR = 1
@@ -171,7 +178,7 @@ NUMBER_WORDS = {
     u'بلايين': 1000000000,
     u'ترليون': 1000000000000,
     u'تريليون': 1000000000000,
-    u'ترليونات': 1000000000000,
+    u'تريليونات': 1000000000000,
     u'تريليونات': 1000000000000,
 
 
@@ -202,6 +209,23 @@ NUMBER_WORDS = {
 
     u'الاف': 1000,
     u'ألاف': 1000,
+}
+
+# read by text2number() only: these have no VOCALIZED_NUMBER_WORDS entry,
+# so adding them to NUMBER_WORDS would break the vocalization functions
+TEXT2NUMBER_WORDS = {
+    u'مئتا': 200,
+    u'مئتي': 200,
+    u'مليونا': 1000000,
+    u'مليارا': 1000000000,
+    u'تريليونا': 1000000000000,
+    u'تريليونان': 2000000000000,
+    u'تريليونين': 2000000000000,
+    u'اثنتان': 2,
+    u'اثنتين': 2,
+    u'اثنتا': 2,
+    u'اثنتي': 2,
+    u'ثمانيا': 8,
 }
 
 VOCALIZED_NUMBER_WORDS = {
@@ -796,7 +820,7 @@ COMPLICATIONS[3][4] = u'مليار'
 COMPLICATIONS[3][5] = u'مليارا'
 
 COMPLICATIONS[4][1] = u'تريليونان'
-COMPLICATIONS[4][2] = u'تريلونين'
+COMPLICATIONS[4][2] = u'تريليونين'
 COMPLICATIONS[4][3] = u'تريليونات'
 COMPLICATIONS[4][4] = u'تريليون'
 COMPLICATIONS[4][5] = u'تريليونا'

@@ -1,15 +1,18 @@
 
 import unittest
+import random
 
 from pyarabic import araby
 from pyarabic.number import (
+    number2text,
+    text2number,
     detect_number_phrases_position,
     extract_number_phrases,
     extract_number_context,
     detect_numbers,
     vocalize_number,
-    text2number,
 )
+
 TEST_CASES = [
     {
         "text": "مليونان وألفان واثنا عشر",
@@ -128,7 +131,7 @@ class TestNumberFunctions(unittest.TestCase):
                 actual = araby.tokenize(case["text"])
                 expected = case["tokens"]
 
-                self.assertEqual(actual, expected, f"'{case["text"]}'")
+                self.assertEqual(actual, expected, f"'{case['text']}'")
 
     def test_extract_number_phrases(self):
         for case in self.test_cases:
@@ -198,5 +201,22 @@ class TestNumberFunctions(unittest.TestCase):
                 actual = extract_number_context(case["text"])
                 expected = case["context"]
                 self.assertEqual(actual, expected)
+
+
+    def test_text2number_random(self):
+        min_value = 0
+        max_value = 10**14
+        length = 10000
+        nlist  = [
+        random.randint(min_value, max_value)
+        for _ in range(length)
+            ]
+
+        for n in nlist:
+            with self.subTest(text=n):
+                expected = n
+                nstr = number2text(n)
+                actual = text2number(nstr)
+                self.assertEqual(actual, expected, f"'{n}': {nstr}")
 if __name__ == "__main__":
     unittest.main()
