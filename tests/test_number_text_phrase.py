@@ -1,0 +1,202 @@
+
+import unittest
+
+from pyarabic import araby
+from pyarabic.number import (
+    detect_number_phrases_position,
+    extract_number_phrases,
+    extract_number_context,
+    detect_numbers,
+    vocalize_number,
+    text2number,
+)
+TEST_CASES = [
+    {
+        "text": "مليونان وألفان واثنا عشر",
+        "tokens": ["مليونان", "وألفان", "واثنا", "عشر"],
+        "phrases": ["مليونان وألفان واثنا عشر"],
+        "positions":[(0,3)],
+        "tags":['DB', 'DI', 'DI', 'DI'],
+        "tashkeel":"مِلْيُونَانِ وَألْفَانِ وَاِثْنَا عَشَرَ",
+        "number":[2002012,],
+        "context": [("","مليونان وألفان واثنا عشر",'')],
+
+    },
+    {
+        "text": "جاء مليونان وألفان واثنا عشر",
+        "tokens": ["جاء", "مليونان", "وألفان", "واثنا", "عشر"],
+        "phrases": ["مليونان وألفان واثنا عشر"],
+        "positions": [(1, 4)],
+        "tags":['O', 'DB', 'DI', 'DI', 'DI'],
+        "tashkeel":"جاء مِلْيُونَانِ وَألْفَانِ وَاِثْنَا عَشَرَ",
+        "number": [2002012,],
+        "context": [("جاء", "مليونان وألفان واثنا عشر", '')],
+    },
+    {
+        "text": "وجدت خمسمئة وثلاث وعشرين دينارا",
+        "tokens": ["وجدت", "خمسمئة", "وثلاث", "وعشرين", "دينارا"],
+        "phrases": ["خمسمئة وثلاث وعشرين"],
+        "positions": [(1, 3)],
+        "tags": ['O', 'DB', 'DI', 'DI', 'O'],
+        "tashkeel": "وَجدت خَمْسمِئَة وَثَلاث وَعِشْرِينَ دينارا",
+        "number": [523,],
+        "context": [('وجدت', 'خمسمئة وثلاث وعشرين', 'دينارا')],
+
+    },
+    {
+        "text": "خمسمئة وثلاث وعشرون دينارا",
+        "tokens": ["خمسمئة", "وثلاث", "وعشرون", "دينارا"],
+        "phrases": ["خمسمئة وثلاث وعشرون"],
+        "positions": [(0,2)],
+        "tags": ['DB', 'DI', 'DI', 'O'],
+        "tashkeel": "خَمْسُمِئَةٍ وَثَلاثٌ وَعِشْرُونَ دينارا",
+        "number": [523,],
+        "context": [('', 'خمسمئة وثلاث وعشرون', 'دينارا')],
+    },
+    {
+        "text": "وجدت خمسمئة وثلاثة وعشرين دينارا فاشتريت ثلاثة عشر دفترا",
+        "tokens": [
+            "وجدت", "خمسمئة", "وثلاثة", "وعشرين", "دينارا",
+            "فاشتريت", "ثلاثة", "عشر", "دفترا"
+        ],
+        "phrases": [
+            "خمسمئة وثلاثة وعشرين",
+            "ثلاثة عشر",
+        ],
+        "positions": [(1, 3), (6,7)],
+        "tags": ['O', 'DB', 'DI', 'DI', 'O', 'O','DB', 'DI', 'O'],
+        "tashkeel":"وَجدت خَمْسمِئَة وَثَلاثَة وَعِشْرِينَ دينارا فَاشتريت ثَلاثَةَ عَشَرَ دفترا",
+        "number": [523,13],
+        "context": [('وجدت', 'خمسمئة وثلاثة وعشرين', 'دينارا'),
+                    ('فاشتريت', 'ثلاثة عشر', 'دفترا')
+                    ],
+    },
+    {
+        "text": "لم أجد شيئا",
+        "tokens": ["لم", "أجد", "شيئا"],
+        "phrases": [],
+        "positions": [],
+        "tags": ["O", "O", "O"],
+        # "tashkeel":"لم أجد شيئا",
+        "number":[0,],
+        "context": [],
+    },
+    {
+        "text": "من ثلاثمئة وخمسين بلدا",
+        "tokens": ["من", "ثلاثمئة", "وخمسين", "بلدا"],
+        "phrases": ["ثلاثمئة وخمسين"],
+        "positions": [(1, 2)],
+         "tags": ["O","DB","DI","O"],
+        "number": [350, ],
+         # "tashkeel":"من ثَلَاثمِئَة وَخَمْسِينَ بلدا",
+        "context": [("من", "ثلاثمئة وخمسين", "بلدا")],
+    },
+    {
+        "text": "من أربعمئة وخمسين بلدا",
+        "tokens": ["من", "أربعمئة", "وخمسين", "بلدا"],
+        "phrases": ["أربعمئة وخمسين"],
+        "positions": [(1, 2)],
+        "tags": ["O","DB","DI","O"],
+        "number": [450, ],
+        "context": [("من", "أربعمئة وخمسين", "بلدا")],
+        # "tashkeel":"من أَرْبَعمِئَة وَخَمْسِينَ بلدا",
+
+    },
+    {
+        "text": "السلام عليكم 2014",
+        "tokens": ["السلام", "عليكم", "2014"],
+        "phrases": ["2014"],
+        "positions": [(2,2)],
+        "tags": ["O","O","DB"],
+        "tashkeel":"السلام عليكم 2014",
+        "number": [0,],
+        "context": [('عليكم', '2014', '')],
+    },
+]
+
+
+
+
+class TestNumberFunctions(unittest.TestCase):
+
+    def setUp(self):
+        self.test_cases = TEST_CASES
+
+    def test_tokenization(self):
+        for case in self.test_cases:
+            with self.subTest(text=case["text"]):
+                actual = araby.tokenize(case["text"])
+                expected = case["tokens"]
+
+                self.assertEqual(actual, expected, f"'{case['text']}'")
+
+    def test_extract_number_phrases(self):
+        for case in self.test_cases:
+            if "phrases" not in case:
+                continue
+            with self.subTest(text=case["text"]):
+                actual = extract_number_phrases(case["text"])
+                expected = case["phrases"]
+
+                self.assertEqual(actual, expected)
+
+
+    def test_detect_number_phrases_position(self):
+        for case in self.test_cases:
+            if "positions" not in case:
+                continue
+            with self.subTest(text=case["text"]):
+                words = araby.tokenize(case["text"])
+
+                actual = detect_number_phrases_position(words)
+                expected = case["positions"]
+
+                self.assertEqual(actual, expected)
+
+
+    def test_detect_numbers(self):
+        for case in self.test_cases:
+            if "tags" not in case:
+                continue
+
+            with self.subTest(text=case["text"]):
+                words = araby.tokenize(case["text"])
+
+                actual = detect_numbers(words)
+                expected = case["tags"]
+
+                self.assertEqual(actual, expected)
+
+    def test_vocalize_number(self):
+        for case in self.test_cases:
+            if "tashkeel" not in case:
+                continue
+
+            with self.subTest(text=case["text"]):
+                words = araby.tokenize(case["text"])
+
+                voc_words = vocalize_number(words)
+                actual = " ".join(voc_words)
+                expected = case["tashkeel"]
+
+                self.assertEqual(actual, expected)
+
+    def test_text2number(self):
+        for case in self.test_cases:
+            if "number" not in case:
+                continue
+            for phrase, expected in zip(case["phrases"], case["number"]):
+                with self.subTest(text=phrase):
+                    actual = text2number(phrase)
+                    self.assertEqual(actual, expected)
+
+    def test_extract_number_context(self):
+        for case in self.test_cases:
+            if "context" not in case:
+                continue
+            with self.subTest(text=case["text"]):
+                actual = extract_number_context(case["text"])
+                expected = case["context"]
+                self.assertEqual(actual, expected)
+if __name__ == "__main__":
+    unittest.main()

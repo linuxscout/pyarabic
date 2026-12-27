@@ -427,8 +427,7 @@ number.py
 .. code:: python
 
     >>> import pyarabic.number
-    >>> an = pyarabic.number.ArNumbers()
-    >>> an.int2str('125')
+    >>> pyarabic.number.number2text('125')
     مئة و خمسة وعشرون
 
 -  تحويل عدد إلى كلمات ترتيبية Convert number to ordinal words
@@ -513,16 +512,6 @@ Detect number words in a text and return a taglist as BIO.
     >>> detect_numbers(wordlist)
     ['DO', 'DB', 'DI', 'DI', 'DO', 'DO', 'DB', 'DI', 'DO']
 
--  استخلاص العبارات العددية وإرجاع الجمل
-
-Detect number words in a text, return strings.
-
-.. code:: python
-
-    >>> from pyarabic.number import detect_number_words
-    >>> detect_number_words(u"وجدت خمسمئة وثلاثة وعشرين دينارا")
-    خمسمئة وثلاثة وعشرين
-
 -  تشكيل أولي للعبارات العددية
 
 Vocalized a number clauses in a text.
@@ -601,6 +590,18 @@ Unshape a word
     >>> word = u'العربية'
     >>> print(unshaping_word(word).encode('utf8'))
     ةيبرعلا
+
+-  تحويل أشكال العرض (الحروف المنسوخة من PDF) إلى حروف عادية
+
+Convert glyphs (presentation forms, e.g. text copied from PDF files)
+into standard letters, keeping the text order
+
+.. code:: python
+
+    >>> from pyarabic.unshape import glyphs_to_letters
+    >>> word = u'\ufee3\ufeb4\ufe8e\ufee3\ufecc\ufeec\ufee2'
+    >>> print(glyphs_to_letters(word))
+    مسامعهم
 
 وظائف نقل حرفي
 ^^^^^^^^^^^^^^
