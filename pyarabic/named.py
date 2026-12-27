@@ -72,12 +72,13 @@ def detect_named_position(wordlist):
     Detect named enteties words in a text and return positions of each phrase.
 
     Example:
-        >>> detect_named_position(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
-        ((1,3), (6,8))
+        >>> wordlist = araby.tokenize(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
+        >>> detect_named_position(wordlist)
+        [(1, 3), (5, 7)]
 
     @param wordlist: wordlist
     @type wordlist: unicode list
-    @return: list of numbers clause positions [(start,end),(start2,end2),]
+    @return: list of named phrase positions [(start,end),(start2,end2),]
     @rtype: list of tuple
     """
     #~ wordlist#=text.split(u' ')
