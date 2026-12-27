@@ -150,11 +150,7 @@ def unshaping_text(text):
     @return: unshaped text
     @rtype: unicode
     """
-    unshaped_text = ""
-    list_line = text.splitlines()
-    for line in list_line:
-        unshaped_text += "\n"+unshaping_line(line)
-    return unshaped_text
+    return "\n".join(unshaping_line(line) for line in text.splitlines())
 
 
 def unshaping_line(line):

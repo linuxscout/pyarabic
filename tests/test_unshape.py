@@ -6,7 +6,7 @@ import unittest
 import unicodedata
 
 import pyarabic.araby as ar
-from pyarabic.unshape import glyphs_to_letters
+from pyarabic.unshape import glyphs_to_letters, unshaping_text
 
 try:
     unichr
@@ -68,6 +68,18 @@ class GlyphsToLettersTestCase(unittest.TestCase):
             result = glyphs_to_letters(char)
             self.assertTrue(all(not (0xFB50 <= ord(c) <= 0xFDFF or 0xFE70 <= ord(c) <= 0xFEFF)
                                 for c in result), hex(code))
+
+
+class UnshapingTestCase(unittest.TestCase):
+    """ unshaping_* take glyphs in visual order, as in text copied from
+    programs that do not support Arabic, and return letters in logical order """
+
+    def test_unshaping_text_lines(self):
+        """ unshaping_text unshapes each line, without adding an empty first line """
+        text = ("\uFEE2\uFEDC\uFEF4\uFEE0\uFECB \uFEE1\uFEFC\uFEB4\uFEDF\uFE8D\n"   # السلام عليكم
+                "\uFE8E\uFE92\uFEA3\uFEAE\uFEE3")                                    # مرحبا
+        self.assertEqual(unshaping_text(text), "السلام عليكم\nمرحبا")
+        self.assertEqual(unshaping_text(""), "")
 
 
 if __name__ == '__main__':
