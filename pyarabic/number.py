@@ -1103,12 +1103,20 @@ def pre_tashkeel_number(wordlist):
         chunk = []
     return vocalized_list
 
+def _strip_waw(word):
+    """
+    Remove a leading conjunction waw, but keep the waw of واحد and واحدة
+    """
+    if word.startswith(araby.WAW) and word not in (u'واحد', u'واحدة'):
+        return word[1:]
+    return word
+
 def number2ordinal(anumber, feminin=False, case=1):
     """
     Convert number to arabic words in ordinal form, for example convert 25 --> الخامس والعشرون
 
       Example:
-        >>> number2text(523)
+        >>> number2ordinal(523)
         الخمسمئة والثالث والعشرون
     @param anumber: input number
     @type anumber: int
@@ -1153,13 +1161,13 @@ def number2ordinal(anumber, feminin=False, case=1):
         for previous, current, next_ in zip(items, items[1:], items[2:]):
             new_tok = ""
             next_value = arbn.get_word_value(next_) if next_ is not END else 0
-            previous_tok = previous[1:] if previous is not START and startswith_waw(previous) else previous
-            previous_value = arbn.get_word_value(previous_tok) if previous is not START else 0
-            tmp_tok = current[1:] if startswith_waw(current) else current
+            previous_value = arbn.get_word_value(_strip_waw(previous)) if previous is not START else 0
+
+            tmp_tok = _strip_waw(current)
             # prepare prefix
             if previous is START:
                 prefix = u"ال"
-            elif startswith_waw(current):
+            elif current != tmp_tok:
                 prefix = "وال"
             else:
                 prefix = ""
