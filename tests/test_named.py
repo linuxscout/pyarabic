@@ -40,5 +40,22 @@ class ProperNounsTestCase(unittest.TestCase):
         self.assertFalse(named.is_proper_noun(u"كتاب"))
 
 
+class ReadLexiconTestCase(unittest.TestCase):
+    """Tests for `propernouns._read_lexicon`."""
+
+    def test_read_lexicon(self):
+        """The label is the last word, the lexeme can have spaces, and
+        comments and lines without a label are skipped"""
+        text = u"\n".join([
+            u"محمد    nom",
+            u"أبا زيد  konia",
+            u"# كتاب  nom",
+            u"",
+            u"وحيد",
+        ])
+        self.assertEqual(propernouns._read_lexicon(text),
+                         {u"محمد": u"nom", u"أبا زيد": u"konia"})
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -13065,13 +13065,17 @@ TEXT2 = u"""
 """
 
 
+def _read_lexicon(text):
+    """Return a {lexeme: label} dict from "lexeme label" lines,
+    where the label is the last word of the line"""
+    lexicon = {}
+    for line in text.split('\n'):
+        if not line.startswith('#'):
+            line = line.rsplit(None, 1)
+            if len(line) >= 2:
+                lexicon[line[0]] = line[1]
+    return lexicon
+
+
 # text+=text2;
-PROPER_NOUNS = {}
-for line in TEXT.split('\n'):
-    if not line.startswith('#'):
-        line = line.rsplit(None, 1)
-        if len(line) >= 2:
-            lexeme = line[0]
-            label = line[1]
-            PROPER_NOUNS[lexeme] = label
-# print ProperNoun;
+PROPER_NOUNS = _read_lexicon(TEXT)
