@@ -4,14 +4,15 @@ import random
 
 from pyarabic import araby
 from pyarabic.number import (
+    number2text,
+    text2number,
     detect_number_phrases_position,
     extract_number_phrases,
     extract_number_context,
     detect_numbers,
     vocalize_number,
-    text2number,
-    number2text,
 )
+
 TEST_CASES = [
     {
         "text": "مليونان وألفان واثنا عشر",

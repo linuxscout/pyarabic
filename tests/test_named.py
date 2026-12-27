@@ -9,6 +9,7 @@ from __future__ import (
 import unittest
 import sys
 sys.path.append('../pyarabic')
+import pyarabic.araby as araby
 import pyarabic.named as named
 import pyarabic.propernouns as propernouns
 
