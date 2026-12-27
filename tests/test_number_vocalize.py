@@ -130,7 +130,7 @@ TestData_GROUPS = {
     ],
 }
 
-@unittest.skip("skip test")
+# @unittest.skip("skip test")
 class TestNumberVocalizeFunctions(unittest.TestCase):
 
     def setUp(self):
@@ -140,20 +140,6 @@ class TestNumberVocalizeFunctions(unittest.TestCase):
         self.converter_male = ArNumbers()
         self.converter_male.enable_vocalization()
         self.test_data = TestData_GROUPS
-
-    def test_vocalize_number(self):
-        for case in self.test_data:
-            if "tashkeel" not in case:
-                continue
-
-            with self.subTest(text=case["text"]):
-                words = araby.tokenize(case["text"])
-
-                voc_words = vocalize_number(words)
-                actual = " ".join(voc_words)
-                expected = case["tashkeel"]
-
-                self.assertEqual(actual, expected)
 
     def compare(self,gender, number, words, message=None, expected_match=True):
 
@@ -176,6 +162,7 @@ class TestNumberVocalizeFunctions(unittest.TestCase):
         samples_groups = TestData_GROUPS
         self.check_set(samples_groups)
 
+    # @unittest.skip("skip test")
     def test_text2number_random(self):
         min_value = 0
         max_value = 10**14
