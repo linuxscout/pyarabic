@@ -1568,8 +1568,11 @@ def tokenize(text="", conditions=[], morphs=[]):
         if type(conditions) is not list: conditions = [conditions]
         if type(morphs) is not list: morphs = [morphs]
 
-        tokens = TOKEN_PATTERN.split(text)
-        tokens = [TOKEN_REPLACE.sub('', tok) for tok in tokens if TOKEN_REPLACE.sub('', tok)]
+        tokens = []
+        for tok in TOKEN_PATTERN.split(text):
+            tok = TOKEN_REPLACE.sub('', tok)
+            if tok:
+                tokens.append(tok)
 
         if conditions:
             tokens = [tok for tok in tokens if all([cond(tok) for cond in conditions])]
