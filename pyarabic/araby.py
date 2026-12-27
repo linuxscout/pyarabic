@@ -1662,7 +1662,7 @@ def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=False):
     else:
         return []
 
-def tokenize_with_location(text: str) -> list:
+def tokenize_with_location(text: str, preserve_special_tokens: bool = False) -> list:
     """
     Tokenize text into words with their positions.
 
@@ -1680,20 +1680,32 @@ def tokenize_with_location(text: str) -> list:
            ]
         
    
+    Example 2 (keep special tokens whole):
+        >>> araby.tokenize_with_location("راسلونا info@example.com",
+        ...                              preserve_special_tokens=True)
+        [{'token': 'راسلونا', 'start': 0, 'end': 7},
+         {'token': 'info@example.com', 'start': 8, 'end': 24}]
+
     @param text: the input text.
     @type text: unicode.
+    @param preserve_special_tokens: keep each special token whole, instead of
+        dropping its punctuation: URLs, ASCII email addresses, @mentions and
+        #hashtags. Default False.
+    @type preserve_special_tokens: bool.
     @return: list of dict of (tokens, starts, ends).
     @rtype: list of dict.
     """    
-    tokens = []
-    for match in TOKEN_PATTERN_SPLIT.finditer(text):
-        tokens.append({
-            "token": text[match.start(): match.end()],
-            "start": match.start(),
-            "end": match.end()
-        })
+    spans = []
+    start = 0
+    if preserve_special_tokens:
+        # the text between special tokens is split into words as before
+        for special in SPECIAL_TOKEN_PATTERN.finditer(text):
+            spans += [m.span() for m in TOKEN_PATTERN_SPLIT.finditer(text, start, special.start())]
+            spans.append(special.span())
+            start = special.end()
+    spans += [m.span() for m in TOKEN_PATTERN_SPLIT.finditer(text, start)]
 
-    return tokens        
+    return [{"token": text[s:e], "start": s, "end": e} for s, e in spans]
 
 def fix_spaces(text):
     """

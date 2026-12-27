@@ -270,5 +270,92 @@ class TokenizeHashtagTestCase(unittest.TestCase):
     def test_long_input_is_fast(self):
         self.assertTrue(is_fast(tokenize, "#" + "1" * 100000))
 
+def locate(text, **options):
+    """tokenize_with_location() with special tokens kept whole"""
+    options.setdefault("preserve_special_tokens", True)
+    return araby.tokenize_with_location(text, **options)
+
+
+def words(tokens):
+    """The tokens of tokenize() without its punctuation tokens"""
+    return [tok for tok in tokens if not araby.TOKEN_PATTERN.fullmatch(tok)]
+
+
+class TokenizeWithLocationTestCase(unittest.TestCase):
+
+    def test_special_tokens_with_location(self):
+        text = "زرت https://example.com وراسلني a.b@x.org"
+        self.assertEqual(locate(text), [
+            {"token": "زرت", "start": 0, "end": 3},
+            {"token": "https://example.com", "start": 4, "end": 23},
+            {"token": "وراسلني", "start": 24, "end": 31},
+            {"token": "a.b@x.org", "start": 32, "end": 41}])
+
+    def test_mixed_text(self):
+        text = "شكرا @ahmad_1، و#وسم في (https://x.com/a). راسلني a.b@x.org!"
+        self.assertEqual([tok["token"] for tok in locate(text)],
+                         ["شكرا", "@ahmad_1", "و", "#وسم", "في", "https://x.com/a",
+                          "راسلني", "a.b@x.org"])
+
+    def test_word_attached_before_url(self):
+        self.assertEqual([tok["token"] for tok in locate("زرتhttps://x.com")],
+                         ["زرت", "https://x.com"])
+
+    def test_preserve_special_tokens_false(self):
+        self.assertEqual([tok["token"] for tok in
+                          locate("زرت https://example.com", preserve_special_tokens=False)],
+                         ["زرت", "https", "example", "com"])
+
+    def test_empty_and_punctuation_only(self):
+        for text, tokens in [("", []), ("...", ["..."]), ("؟!،", ["؟!،"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+                self.assertEqual(locate(text), [])
+
+    def test_adjacent_special_tokens(self):
+        for text, tokens in [("https://a.com https://b.com", ["https://a.com", "https://b.com"]),
+                             ("@a @b #ج #د", ["@a", "@b", "#ج", "#د"]),
+                             ("a@x.com,b@y.com", ["a@x.com", ",", "b@y.com"]),
+                             ("#وسم#آخر", ["#وسم", "#آخر"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+                self.assertEqual([tok["token"] for tok in locate(text)], words(tokens))
+
+    def test_same_words_as_tokenize(self):
+        # tokenize() also keeps punctuation tokens, tokenize_with_location()
+        # drops them; the spans are in order, do not overlap and match the text
+        for text in ["Hello world",
+                     "العربية لغة جميلة.",
+                     "حدثنا ابن أبي عامر، قال: رايت مناما",
+                     "مُحَمَّدٌ رَسُولُ اللَّهِ",
+                     "ا\u0653دم، ا\u0654مل",
+                     "it's don't",
+                     "tab\there\nnew  line",
+                     "زوروا https://example.com/ar",
+                     "زرت https://example.com.",
+                     "https://example.com/Foo_(bar)",
+                     "info@example.com.",
+                     "عليinfo@example.com",
+                     "@ahmad #اللغة",
+                     "شكرا @ahmad_1، و#وسم في (https://x.com/a). راسلني a.b@x.org!",
+                     "زرتhttps://x.com عليinfo@example.com",
+                     "C# a#b &#1234; #1 ##python بال#لغة",
+                     "#قُلْ\u06da @قال\u06d6 https://x.com/قال\u06d6",
+                     "a@x.com,b@y.com",
+                     "...",
+                     ""]:
+            for preserve in (True, False):
+                with self.subTest(text=text, preserve_special_tokens=preserve):
+                    located = locate(text, preserve_special_tokens=preserve)
+                    self.assertEqual(words(tokenize(text, preserve_special_tokens=preserve)),
+                                     [tok["token"] for tok in located])
+                    previous_end = 0
+                    for tok in located:
+                        self.assertLessEqual(previous_end, tok["start"])
+                        self.assertLess(tok["start"], tok["end"])
+                        self.assertLessEqual(tok["end"], len(text))
+                        self.assertEqual(text[tok["start"]:tok["end"]], tok["token"])
+                        previous_end = tok["end"]
+
 if __name__ == "__main__":
     unittest.main()
