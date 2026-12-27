@@ -1,0 +1,126 @@
+"""Special tokens kept whole by tokenize() and tokenize_with_location():
+URLs, ASCII email addresses, @mentions and #hashtags."""
+import re
+import time
+import unittest
+
+import pyarabic.araby as araby
+
+
+def tokenize(text, **options):
+    """tokenize() with special tokens kept whole"""
+    options.setdefault("preserve_special_tokens", True)
+    return araby.tokenize(text, **options)
+
+
+def is_fast(function, text, seconds=5):
+    """True if function(text) takes less than the given seconds"""
+    start = time.perf_counter()
+    function(text)
+    return time.perf_counter() - start < seconds
+
+
+class TokenizeUrlTestCase(unittest.TestCase):
+
+    def test_url_is_one_token(self):
+        for url in ["https://example.com/ar/news?id=5",
+                    "http://example.com",
+                    "www.aljazeera.net",
+                    "https://ar.wikipedia.org/wiki/مصر",
+                    "https://example.com/a?q=مصر&x=1",
+                    "https://x.com/page#top",
+                    "https://example.com/path#",
+                    "https://example.com/path&"]:
+            with self.subTest(url=url):
+                self.assertEqual(tokenize("زرت %s اليوم" % url), ["زرت", url, "اليوم"])
+
+    def test_url_parentheses(self):
+        # kept in pairs, with one level of nesting
+        for url in ["https://en.wikipedia.org/wiki/Foo_(bar)",
+                    "https://example.com/path_(test)",
+                    "https://example.com/a_(b_(c))"]:
+            with self.subTest(url=url):
+                self.assertEqual(tokenize("(%s)" % url), ["(", url, ")"])
+        self.assertEqual(tokenize("https://example.com/a)b("),
+                         ["https://example.com/a", ")", "b", "("])
+
+    def test_url_end_punctuation(self):
+        # trailing punctuation is treated as sentence punctuation
+        for text, tokens in [("زوروا https://example.com.", ["زوروا", "https://example.com", "."]),
+                             ("https://example.com/path?", ["https://example.com/path", "?"]),
+                             ("https://example.com/path!", ["https://example.com/path", "!"]),
+                             ("(انظر https://example.com/a) وكذلك www.aljazeera.net، ثم",
+                              ["(", "انظر", "https://example.com/a", ")", "وكذلك",
+                               "www.aljazeera.net", "،", "ثم"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_url_end_characters(self):
+        # characters that cannot be in a URL end it, even without a space
+        for text, tokens in [("<https://example.com>", ["<", "https://example.com", ">"]),
+                             ("«https://example.com»", ["«", "https://example.com", "»"]),
+                             ("https://example.com،وزرت", ["https://example.com", "،", "وزرت"]),
+                             ("https://example.com؟", ["https://example.com", "؟"]),
+                             ("https://example.com…", ["https://example.com", "…"]),
+                             ("https://example.com),وكذلك", ["https://example.com", "),", "وكذلك"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_url_start(self):
+        # not inside an ASCII word, but an attached Arabic word stays apart
+        for text, tokens in [("abcwww.example.com", ["abcwww", ".", "example", ".", "com"]),
+                             ("abchttps://example.com", ["abchttps", "://", "example", ".", "com"]),
+                             ("a_www.example.com", ["a_www", ".", "example", ".", "com"]),
+                             ("a_https://x.com", ["a_https", "://", "x", ".", "com"]),
+                             ("زرتhttps://x.com", ["زرت", "https://x.com"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_not_a_url(self):
+        for text in ["https://", "www.", "https:// example"]:
+            with self.subTest(text=text):
+                self.assertIsNone(re.search(araby.URL_PATTERN, text))
+
+    def test_no_url_after_at(self):
+        # after an @, a URL would be the domain of an email or the name of a mention
+        for text in ["@https://x.com", "@www.x.com"]:
+            with self.subTest(text=text):
+                self.assertIsNone(re.search(araby.URL_PATTERN, text))
+
+    def test_url_combining_marks(self):
+        # harakat and the superscript alef stay in a URL; a Quranic sign ends it,
+        # as it ends a word
+        self.assertEqual(tokenize("https://x.com/الصَّلوٰة"), ["https://x.com/الصَّلوٰة"])
+        self.assertEqual(tokenize("https://x.com/قال\u06d6"), ["https://x.com/قال", "\u06d6"])
+        self.assertEqual(tokenize("قال\u06d6"), ["قال", "\u06d6"])
+
+    def test_url_ambiguity(self):
+        # URLs may contain Arabic letters, so an Arabic word attached after a URL
+        # is taken into it
+        self.assertEqual(tokenize("https://example.comوزرت"), ["https://example.comوزرت"])
+
+    def test_url_regex_limit_nesting_depth(self):
+        # a limit of the regex, not a design choice: one level of nesting only
+        self.assertEqual(tokenize("https://example.com/a_(b_(c_(d)))"),
+                         ["https://example.com/a_", "(", "b_", "(", "c_", "(", "d", ")))"])
+
+    def test_preserve_special_tokens_false(self):
+        self.assertEqual(araby.tokenize("زرت https://example.com/ar.", preserve_special_tokens=False),
+                         ["زرت", "https", "://", "example", ".", "com", "/", "ar", "."])
+
+    def test_conditions_and_morphs(self):
+        # the URL reaches the conditions as one token
+        self.assertEqual(tokenize("زُرْتُ https://example.com اليومَ",
+                                  conditions=lambda tok: not tok.startswith("http"),
+                                  morphs=araby.strip_tashkeel),
+                         ["زرت", "اليوم"])
+
+    def test_long_input_is_fast(self):
+        for text in ["https://" + "." * 100000,
+                     "https://a" + "(" * 100000,
+                     "https://a" + "(a" * 50000]:
+            with self.subTest(text=text[:12]):
+                self.assertTrue(is_fast(tokenize, text))
+
+if __name__ == "__main__":
+    unittest.main()
