@@ -57,6 +57,16 @@ class NamedDetectionTestCase(unittest.TestCase):
         self.assertEqual(named.detect_named_position(wordlist),
                          [(1, 3), (5, 7)])
 
+    def test_extract_standalone_proper_noun(self):
+        """A proper noun from the list is found without بن or أبو"""
+        self.assertEqual(named.extract_named(u"ذهب محمد إلى السوق"),
+                         [u"محمد"])
+
+    def test_extract_standalone_names(self):
+        """A standalone name and a name followed by a nisba"""
+        self.assertEqual(named.extract_named(u"حدثنا تميم عن الحسن البصري"),
+                         [u"تميم", u"الحسن البصري"])
+
 
 if __name__ == '__main__':
     unittest.main()
