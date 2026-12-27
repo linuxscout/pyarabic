@@ -264,6 +264,10 @@ class ArabyTestCase(unittest.TestCase):
         # more than 32 boundaries, the tail used to come back as one unsplit blob
         long_text = u" ".join([u"جملة رقم."] * 40)
         self.assertEqual(len(ar.sentence_tokenize(long_text)), 40)
+        # every punctuation mark before the space stays in its sentence
+        text2 = u"انتظر... ثم عاد.\n\nوصل"
+        sentences2 = [u"انتظر...", u"ثم عاد.", u"وصل"]
+        self.assertEqual(ar.sentence_tokenize(text2), sentences2)
 
 if __name__ == '__main__':
     unittest.main()
