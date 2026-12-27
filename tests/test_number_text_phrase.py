@@ -9,6 +9,7 @@ from pyarabic.number import (
     detect_numbers,
     vocalize_number,
     text2number,
+    number2text,
 )
 TEST_CASES = [
     {
@@ -197,6 +198,13 @@ class TestNumberFunctions(unittest.TestCase):
             with self.subTest(text=case["text"]):
                 actual = extract_number_context(case["text"])
                 expected = case["context"]
+                self.assertEqual(actual, expected)
+
+    def test_text2number_set(self):
+        for n in range(100000):
+            with self.subTest(text=n):
+                expected = n
+                actual = text2number(number2text(n))
                 self.assertEqual(actual, expected)
 if __name__ == "__main__":
     unittest.main()
