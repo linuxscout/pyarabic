@@ -178,5 +178,33 @@ class TokenizeEmailTestCase(unittest.TestCase):
             with self.subTest(text=text[:12]):
                 self.assertTrue(is_fast(tokenize, text))
 
+class TokenizeMentionTestCase(unittest.TestCase):
+
+    def test_mention_is_one_token(self):
+        self.assertEqual(tokenize("شكرا @ahmad_1، على المساعدة"),
+                         ["شكرا", "@ahmad_1", "،", "على", "المساعدة"])
+        self.assertEqual(tokenize("تابعني @username."), ["تابعني", "@username", "."])
+
+    def test_mention_with_harakat(self):
+        self.assertEqual(tokenize("شكرا @مُحَمَّد"), ["شكرا", "@مُحَمَّد"])
+
+    def test_mention_after_arabic_letter(self):
+        self.assertEqual(tokenize("و@sara"), ["و", "@sara"])
+
+    def test_not_a_mention(self):
+        self.assertEqual(tokenize("ali@mail"), ["ali", "@", "mail"])
+
+    def test_mention_combining_marks(self):
+        # a Quranic sign ends a mention, as it ends a word; alef wasla is a letter
+        self.assertEqual(tokenize("@قال\u06d6"), ["@قال", "\u06d6"])
+        self.assertEqual(tokenize("@وَٱللَّهُ"), ["@وَٱللَّهُ"])
+
+    def test_mention_known_limit(self):
+        # "علي@x.com" is not an ASCII email address, so "@x" is taken as a mention
+        self.assertEqual(tokenize("علي@x.com"), ["علي", "@x", ".", "com"])
+
+    def test_long_input_is_fast(self):
+        self.assertTrue(is_fast(tokenize, "@" + "\u064f" * 100000))
+
 if __name__ == "__main__":
     unittest.main()
