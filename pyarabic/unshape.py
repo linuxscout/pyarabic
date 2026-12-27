@@ -11,6 +11,7 @@ Allow to convert standard text to forms in programs which doesn't support arabic
 @version: 0.3
 """
 from __future__ import unicode_literals    # at top of module
+import unicodedata
 UNSHAPING_TABLE = {
     u'\uFEA1':u'\u062D',
     u'\uFEA3':u'\u062D',
@@ -131,8 +132,12 @@ UNSHAPING_TABLE = {
     u'\uFEAF':u'\u0632',
     u'\uFEB0':u'\u0632',
     u'\uFEF5':u'\u0644\u0622',#LAM_ALEF_MADDA_ABOVE
+    u'\uFEF6':u'\u0644\u0622',#LAM_ALEF_MADDA_ABOVE final form
     u'\uFEF7':u'\u0644\u0623',#LAM_ALEF_HAMZA_ABOVE
+    u'\uFEF8':u'\u0644\u0623',#LAM_ALEF_HAMZA_ABOVE final form
     u'\uFEF9':u'\u0644\u0625',#LAM_ALEF_HAMZA_BELOW
+    u'\uFEFA':u'\u0644\u0625',#LAM_ALEF_HAMZA_BELOW final form
+    u'\uFEFB':u'\u0644\u0627',# LAM ALEF isolated form
     u'\uFEFC':u'\u0644\u0627',# LAM ALEF
 
 }
@@ -140,20 +145,16 @@ def unshaping_text(text):
     """ Unshape a text
 
     Example:
-        >>> TEXTS = u'لو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
-        >>> print unshaping_text(TEXTS).encode('utf8')
-        باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+        >>> TEXTS = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
+        >>> print(unshaping_text(TEXTS))
+        باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
     @param text: input text
     @type text: unicode
     @return: unshaped text
     @rtype: unicode
     """
-    unshaped_text = ""
-    list_line = text.splitlines()
-    for line in list_line:
-        unshaped_text += "\n"+unshaping_line(line)
-    return unshaped_text
+    return "\n".join(unshaping_line(line) for line in text.splitlines())
 
 
 def unshaping_line(line):
@@ -161,8 +162,8 @@ def unshaping_line(line):
 
     Example:
         >>> line = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
-        >>> print unshaping_line(line).encode('utf8')
-        باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+        >>> print(unshaping_line(line))
+        باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
     @param line: input line
     @type line: unicode
@@ -183,9 +184,13 @@ def unshaping_line(line):
 def unshaping_word(word):
     """ Unshape a word
 
+    Glyphs that are not in UNSHAPING_TABLE, such as the ligature
+    U+FDF2 (Allah), are replaced with their standard letters, as in
+    glyphs_to_letters().
+
     Example:
         >>> word = u'العربية'
-        >>> print unshaping_word(word).encode('utf8')
+        >>> print(unshaping_word(word))
         ةيبرعلا
 
     @param word: input word
@@ -197,9 +202,62 @@ def unshaping_word(word):
     for char in word:
         if char in UNSHAPING_TABLE.keys():
             unshaped_word = UNSHAPING_TABLE[char] + unshaped_word
+        elif _is_presentation_form(char):
+            # glyphs missing from the table, such as the ligature U+FDF2 (Allah)
+            unshaped_word = _glyph_to_letters(char) + unshaped_word
         else:
             unshaped_word = char + unshaped_word
     return unshaped_word
+
+
+# Arabic Presentation Forms-A (U+FB50-U+FDFF) and -B (U+FE70-U+FEFF)
+def _is_presentation_form(char):
+    code = ord(char)
+    return 0xFB50 <= code <= 0xFDFF or 0xFE70 <= code <= 0xFEFF
+
+
+def glyphs_to_letters(text):
+    """ Convert Arabic presentation forms (glyphs) into standard letters.
+
+    Text copied from PDF files often contains contextual glyphs
+    (initial, medial, final and isolated forms, and ligatures such as
+    lam-alef) instead of ordinary letters, so functions like
+    is_arabicword() reject it. This function replaces each glyph with
+    its standard letters and keeps the order of the text: unlike
+    unshaping_word(), it does not reverse the text and it covers
+    every glyph in both presentation forms blocks that has a Unicode
+    compatibility mapping (glyphs without one, such as U+FDFD or the
+    ornate parentheses U+FD3E/FD3F, are kept as they are). A word
+    ligature such as U+FDFA expands into several words.
+
+    Only characters inside the Arabic presentation forms blocks are
+    changed; Latin ligatures (such as U+FB01) and all other text are
+    left as they are. Isolated forms of harakat (such as U+FE76 FATHA
+    ISOLATED FORM) become the plain mark, without the space that
+    Unicode compatibility mapping puts before it.
+
+    Example:
+        >>> print(glyphs_to_letters(u'\ufee3\ufeb4\ufe8e\ufee3\ufecc\ufeec\ufee2'))
+        مسامعهم
+
+    @param text: input text
+    @type text: unicode
+    @return: text with standard Arabic letters
+    @rtype: unicode
+    """
+    return u''.join(
+        _glyph_to_letters(char) if _is_presentation_form(char) else char
+        for char in text)
+
+
+def _glyph_to_letters(char):
+    letters = unicodedata.normalize('NFKC', char)
+    # Isolated forms of harakat and shadda normalize to a space followed
+    # by the mark (e.g. U+FE76 -> U+0020 U+064E); drop the space so the
+    # mark stays on the letter before it instead of splitting the word.
+    if letters[:1] == u' ' and all(unicodedata.combining(c) for c in letters[1:]):
+        letters = letters[1:]
+    return letters
 
 
 if __name__ == '__main__':

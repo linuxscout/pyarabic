@@ -58,6 +58,39 @@ Strip diacritics from a text, include harakats and small lettres The striped mar
 >>> strip_diacritics(text)
 الرحمن
 ```
+
+* حذف علامات المصحف مثل علامات الوقف والحروف الصغيرة مع الإبقاء على الحركات
+
+Strip Quranic marks, and convert Uthmani spelling marks (Alef Wasla, Madda) into standard spelling. Harakat are kept.
+
+```python
+>>> from pyarabic.araby import strip_quranic_marks
+>>> text = u"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا"
+>>> strip_quranic_marks(text)
+فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا
+```
+
+* حذف الزخرفة المضافة إلى الحروف كما في الأسماء المزخرفة
+
+Strip decoration added to Arabic letters (Heh Goal used as a fake tatweel, combining marks, harakat, tatweel).
+
+```python
+>>> from pyarabic.araby import strip_decoration
+>>> text = u"الہلہغہة ال͠ع͠رب͠ي͠ة"
+>>> strip_decoration(text)
+اللغة العربية
+```
+
+* حذف الرموز التعبيرية (إيموجي)
+
+Strip emoji, including emoji with a skin tone, joined sequences, flags and keycaps. Text symbols such as © and arrows are removed only when shown as emoji.
+
+```python
+>>> from pyarabic.araby import strip_emoji
+>>> text = u"عائلة 👨‍👩‍👧‍👦 ومهندس 👩🏽‍💻"
+>>> strip_emoji(text)
+عائلة ومهندس
+```
  * اختزال التشكيل 
 Reduce the Tashkeel, by deleting evident cases.
 
@@ -178,7 +211,7 @@ ARABIC LETTER LAM, ARABIC FATHA, ARABIC LETTER ALEF, ARABIC LETTER HAH, ARABIC L
 التماثل في الحركات بين كلمتين يون صحيحا 
 إذا كان للكلمتين نفس الحروف، ونفس الحركات، ولو كانت الحركات ناقصة 
 
-if the two words has the same letters and the same harakats, this fuction return True. The two words can be full vocalized, or partial vocalized
+if the two words has the same letters and the same harakats, this function returns True. The two words can be full vocalized, or partial vocalized
 
 ```python
 >>> from pyarabic import araby
@@ -204,7 +237,7 @@ True
  * تتماثل كلمتان في الشدة إذ كانت لهما نفس المكان، والحركات أيضا
 وقد يكون التشكيل غير كامل
 
-If the two words has the same letters and the same harakats, this fuction return True. The first word is partially vocalized, the second is fully if the partially contians a shadda, it must be at the same place in the fully
+If the two words has the same letters and the same harakats, this function returns True. The first word is partially vocalized, the second is fully if the partially contains a shadda, it must be at the same place in the fully
 
 ```python
 >>> from pyarabic import araby
@@ -501,9 +534,9 @@ Unshape a text
 
 ```python 
 >>> from pyarabic.unshape import unshaping_text
->>> TEXTS = u'لو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
->>> print(unshaping_text(TEXTS).encode('utf8'))
-باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+>>> TEXTS = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
+>>> print(unshaping_text(TEXTS))
+باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
 ```
 * قلب سطر
@@ -513,8 +546,8 @@ Unshape a line
 ```python
 >>> from pyarabic.unshape import unshaping_line
 >>> line = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
->>> print(unshaping_line(line).encode('utf8'))
-باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+>>> print(unshaping_line(line))
+باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
 ```
 * قلب كلمة
@@ -523,8 +556,17 @@ Unshape a word
 ```python
 >>> from pyarabic.unshape import unshaping_word
 >>> word = u'العربية'
->>> print(unshaping_word(word).encode('utf8'))
+>>> print(unshaping_word(word))
 ةيبرعلا
+```
+* تحويل أشكال العرض (الحروف المنسوخة من PDF) إلى حروف عادية
+
+Convert glyphs (presentation forms, e.g. text copied from PDF files) into standard letters, keeping the text order
+```python
+>>> from pyarabic.unshape import glyphs_to_letters
+>>> word = u'\ufee3\ufeb4\ufe8e\ufee3\ufecc\ufeec\ufee2'
+>>> print(glyphs_to_letters(word))
+مسامعهم
 ```
 
 

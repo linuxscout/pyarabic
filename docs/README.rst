@@ -112,7 +112,7 @@ Usage
 Package Documentation
 ~~~~~~~~~~~~~~~~~~~~~
 
-https://pythonhosted.org/PyArabic/
+https://pyarabic.readthedocs.io
 
 Files
 ^^^^^

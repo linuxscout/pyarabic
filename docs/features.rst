@@ -73,6 +73,43 @@ striped marks are :
     >>> strip_diacritics(text)
     الرحمن
 
+-  حذف علامات المصحف مثل علامات الوقف والحروف الصغيرة مع الإبقاء على الحركات
+
+Strip Quranic marks, and convert Uthmani spelling marks (Alef Wasla,
+Madda) into standard spelling. Harakat are kept.
+
+.. code:: python
+
+    >>> from pyarabic.araby import strip_quranic_marks
+    >>> text = u"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا"
+    >>> strip_quranic_marks(text)
+    فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا
+
+-  حذف الزخرفة المضافة إلى الحروف كما في الأسماء المزخرفة
+
+Strip decoration added to Arabic letters (Heh Goal used as a fake
+tatweel, combining marks, harakat, tatweel).
+
+.. code:: python
+
+    >>> from pyarabic.araby import strip_decoration
+    >>> text = u"الہلہغہة ال͠ع͠رب͠ي͠ة"
+    >>> strip_decoration(text)
+    اللغة العربية
+
+-  حذف الرموز التعبيرية (إيموجي)
+
+Strip emoji, including emoji with a skin tone, joined sequences, flags
+and keycaps. Text symbols such as © and arrows are removed only when
+shown as emoji.
+
+.. code:: python
+
+    >>> from pyarabic.araby import strip_emoji
+    >>> text = u"عائلة 👨‍👩‍👧‍👦 ومهندس 👩🏽‍💻"
+    >>> strip_emoji(text)
+    عائلة ومهندس
+
 -  اختزال التشكيل Reduce the Tashkeel, by deleting evident cases.
 
 .. code:: python
@@ -427,8 +464,7 @@ number.py
 .. code:: python
 
     >>> import pyarabic.number
-    >>> an = pyarabic.number.ArNumbers()
-    >>> an.int2str('125')
+    >>> pyarabic.number.number2text('125')
     مئة و خمسة وعشرون
 
 -  تحويل عدد إلى كلمات ترتيبية Convert number to ordinal words
@@ -513,16 +549,6 @@ Detect number words in a text and return a taglist as BIO.
     >>> detect_numbers(wordlist)
     ['DO', 'DB', 'DI', 'DI', 'DO', 'DO', 'DB', 'DI', 'DO']
 
--  استخلاص العبارات العددية وإرجاع الجمل
-
-Detect number words in a text, return strings.
-
-.. code:: python
-
-    >>> from pyarabic.number import detect_number_words
-    >>> detect_number_words(u"وجدت خمسمئة وثلاثة وعشرين دينارا")
-    خمسمئة وثلاثة وعشرين
-
 -  تشكيل أولي للعبارات العددية
 
 Vocalized a number clauses in a text.
@@ -576,9 +602,9 @@ Unshape a text
 .. code:: python
 
     >>> from pyarabic.unshape import unshaping_text
-    >>> TEXTS = u'لو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
-    >>> print(unshaping_text(TEXTS).encode('utf8'))
-    باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+    >>> TEXTS = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
+    >>> print(unshaping_text(TEXTS))
+    باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
 -  قلب سطر
 
@@ -588,8 +614,8 @@ Unshape a line
 
     >>> from pyarabic.unshape import unshaping_line
     >>> line = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
-    >>> print(unshaping_line(line).encode('utf8'))
-    باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+    >>> print(unshaping_line(line))
+    باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
 -  قلب كلمة
 
@@ -599,8 +625,20 @@ Unshape a word
 
     >>> from pyarabic.unshape import unshaping_word
     >>> word = u'العربية'
-    >>> print(unshaping_word(word).encode('utf8'))
+    >>> print(unshaping_word(word))
     ةيبرعلا
+
+-  تحويل أشكال العرض (الحروف المنسوخة من PDF) إلى حروف عادية
+
+Convert glyphs (presentation forms, e.g. text copied from PDF files)
+into standard letters, keeping the text order
+
+.. code:: python
+
+    >>> from pyarabic.unshape import glyphs_to_letters
+    >>> word = u'\ufee3\ufeb4\ufe8e\ufee3\ufecc\ufeec\ufee2'
+    >>> print(glyphs_to_letters(word))
+    مسامعهم
 
 وظائف نقل حرفي
 ^^^^^^^^^^^^^^

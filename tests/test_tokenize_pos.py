@@ -1,49 +1,24 @@
 import re
 import unittest
 import pyarabic.araby as araby 
-
-# ~ TOKEN_PATTERN_SPLIT = re.compile(u"([\w\u064b-\u0652']+)", re.UNICODE)
-
-
-# ~ def tokenize_with_location(text: str) -> list:
-    # ~ """
-    # ~ Tokenize text into words with their positions.
-
-    # ~ Example:
-        # ~ >>> text = "حدثنا ابن أبي عامر، قال: رايت مناما"
-        # ~ >>> tokens = araby.tokenize_with_position(text)
-        # ~ >>> print u"\\n".join(tokens)
-         # ~ [{'token': 'حدثنا', 'start': 0,  'end': 5},
-          # ~ {'token': 'ابن',   'start': 6,  'end': 9}, 
-          # ~ {'token': 'أبي',   'start': 10, 'end': 13}, 
-          # ~ {'token': 'عامر',  'start': 14, 'end': 18}, 
-          # ~ {'token': 'قال',   'start': 20, 'end': 23}, 
-          # ~ {'token': 'رايت',  'start': 25, 'end': 29},
-           # ~ {'token': 'مناما','start': 30, 'end': 35}
-           # ~ ]
-        
-   
-    # ~ @param text: the input text.
-    # ~ @type text: unicode.
-    # ~ @return: list of dict of (tokens, starts, ends).
-    # ~ @rtype: list of dict.
-    # ~ """    
-    # ~ tokens = []
-    # ~ for match in TOKEN_PATTERN_SPLIT.finditer(text):
-        # ~ tokens.append({
-            # ~ "token": text[match.start(): match.end()],
-            # ~ "start": match.start(),
-            # ~ "end": match.end()
-        # ~ })
-
-    # ~ return tokens
-
-
 class TestStringMethods(unittest.TestCase):
 
     def test_empty_word(self):
         text = ""
         self.assertEqual(araby.tokenize_with_location(text), [])
+
+    def test_tokenize_decomposed_letters(self):
+        # NFD forms of آدم، أمل إيناس
+        text = "ا\u0653دم، ا\u0654مل ا\u0655يناس"
+        self.assertEqual(araby.tokenize(text), ["ا\u0653دم", "،", "ا\u0654مل", "ا\u0655يناس"])
+
+    def test_decomposed_letters_keep_original_offsets(self):
+        text = "ا\u0653دم، ا\u0654مل ا\u0655يناس"
+        self.assertEqual(araby.tokenize_with_location(text), [
+            {"token": "ا\u0653دم", "start": 0, "end": 4},
+            {"token": "ا\u0654مل", "start": 6, "end": 10},
+            {"token": "ا\u0655يناس", "start": 11, "end": 17},
+        ])
 
     def test_with_one_word(self):
         text = "قال"
@@ -175,8 +150,6 @@ class TestStringMethods(unittest.TestCase):
         text = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
 
         result_tokenize_text = araby.tokenize(text)
-        print(result_tokenize_text)
-        print(" ".join(result_tokenize_text[1:]))
 
         self.assertEqual(len(result_tokenize_text),4)
 
