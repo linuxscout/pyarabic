@@ -40,7 +40,7 @@ except ImportError:
     from . import arabrepr
     from . import numberhelper
 # WAW_JOINER = u' و '
-WAW_JOINER = u' و'
+WAW_JOINER = u' '+araby.WAW
 GENDER_ML = 1
 GENDER_FM = 2
 CASE_RF3 = 1
@@ -375,6 +375,11 @@ class ArNumbers(object):
         else:
             string = self._get_zero_word()
             # string = u'صفر'
+        if not self.vocalized:
+            return araby.strip_tashkeel(string)
+        else:
+            # adjust all waw harakat
+            string = string.replace(WAW_JOINER, WAW_JOINER+araby.FATHA)
         return string
 
     def _get_zero_word(self):
@@ -433,15 +438,18 @@ class ArNumbers(object):
                 items.append( "<REPEAT>")
             else:
                 items.append(self._get_numerical_word(tmp_number, tags))
-        elif complement and  tmp_number ==   2:
+        elif complement and  tmp_number == 2:
             items.append( "<REPEAT>")
 
         elif tmp_number == 2:
             # same gender
             items.append(self._get_numerical_word(tmp_number, tags))
-        elif 3<=tmp_number <= 10:
+        elif 3<= tmp_number <= 10:
             # reverse gender
             tags["gender"] = self.reverse(gender)
+            # choose a variant of vocalization 3achra or 3achAra
+            if tmp_number == 10:
+                tags["variant"] = 1 if gender == GENDER_ML else 0
             items.append(self._get_numerical_word(tmp_number, tags))
 
         elif 11<=tmp_number <= 19:
@@ -459,7 +467,10 @@ class ArNumbers(object):
                 tags_unit["gender"] = self.reverse(gender)
 
             nw_unit = self._get_numerical_word(unit, tags_unit)
-            tags_10 = {"gender": gender, "inflection": CASE_NSB, "attached": True}
+            tags_10 = {"gender": gender, "inflection": CASE_NSB,
+                       "attached": True,
+                       # choose a variant of vocalization
+                       "variant":1 if gender==GENDER_FM else 0}
             nw_ten = self._get_numerical_word(ten, tags_10)
             items.append(nw_unit+ " "+nw_ten)
 

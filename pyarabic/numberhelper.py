@@ -17,7 +17,7 @@ class ArNumbersHelper:
             # 0: {"vocalized": "صِفْر", "unvocalized": "صفر"},
             1: {"vocalized": "وَاحِد", "unvocalized": "واحد"},
             2: {"vocalized": "اِثْن", "unvocalized": "اثن"},
-            3: {"vocalized": "ثَلاث", "unvocalized": "ثلاث"},
+            3: {"vocalized": "ثَلَاث", "unvocalized": "ثلاث"},
             4: {"vocalized": "أَرْبَع", "unvocalized": "أربع"},
             5: {"vocalized": "خَمْس", "unvocalized": "خمس"},
             6: {"vocalized": "سِتّ", "unvocalized": "ست"},
@@ -135,11 +135,12 @@ class ArNumbersHelper:
         gender = tags.get("gender",1)
         inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
         attached = tags.get("attached", False)
+        variant = tags.get("variant", 0)
         stems = {
             0: {"vocalized": "", "unvocalized": ""},
-            10: {"vocalized": "عَشر", "unvocalized": "عشر"},
+            10: {"vocalized": "عَشَر", "unvocalized": "عشر"},
             20: {"vocalized": "عِشْر", "unvocalized": "عشر"},
-            30: {"vocalized": "ثَلاث", "unvocalized": "ثلاث"},
+            30: {"vocalized": "ثَلَاث", "unvocalized": "ثلاث"},
             40: {"vocalized": "أَرْبَع", "unvocalized": "أربع"},
             50: {"vocalized": "خَمْس", "unvocalized": "خمس"},
             60: {"vocalized": "سِتّ", "unvocalized": "ست"},
@@ -147,14 +148,20 @@ class ArNumbersHelper:
             80: {"vocalized": "ثَمَان", "unvocalized": "ثمان"},
             90: {"vocalized": "تِسْع", "unvocalized": "تسع"},
         }
+        stems_variant = {
+            0: {"vocalized": "", "unvocalized": ""},
+            10: {"vocalized":  "عَشْر", "unvocalized": "عشر"},
+         }
         word = stems.get(number, {}).get("vocalized", "")
+        if variant == 1:
+            word = stems_variant.get(number, {}).get("vocalized", "")
         if not word:
             return word
         # feminin
         if gender == nbconst.GenderTag.FEMININE:
             # The 10 only take feminine mark
             if number == 10:
-                word += araby.FATHA + araby.TEH_MARBUTA
+                word = "عَشْرَة"
 
         if inflection == nbconst.InflectionTag.MARFOU3:
             if number == 10:
@@ -191,9 +198,9 @@ class ArNumbersHelper:
         attached = tags.get("attached", False)
         stems = {
             0: {"vocalized": "", "unvocalized": ""},
-            100: {"vocalized": "مِئِة", "unvocalized": "مئة"},
+            100: {"vocalized": "مِئَة", "unvocalized": "مئة"},
             200: {"vocalized": "مِئَتَ", "unvocalized": "مئت"},
-            300: {"vocalized": "ثَلاث", "unvocalized": "ثلاث"},
+            300: {"vocalized": "ثَلَاث", "unvocalized": "ثلاث"},
             400: {"vocalized": "أَرْبَع", "unvocalized": "أربع"},
             500: {"vocalized": "خَمْس", "unvocalized": "خمس"},
             600: {"vocalized": "سِتّ", "unvocalized": "ست"},
@@ -205,7 +212,7 @@ class ArNumbersHelper:
         if not word:
             return word
         # feminin no effect
-        hundred = "مِئِة"
+        hundred = "مِئَة"
         if inflection == nbconst.InflectionTag.MARFOU3:
             if number == 100:
                 suffix = araby.DAMMA if attached else araby.DAMMATAN
@@ -250,7 +257,7 @@ class ArNumbersHelper:
         stems = {
             0: {"vocalized": "", "unvocalized": ""},
             1000: {"vocalized": "أَلْف", "unvocalized": "ألف", "plural": "آلاف"},
-            1000000: {"vocalized": "مِلْيُونَ", "unvocalized": "مليون", "plural": "مَلايِينَ"},
+            1000000: {"vocalized": "مِلْيُون", "unvocalized": "مليون", "plural": "مَلايِينَ"},
             1000000000: {"vocalized": "مِلْيَار", "unvocalized": "مليار", "plural": "مِلْيَارَات"},
             1000000000000: {"vocalized": "تِرِيلْيُون", "unvocalized": "تريليون", "plural": "تِرِيلْيُونَات"},
         }

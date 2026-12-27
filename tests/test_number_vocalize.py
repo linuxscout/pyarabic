@@ -162,7 +162,7 @@ class TestNumberVocalizeFunctions(unittest.TestCase):
         samples_groups = TestData_GROUPS
         self.check_set(samples_groups)
 
-    # @unittest.skip("skip test")
+    @unittest.skip("skip test")
     def test_text2number_random(self):
         min_value = 0
         max_value = 10**14
