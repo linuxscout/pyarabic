@@ -781,7 +781,7 @@ def secondlast_char(word):
 #####################################
 def strip_harakat(text):
     """Strip Harakat from arabic word except Shadda.
-    The striped marks are :
+    The stripped marks are :
         - FATHA, DAMMA, KASRA
         - SUKUN
         - FATHATAN, DAMMATAN, KASRATAN,
@@ -793,7 +793,7 @@ def strip_harakat(text):
 
     @param text: arabic text.
     @type text: unicode.
-    @return: return a striped text.
+    @return: return a stripped text.
     @rtype: unicode.
     """
     # if text:
@@ -809,7 +809,7 @@ def strip_harakat(text):
 
 def strip_lastharaka(text):
     """Strip the last Haraka from arabic word except Shadda.
-    The striped marks are :
+    The stripped marks are :
         - FATHA, DAMMA, KASRA
         - SUKUN
         - FATHATAN, DAMMATAN, KASRATAN
@@ -821,7 +821,7 @@ def strip_lastharaka(text):
 
     @param text: arabic text.
     @type text: unicode.
-    @return: return a striped text.
+    @return: return a stripped text.
     @rtype: unicode.
     """
     if text:
@@ -832,7 +832,7 @@ def strip_lastharaka(text):
 
 def strip_tashkeel(text):
     """Strip vowels from a text, include Shadda.
-    The striped marks are :
+    The stripped marks are :
         - FATHA, DAMMA, KASRA
         - SUKUN
         - SHADDA
@@ -845,7 +845,7 @@ def strip_tashkeel(text):
 
     @param text: arabic text.
     @type text: unicode.
-    @return: return a striped text.
+    @return: return a stripped text.
     @rtype: unicode.
     """
     if not text:
@@ -857,7 +857,7 @@ def strip_tashkeel(text):
 
 def strip_small(text):
     """Strip small_letters from a text
-    The striped marks are :
+    The stripped marks are :
         - Small Alef الألف الخنجرية, .
         -Small WAW
         -Small Yeh
@@ -868,7 +868,7 @@ def strip_small(text):
 
     @param text: arabic text.
     @type text: unicode.
-    @return: return a striped text.
+    @return: return a stripped text.
     @rtype: unicode.
     """
     if not text:
@@ -889,7 +889,7 @@ def strip_tatweel(text):
 
     @param text: arabic text.
     @type text: unicode.
-    @return: return a striped text.
+    @return: return a stripped text.
     @rtype: unicode.
 
     """
@@ -907,14 +907,14 @@ def strip_shadda(text):
 
     @param text: arabic text.
     @type text: unicode.
-    @return: return a striped text.
+    @return: return a stripped text.
     @rtype: unicode.
     """
     return text.replace(SHADDA, '')
 
 def strip_diacritics(text):
     """Strip arabic diacritics from a text
-    The striped marks are :
+    The stripped marks are :
         - Small Alef الألف الخنجرية, .
         - Harakat + Shadda
         - Quranic marks
@@ -926,7 +926,7 @@ def strip_diacritics(text):
 
     @param text: arabic text.
     @type text: unicode.
-    @return: return a striped text.
+    @return: return a stripped text.
     @rtype: unicode.
     """
     if not text:
@@ -1557,7 +1557,7 @@ def tokenize(text="", conditions=[], morphs=[]):
     @type text: unicode.
     @param conditions: a list of conditions to be applied on tokens, like avoiding non arabic letters.
     @type conditions: one or list of conditions .
-    @param morphs: a list of morphological change functions to be applied on tokens, like striping tashkeel or normalizing tokens.
+    @param morphs: a list of morphological change functions to be applied on tokens, like stripping tashkeel or normalizing tokens.
     @type morphs: one or list of morphological functions .
     @return: list of words.
     @rtype: list.
