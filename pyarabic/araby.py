@@ -296,11 +296,28 @@ _URL_PARENS = r"\((?:" + _URL_CHAR + r"|\(" + _URL_CHAR + r"*\))*\)"
 URL_PATTERN = (r"(?<![A-Za-z0-9_@])(?:https?://|www\.)"
                r"(?:" + _URL_CHAR + "|" + _URL_PARENS + ")*"
                r"(?:" + _URL_END + "|" + _URL_PARENS + ")")
+# An ASCII email address. The part before the @ is at most 64 characters,
+# made of non-empty parts separated by single dots. Its first character is an
+# ASCII letter, a digit or one of _ % + -; the next ones may also be one of
+# ! # $ & ' * / = ? ^ ` { | } ~ (o'brien, a/b=c), so a quote before an
+# address stays apart. Domain labels are at most 63 characters and do not
+# start or end with a hyphen. An address does not start right after an ASCII
+# letter, a digit or one of . _ % + - so the tail of first..last@example.com
+# is not taken. An Arabic word attached before or after it is split off as its
+# own token (عليinfo@example.com, user@example.comكلمة).
+# This recognizes addresses, it is not a full validator: the 253-character
+# limit of a domain is not checked.
+_EMAIL_CHAR = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]"
+_DOMAIN_LABEL = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+EMAIL_PATTERN = (r"(?<![A-Za-z0-9._%+-])(?=[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]{1,64}@)"
+                 r"[A-Za-z0-9_%+-]" + _EMAIL_CHAR + r"*(?:\." + _EMAIL_CHAR + r"+)*@"
+                 + _DOMAIN_LABEL + r"(?:\." + _DOMAIN_LABEL + r")+(?![A-Za-z0-9-])")
 # One group around all the patterns: split() returns every group, and
 # tokenize() relies on a single one. At the same position, the first pattern
 # in the list wins.
 SPECIAL_TOKEN_PATTERN = re.compile("(%s)" % "|".join([
     URL_PATTERN,
+    EMAIL_PATTERN,
 ]))
 
 # Arabic string
@@ -1583,6 +1600,8 @@ def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=False):
     sentence punctuation):
         >>> tokenize("زوروا https://example.com/ar.", preserve_special_tokens=True)
         ['زوروا', 'https://example.com/ar', '.']
+        >>> tokenize("راسلونا info@example.com", preserve_special_tokens=True)
+        ['راسلونا', 'info@example.com']
 
     @param text: the input text.
     @type text: unicode.
@@ -1591,7 +1610,8 @@ def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=False):
     @param morphs: a list of morphological change functions to be applied on tokens, like striping tashkeel or normalizing tokens.
     @type morphs: one or list of morphological functions .
     @param preserve_special_tokens: keep each special token whole, instead of
-        splitting it at its punctuation: URLs. Default False.
+        splitting it at its punctuation: URLs and ASCII email addresses. Default
+        False.
     @type preserve_special_tokens: bool.
     @return: list of words.
     @rtype: list.

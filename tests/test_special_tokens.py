@@ -122,5 +122,61 @@ class TokenizeUrlTestCase(unittest.TestCase):
             with self.subTest(text=text[:12]):
                 self.assertTrue(is_fast(tokenize, text))
 
+class TokenizeEmailTestCase(unittest.TestCase):
+
+    def test_email_is_one_token(self):
+        for text, tokens in [
+                ("info@example.com", ["info@example.com"]),
+                ("علي info@example.com", ["علي", "info@example.com"]),
+                ("Email me at user@example.com.", ["Email", "me", "at", "user@example.com", "."]),
+                ("راسلني: a.b+news@mail.example.co.uk.",
+                 ["راسلني", ":", "a.b+news@mail.example.co.uk", "."]),
+                ("first_last@example.com", ["first_last@example.com"]),
+                ("o'brien@example.com", ["o'brien@example.com"]),
+                ("a/b=c@example.com", ["a/b=c@example.com"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_quotes_around_email(self):
+        self.assertEqual(tokenize("راسلني على 'info@example.com'"),
+                         ["راسلني", "على", "'", "info@example.com", "'"])
+        self.assertEqual(tokenize('كتب "info@example.com"'),
+                         ["كتب", '"', "info@example.com", '"'])
+
+    def test_arabic_word_attached_to_email(self):
+        # an Arabic word attached before or after an email is split off as its
+        # own token
+        self.assertEqual(tokenize("عليinfo@example.com"), ["علي", "info@example.com"])
+        self.assertEqual(tokenize("user@example.comكلمة"), ["user@example.com", "كلمة"])
+
+    def test_not_an_email(self):
+        for text in ["ali@mail",                # no dot after the @
+                     ".info@example.com",       # leading dot
+                     "last.@example.com",       # trailing dot
+                     "info..test@example.com",  # double dot
+                     "user@-example.com",       # label starts with a hyphen
+                     "user@example-.com",       # label ends with a hyphen
+                     "علي@x.com",               # not ASCII
+                     "user@مثال.com"]:          # not ASCII
+            with self.subTest(text=text):
+                self.assertIsNone(re.search(araby.EMAIL_PATTERN, text))
+
+    def test_email_length_limits(self):
+        # at most 64 characters before the @, and 63 per domain label;
+        # an overlong address is not recognized, not even in part
+        self.assertIsNotNone(re.fullmatch(araby.EMAIL_PATTERN, "a" * 64 + "@x.com"))
+        self.assertIsNone(re.search(araby.EMAIL_PATTERN, "a" * 65 + "@x.com"))
+        self.assertIsNotNone(re.fullmatch(araby.EMAIL_PATTERN, "a@" + "b" * 63 + ".com"))
+        self.assertIsNone(re.search(araby.EMAIL_PATTERN, "a@" + "b" * 64 + ".com"))
+
+    def test_long_input_is_fast(self):
+        for text in ["a." * 50000,
+                     "a" * 100000 + "@x.com",
+                     "a" + ".a" * 50000 + "@x.com",
+                     "a'" * 50000 + "@x.com",
+                     "a@" + "b." * 50000]:
+            with self.subTest(text=text[:12]):
+                self.assertTrue(is_fast(tokenize, text))
+
 if __name__ == "__main__":
     unittest.main()
