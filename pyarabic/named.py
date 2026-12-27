@@ -269,16 +269,18 @@ def vocalize_named(wordlist, syn_tags=""):
 
 def detect_named(wordlist):
     """
-    Detect named enteties words in a text and return positions of each phrase.
+    Detect named enteties words in a text and return a tag for each word.
 
     Example:
-        >>> detect_named_position(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
-        ((1,3), (6,8))
+        >>> wordlist = araby.tokenize(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
+        >>> detect_named(wordlist)
+        ['O', 'NB', 'NI', 'NI', 'O', 'NB', 'NI', 'NI', 'O', 'O']
 
     @param wordlist: wordlist
     @type wordlist: unicode list
-    @return: list of numbers clause positions [(start,end),(start2,end2),]
-    @rtype: list of tuple
+    @return: one tag per word: 'NB' for the first word of a named phrase,
+        'NI' for the next words of the phrase, 'O' for the other words
+    @rtype: list of unicode
 
     """
     #~ wordlist#=text.split(u' ')
