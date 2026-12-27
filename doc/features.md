@@ -58,6 +58,39 @@ Strip diacritics from a text, include harakats and small lettres The striped mar
 >>> strip_diacritics(text)
 الرحمن
 ```
+
+* حذف علامات المصحف مثل علامات الوقف والحروف الصغيرة مع الإبقاء على الحركات
+
+Strip Quranic marks, and convert Uthmani spelling marks (Alef Wasla, Madda) into standard spelling. Harakat are kept.
+
+```python
+>>> from pyarabic.araby import strip_quranic_marks
+>>> text = u"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا"
+>>> strip_quranic_marks(text)
+فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا
+```
+
+* حذف الزخرفة المضافة إلى الحروف كما في الأسماء المزخرفة
+
+Strip decoration added to Arabic letters (Heh Goal used as a fake tatweel, combining marks, harakat, tatweel).
+
+```python
+>>> from pyarabic.araby import strip_decoration
+>>> text = u"الہلہغہة ال͠ع͠رب͠ي͠ة"
+>>> strip_decoration(text)
+اللغة العربية
+```
+
+* حذف الرموز التعبيرية (إيموجي)
+
+Strip emoji, including emoji with a skin tone, joined sequences, flags and keycaps. Text symbols such as © and arrows are removed only when shown as emoji.
+
+```python
+>>> from pyarabic.araby import strip_emoji
+>>> text = u"عائلة 👨‍👩‍👧‍👦 ومهندس 👩🏽‍💻"
+>>> strip_emoji(text)
+عائلة ومهندس
+```
  * اختزال التشكيل 
 Reduce the Tashkeel, by deleting evident cases.
 

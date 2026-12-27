@@ -47,6 +47,26 @@ def is_proper_noun(word):
     # return word in named_const.ProperNouns
     return word in propernouns.PROPER_NOUNS
 
+
+def is_place_noun(word):
+    """
+    Test if the word is a place name: a country, capital, city or
+    region, sea, river, ocean, continent or international organization.
+    propernouns.PLACE_NOUNS gives its labels.
+
+    Example:
+        >>> is_place_noun(u"الكويت")
+        True
+        >>> propernouns.PLACE_NOUNS[u"الكويت"]
+        ('country', 'capital')
+
+    @param word: given word
+    @type word: unicode
+    @return: True if the word is a place name
+    @rtype: Boolean
+    """
+    return word in propernouns.PLACE_NOUNS
+
 def detect_named_position(wordlist):
     """
     Detect named enteties words in a text and return positions of each phrase.

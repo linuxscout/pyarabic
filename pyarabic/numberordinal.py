@@ -1,7 +1,7 @@
 from . import araby
 from . import number_const as nbconst
 from . import numberhelper
-from . import number as nb
+from . import arnumbers as nb
 from .number import ArNumbers
 
 
