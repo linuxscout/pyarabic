@@ -1,12 +1,12 @@
-# Welcome to PyArabic: Python Library for Arabic\'s documentation!
+# PyArabic Documentation
 
-::: {.toctree maxdepth="2"}
-README 
+Welcome to PyArabic documentation.
+
+## Contents
+
+```{toctree}
+:maxdepth: 2
+:caption: Documentation
+
+README
 features
-:::
-
-# Indices and tables
-
-- `genindex`{.interpreted-text role="ref"}
-- `modindex`{.interpreted-text role="ref"}
-- `search`{.interpreted-text role="ref"}

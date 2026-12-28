@@ -1,1 +1,4 @@
+sphinx-book-theme
+furo
 sphinx_rtd_theme
+myst-parser
