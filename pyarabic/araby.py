@@ -320,6 +320,21 @@ MENTION_PATTERN = r"(?<![A-Za-z0-9_@])@\w[\w" + _MARKS + "]*"
 # least one letter: #1 and #2022 are numbers.
 HASHTAG_PATTERN = (r"(?<![A-Za-z0-9_#&])#(?=[\w" + _MARKS + r"]*[^\W\d_])"
                    r"[\w" + _MARKS + "]+")
+# A number with separators between its digits: . , ٫ (Arabic decimal
+# separator) or ٬ (Arabic thousands separator), as in 12,500.75 and ١٢٫٥.
+# Its digits are ASCII, Arabic-Indic or Persian, and may be mixed (1٫٥);
+# other digit systems (१२.५) are split as before. A separator needs a digit
+# on both sides, so trailing punctuation stays apart (3.14. gives 3.14 and .).
+# A number with a letter or a haraka attached on either side is left as it
+# was (v2.0, 1,000a, وَ١٢٫٥, ١٢٫٥َكلمة): the match does not stop before a
+# separator and a digit, so no part of 12,500.75ريال is taken. Numbers
+# without a separator are already one token. Signs, percent signs, times and
+# dates are not part of a number.
+_DIGIT = r"[0-9\u0660-\u0669\u06f0-\u06f9]"
+_NUMBER_SEP = r"[.,\u066b\u066c]"
+NUMBER_PATTERN = (r"(?<![\w.,\u066b\u066c" + _MARKS + "])"
+                  + _DIGIT + "+(?:" + _NUMBER_SEP + _DIGIT + "+)+"
+                  r"(?![\w" + _MARKS + "]|" + _NUMBER_SEP + _DIGIT + ")")
 # One group around all the patterns: split() returns every group, and
 # tokenize() relies on a single one. At the same position, the first pattern
 # in the list wins.
@@ -328,6 +343,7 @@ SPECIAL_TOKEN_PATTERN = re.compile("(%s)" % "|".join([
     EMAIL_PATTERN,
     MENTION_PATTERN,
     HASHTAG_PATTERN,
+    NUMBER_PATTERN,
 ]))
 
 # Arabic string
@@ -1616,6 +1632,8 @@ def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=True):
         ['تابعوا', '@pyarabic']
         >>> tokenize("استخدم #تعلم_البرمجة")
         ['استخدم', '#تعلم_البرمجة']
+        >>> tokenize("السعر 12,500.75 ريال أو ١٢٫٥ دينار")
+        ['السعر', '12,500.75', 'ريال', 'أو', '١٢٫٥', 'دينار']
         >>> tokenize("زوروا https://example.com/ar.", preserve_special_tokens=False)
         ['زوروا', 'https', '://', 'example', '.', 'com', '/', 'ar', '.']
 
@@ -1626,8 +1644,8 @@ def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=True):
     @param morphs: a list of morphological change functions to be applied on tokens, like striping tashkeel or normalizing tokens.
     @type morphs: one or list of morphological functions .
     @param preserve_special_tokens: keep each special token whole, instead of
-        splitting it at its punctuation: URLs, ASCII email addresses, @mentions
-        and #hashtags. Default True.
+        splitting it at its punctuation: URLs, ASCII email addresses, @mentions,
+        #hashtags and numbers with separators. Default True.
     @type preserve_special_tokens: bool.
     @return: list of words.
     @rtype: list.
