@@ -378,11 +378,17 @@ class TokenizeNumberTestCase(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(tokenize(text), tokens)
 
-    def test_number_with_attached_letters_unchanged(self):
+    def test_number_with_attached_letters(self):
         # a number with a letter attached is left as it was, not cut short
-        for text in ["v2.0", "1.5k", "a1,000", "1,000a", "و١٢٫٥", "12,500ريال", "12,500.75ريال"]:
+        for text, tokens in [("v2.0", ["v2", ".", "0"]),
+                             ("1.5k", ["1", ".", "5k"]),
+                             ("a1,000", ["a1", ",", "000"]),
+                             ("1,000a", ["1", ",", "000a"]),
+                             ("و١٢٫٥", ["و١٢", "٫", "٥"]),
+                             ("12,500ريال", ["12", ",", "500ريال"]),
+                             ("12,500.75ريال", ["12", ",", "500", ".", "75ريال"])]:
             with self.subTest(text=text):
-                self.assertEqual(tokenize(text), tokenize(text, preserve_special_tokens=False))
+                self.assertEqual(tokenize(text), tokens)
 
     def test_number_with_attached_harakat_unchanged(self):
         # a haraka is not matched by \w, but it is part of the word attached
