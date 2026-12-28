@@ -717,7 +717,9 @@ def is_arabicword(word):
     elif is_haraka(word[0]) or word[0] in (WAW_HAMZA, YEH_HAMZA):
         return False
     #  if Teh Marbuta or Alef_Maksura not in the end
-    elif re.match(u"^(.)*[%s](.)+$" % ALEF_MAKSURA, word):
+    #  harakat, the small alef and maddah may follow an Alef_Maksura
+    elif re.search(u"%s(?![%s%s%s]*$)" % (ALEF_MAKSURA, TASHKEEL_STRING,
+                                          SMALL_ALEF, MADDA_ABOVE), word):
         return False
     elif re.match(u"^(.)*[%s]([^%s%s%s])(.)+$" % \
                   (TEH_MARBUTA, DAMMA, KASRA, FATHA), word):
