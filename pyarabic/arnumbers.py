@@ -422,10 +422,13 @@ class ArNumbers(object):
                             "attached": complement
 
                             }
-                nword = self._get_numerical_word(200, tags_200)
+                # nword = self._get_numerical_word(200, tags_200)
                 items.append(self._get_numerical_word(200, tags_200))
             else:
                 hundred = (number // 100) * 100
+                if number % 100 == 0:
+                    tags["attached"]=complement
+
                 items.append(self._get_numerical_word(hundred, tags))
             tmp_number = number % 100
         else:
@@ -446,17 +449,23 @@ class ArNumbers(object):
             items.append(self._get_numerical_word(tmp_number, tags))
         elif 3<= tmp_number <= 10:
             # reverse gender
-            tags["gender"] = self.reverse(gender)
+            tags["gender"] =  self.reverse(gender)
             # choose a variant of vocalization 3achra or 3achAra
-            if tmp_number == 10:
-                tags["variant"] = 1 if gender == GENDER_ML else 0
+            variant = 1 if tmp_number == 10 and gender==GENDER_FM else 0
+            tags["variant"] =  variant
+
+            if number == tmp_number:
+                tags["attached"]=complement
             items.append(self._get_numerical_word(tmp_number, tags))
+            # print("XXXXXXXX-", tmp_number, tags, gender==GENDER_FM, 1 if gender==GENDER_FM else 0)
 
         elif 11<=tmp_number <= 19:
             # same gender,
             # special form of One and two
+            # the inflection is mansoub, except 12's case
+            infl = CASE_NSB if tmp_number!=12 else inflection
             tags_unit = {"gender": gender,
-                         "inflection": inflection,
+                         "inflection":  infl,
                          "attached": True,
                          }
             unit = tmp_number % 10
@@ -504,15 +513,18 @@ class ArNumbers(object):
         """
         Get word value by tags
         """
-        gender = self.map_gender(tags.get("gender", GENDER_ML))
-        inflection = self.map_inflection(tags.get("inflection", CASE_RF3))
-        attached = tags.get("attached", False)
-        variant = tags.get("variant", False)
 
-        tags_new = {"gender": gender,
-                    "inflection": inflection,
-                    "attached": tags.get("attached", False),
-        }
+        # gender = self.map_gender(tags.get("gender", GENDER_ML))
+        # inflection = self.map_inflection(tags.get("inflection", CASE_RF3))
+        # # variant = tags.get("variant", False)
+        # tags_new = {"gender": gender,
+        #             "inflection": inflection,
+        #             "attached": tags.get("attached", False),
+        #             "variant": tags.get("variant", False),
+        # }
+        tags_new = tags.copy()
+        tags_new["gender"] = self.map_gender(tags.get("gender", GENDER_ML))
+        tags_new["inflection"] = self.map_inflection(tags.get("inflection", CASE_RF3))
 
         if number >= 100:
             nword = self.nbhelper._get_hundreds_word_by_tags(number, tags_new, self.vocalized)
@@ -522,10 +534,11 @@ class ArNumbers(object):
             return nword
         # working on
         elif number < 10:
-            if variant == 1:
-                nword = self.nbhelper._get_special_unit_word_by_tags(number, tags_new, self.vocalized)
-            else:
-                nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
+            nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
+            # if variant == 1:
+            #     nword = self.nbhelper._get_special_unit_word_by_tags(number, tags_new, self.vocalized)
+            # else:
+            #     nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
             return nword
 
     def _prepare_complement_tags(self, number, gender=GENDER_ML, inflection=CASE_RF3,

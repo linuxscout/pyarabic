@@ -57,9 +57,9 @@ TestData_GROUPS = {
 ],
  "hundreds": [
       (MASCULINE, '101', u"مِئَةٌ وَوَاحِدٌ", "", CORRECT),
-      (MASCULINE, '102', u"مِئَةٌ وَاثْنَانِ", "", CORRECT),
+      (MASCULINE, '102', u"مِئَةٌ وَاِثْنَانِ", "", CORRECT),
       (FEMININE, '101', u"مِئَةٌ وَوَاحِدَةٌ", "", CORRECT),
-      (FEMININE, '102', u"مِئَةٌ وَاثْنَتَانِ", "", CORRECT),
+      (FEMININE, '102', u"مِئَةٌ وَاِثْنَتَانِ", "", CORRECT),
       (FEMININE, '300', u"ثَلَاثُمِئَةٍ", "", CORRECT),
     (MASCULINE, '900', u"تِسْعُمِئَةٍ", "", CORRECT),
     (MASCULINE, '200', u"مِئَتَانِ", "", CORRECT),

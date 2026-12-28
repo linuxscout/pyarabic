@@ -12,6 +12,7 @@ class ArNumbersHelper:
         gender = tags.get("gender",1)
         inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
         attached = tags.get("attached", False)
+        variant = tags.get("variant", False)
         stems = {
              0: {"vocalized": "", "unvocalized": ""},
             # 0: {"vocalized": "صِفْر", "unvocalized": "صفر"},
@@ -25,7 +26,8 @@ class ArNumbersHelper:
             8: {"vocalized": "ثَمَان", "unvocalized": "ثمان"},
             9: {"vocalized": "تِسْع", "unvocalized": "تسع"},
         }
-
+        if variant == 1:
+            return self._get_special_unit_word_by_tags(number, tags, vocalized)
         word = stems.get(number, {}).get("vocalized", "")
         if not word:
             return word
@@ -136,6 +138,7 @@ class ArNumbersHelper:
         inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
         attached = tags.get("attached", False)
         variant = tags.get("variant", 0)
+        print("********", number, variant, gender, tags)
         stems = {
             0: {"vocalized": "", "unvocalized": ""},
             10: {"vocalized": "عَشَر", "unvocalized": "عشر"},
@@ -161,7 +164,7 @@ class ArNumbersHelper:
         if gender == nbconst.GenderTag.FEMININE:
             # The 10 only take feminine mark
             if number == 10:
-                word = "عَشْرَة"
+                word += araby.FATHA + araby.TEH_MARBUTA
 
         if inflection == nbconst.InflectionTag.MARFOU3:
             if number == 10:
@@ -256,8 +259,8 @@ class ArNumbersHelper:
         number_tag = tags.get("number_tag", nbconst.NumberTag.SINGULAR)
         stems = {
             0: {"vocalized": "", "unvocalized": ""},
-            1000: {"vocalized": "أَلْف", "unvocalized": "ألف", "plural": "آلاف"},
-            1000000: {"vocalized": "مِلْيُون", "unvocalized": "مليون", "plural": "مَلايِينَ"},
+            1000: {"vocalized": "أَلْف", "unvocalized": "ألف", "plural": "آلَاف"},
+            1000000: {"vocalized": "مِلْيُون", "unvocalized": "مليون", "plural": "مَلَايِين"},
             1000000000: {"vocalized": "مِلْيَار", "unvocalized": "مليار", "plural": "مِلْيَارَات"},
             1000000000000: {"vocalized": "تِرِيلْيُون", "unvocalized": "تريليون", "plural": "تِرِيلْيُونَات"},
         }
