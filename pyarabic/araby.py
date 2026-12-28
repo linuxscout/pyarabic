@@ -326,15 +326,16 @@ HASHTAG_PATTERN = (r"(?<![A-Za-z0-9_#&])#(?=[\w" + _MARKS + r"]*[^\W\d_])"
 # other digit systems (१२.५) are split as before. A separator needs a digit
 # on both sides, so trailing punctuation stays apart (3.14. gives 3.14 and .).
 # A number with a letter or a haraka attached on either side is left as it
-# was (v2.0, 1,000a, وَ١٢٫٥, ١٢٫٥َكلمة): the match does not stop before a
-# separator and a digit, so no part of 12,500.75ريال is taken. Numbers
-# without a separator are already one token. Signs, percent signs, times and
-# dates are not part of a number.
+# was (v2.0, 1,000a, وَ١٢٫٥, ١٢٫٥َكلمة), and so is a number next to a digit
+# of another system (1.5.२): the match does not stop before a separator and
+# a digit, so no part of 12,500.75ريال is taken. Numbers without a separator
+# are already one token. Signs, percent signs, times and dates are not part
+# of a number.
 _DIGIT = r"[0-9\u0660-\u0669\u06f0-\u06f9]"
 _NUMBER_SEP = r"[.,\u066b\u066c]"
 NUMBER_PATTERN = (r"(?<![\w.,\u066b\u066c" + _MARKS + "])"
                   + _DIGIT + "+(?:" + _NUMBER_SEP + _DIGIT + "+)+"
-                  r"(?![\w" + _MARKS + "]|" + _NUMBER_SEP + _DIGIT + ")")
+                  r"(?![\w" + _MARKS + "]|" + _NUMBER_SEP + r"\d)")
 # One group around all the patterns: split() returns every group, and
 # tokenize() relies on a single one. At the same position, the first pattern
 # in the list wins.

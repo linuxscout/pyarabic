@@ -423,6 +423,15 @@ class TokenizeNumberTestCase(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(tokenize(text), tokens)
 
+    def test_number_next_to_other_digits(self):
+        # a digit of any system counts at the boundaries, so no part of a
+        # longer number is taken
+        for text, tokens in [("1.5.२", ["1", ".", "5", ".", "२"]),
+                             ("1,000.५", ["1", ",", "000", ".", "५"]),
+                             ("२.1.5", ["२", ".", "1", ".", "5"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
     def test_number_in_other_special_tokens(self):
         for text, tokens in [("https://x.com/1.5", ["https://x.com/1.5"]),
                              ("a1.5@x.com", ["a1.5@x.com"]),
