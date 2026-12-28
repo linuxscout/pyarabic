@@ -417,8 +417,9 @@ DIACRITICS = [unichr(x) for x in range(0x0600, 0x06ff) if unicodedata.category(u
 
 # Quranic marks: honorific signs, Maddah above, waqf signs and small high
 # letters, small Waw and Yeh, end of ayah, rub el hizb and sajdah signs,
-# and the Quranic marks of Arabic Extended-A
-QURANIC_MARKS = r"[\u0610-\u061A\u0653\u06D6-\u06ED\u08D3-\u08FF]"
+# the overline that some texts draw over the words of a sajdah verse
+# (U+0305 COMBINING OVERLINE), and the Quranic marks of Arabic Extended-A
+QURANIC_MARKS = r"[\u0305\u0610-\u061A\u0653\u06D6-\u06ED\u08D3-\u08FF]"
 # A mark written as a separate word, as waqf signs are in Tanzil text, is
 # removed with one space: the space after it at the start of a line, the
 # space before it elsewhere.
@@ -1023,7 +1024,8 @@ def strip_quranic_marks(text):
     The changes are :
         - Quranic marks are removed: Maddah above, waqf signs, small high
           letters, small Waw and small Yeh, end of ayah, rub el hizb and
-          sajdah signs.
+          sajdah signs, and the overline drawn over the words of a sajdah
+          verse.
         - Alef Wasla becomes Alef: ٱ -> ا
         - Small Alef with Maddah becomes Alef: ٰٓ -> ا
         - Alef with Madda used as a prolongation sign, before a Hamza or
