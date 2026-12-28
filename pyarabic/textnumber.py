@@ -1,6 +1,7 @@
 from . import araby
 from . import number_const as nbconst
 from . import named_const as nmconst
+from . import arnumbers
 
 
 class TextNumber():
@@ -507,6 +508,27 @@ class TextNumber():
         """
         return word.startswith(araby.WAW) and not word.startswith("واحد")
 
+    def autocorrect(self, text,
+                    gender=arnumbers.GENDER_ML,
+                    inflection = arnumbers.CASE_RF3,
+                    with_counted_name=False):
+        """
+        Autocorrect the numeric clause.
+        """
+        # extract number from text
+        number = self.text2number(text)
+        converter = arnumbers.ArNumbers()
+        converter.set_inflection(inflection)
+        if gender == arnumbers.GENDER_FM:
+            converter.set_feminine()
+
+        if with_counted_name:
+            converter.enable_counted_noun()
+
+        new_text = converter.int2str(str(number))
+        return new_text
+
+
 
 # -----------------
 # Induvidual routins, used for legacy
@@ -643,3 +665,10 @@ def pre_tashkeel_number(wordlist):
   """
     tn = TextNumber()
     return tn.pre_tashkeel_number(wordlist)
+
+def autocorrect_number_phrase(text, gender=arnumbers.GENDER_ML, inflection=arnumbers.CASE_RF3, with_counted_name=False):
+    """
+    Autocorrect a number clause in a text.
+    """
+    tn = TextNumber()
+    return tn.autocorrect(text, gender, inflection, with_counted_name)
