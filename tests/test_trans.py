@@ -24,6 +24,13 @@ class ArabyTestCase(unittest.TestCase):
         self.assertEqual(trans.convertShadda(u"~b"), u"b")
         self.assertEqual(trans.convertShadda(u"b~"), u"bb")
 
+    def test_vowel_written_before_shadda(self):
+        self.assertEqual(trans.convertShadda(u"rabi~"), u"rabbi")
+        # Unicode normalization (NFC) puts the fatha before the shadda
+        word = (u"\u0645\u064f\u062d\u064e"  # meem damma, hah fatha
+                u"\u0645\u064e\u0651\u062f")  # meem fatha shadda, dal
+        self.assertEqual(trans.convert(word, "arabic", "sampa"), u"muxammad")
+
     def test_encode_tashkeel(self):
         """Test  encode/decode tashkeel"""
         word1 = u"هَارِبًا"

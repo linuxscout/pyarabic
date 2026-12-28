@@ -231,6 +231,9 @@ def utf82tim(s):
     return mystr
 
 def convertShadda(word, shadda='~'):
+    # a vowel may be written before the shadda (the order Unicode
+    # normalization gives), but the shadda doubles the letter, not the vowel
+    word = re.sub(u'([aiuFKN]+)(%s)' % re.escape(shadda), r'\2\1', word)
     while word and word[0] == shadda:
         # to avoid that shadda is present in the begining   
         word=word[1:]
