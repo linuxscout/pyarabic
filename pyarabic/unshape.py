@@ -132,8 +132,12 @@ UNSHAPING_TABLE = {
     u'\uFEAF':u'\u0632',
     u'\uFEB0':u'\u0632',
     u'\uFEF5':u'\u0644\u0622',#LAM_ALEF_MADDA_ABOVE
+    u'\uFEF6':u'\u0644\u0622',#LAM_ALEF_MADDA_ABOVE final form
     u'\uFEF7':u'\u0644\u0623',#LAM_ALEF_HAMZA_ABOVE
+    u'\uFEF8':u'\u0644\u0623',#LAM_ALEF_HAMZA_ABOVE final form
     u'\uFEF9':u'\u0644\u0625',#LAM_ALEF_HAMZA_BELOW
+    u'\uFEFA':u'\u0644\u0625',#LAM_ALEF_HAMZA_BELOW final form
+    u'\uFEFB':u'\u0644\u0627',# LAM ALEF isolated form
     u'\uFEFC':u'\u0644\u0627',# LAM ALEF
 
 }
@@ -141,20 +145,16 @@ def unshaping_text(text):
     """ Unshape a text
 
     Example:
-        >>> TEXTS = u'لو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
-        >>> print unshaping_text(TEXTS).encode('utf8')
-        باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+        >>> TEXTS = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
+        >>> print(unshaping_text(TEXTS))
+        باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
     @param text: input text
     @type text: unicode
     @return: unshaped text
     @rtype: unicode
     """
-    unshaped_text = ""
-    list_line = text.splitlines()
-    for line in list_line:
-        unshaped_text += "\n"+unshaping_line(line)
-    return unshaped_text
+    return "\n".join(unshaping_line(line) for line in text.splitlines())
 
 
 def unshaping_line(line):
@@ -162,8 +162,8 @@ def unshaping_line(line):
 
     Example:
         >>> line = u'فليتك تحلو والحيـاة مريرة   وليتك ترضى والانـــام غضاب '
-        >>> print unshaping_line(line).encode('utf8')
-        باضغ ماـــنالاو ىضرت كتيلو   ةريرم ةاـيحلاو ولحت كتيلف
+        >>> print(unshaping_line(line))
+        باضغ ماـــنالاو ىضرت كتيلو ةريرم ةاـيحلاو ولحت كتيلف
 
     @param line: input line
     @type line: unicode
@@ -184,9 +184,13 @@ def unshaping_line(line):
 def unshaping_word(word):
     """ Unshape a word
 
+    Glyphs that are not in UNSHAPING_TABLE, such as the ligature
+    U+FDF2 (Allah), are replaced with their standard letters, as in
+    glyphs_to_letters().
+
     Example:
         >>> word = u'العربية'
-        >>> print unshaping_word(word).encode('utf8')
+        >>> print(unshaping_word(word))
         ةيبرعلا
 
     @param word: input word
@@ -198,6 +202,9 @@ def unshaping_word(word):
     for char in word:
         if char in UNSHAPING_TABLE.keys():
             unshaped_word = UNSHAPING_TABLE[char] + unshaped_word
+        elif _is_presentation_form(char):
+            # glyphs missing from the table, such as the ligature U+FDF2 (Allah)
+            unshaped_word = _glyph_to_letters(char) + unshaped_word
         else:
             unshaped_word = char + unshaped_word
     return unshaped_word
