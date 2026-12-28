@@ -457,7 +457,6 @@ class ArNumbers(object):
             if number == tmp_number:
                 tags["attached"]=complement
             items.append(self._get_numerical_word(tmp_number, tags))
-            # print("XXXXXXXX-", tmp_number, tags, gender==GENDER_FM, 1 if gender==GENDER_FM else 0)
 
         elif 11<=tmp_number <= 19:
             # same gender,

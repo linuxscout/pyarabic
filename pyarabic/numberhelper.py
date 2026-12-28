@@ -138,7 +138,7 @@ class ArNumbersHelper:
         inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
         attached = tags.get("attached", False)
         variant = tags.get("variant", 0)
-        print("********", number, variant, gender, tags)
+
         stems = {
             0: {"vocalized": "", "unvocalized": ""},
             10: {"vocalized": "عَشَر", "unvocalized": "عشر"},
