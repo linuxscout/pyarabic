@@ -299,6 +299,24 @@ This structure will enable us to create functions on the fly and pass them:
 >>> tokenize(text, conditions=lambda x: x.startswith(u'ال'))
         ['البدر', 'الوداع']
 ```
+URLs, ASCII email addresses, @mentions and #hashtags are kept as one token each. Trailing punctuation is treated as sentence punctuation. Use `preserve_special_tokens=False` to split them at their punctuation:
+```python
+>>> from pyarabic.araby import tokenize
+>>> text = "زوروا https://example.com/ar وتابعوا @pyarabic و#اللغة_العربية"
+>>> tokenize(text)
+        ['زوروا', 'https://example.com/ar', 'وتابعوا', '@pyarabic', 'و', '#اللغة_العربية']
+>>> tokenize(text, preserve_special_tokens=False)
+        ['زوروا', 'https', '://', 'example', '.', 'com', '/', 'ar', 'وتابعوا', '@', 'pyarabic', 'و', '#', 'اللغة_العربية']
+```
+Only ASCII email addresses are recognized: in `علي@x.com`, `@x` is taken as a mention.
+A special token is not made of Arabic letters only, so `conditions=is_arabicrange` drops it:
+```python
+>>> from pyarabic.araby import tokenize, is_arabicrange
+>>> tokenize("أحب #مصر و @محمد", conditions=is_arabicrange)
+        ['أحب', 'و']
+>>> tokenize("أحب #مصر و @محمد", conditions=is_arabicrange, preserve_special_tokens=False)
+        ['أحب', 'مصر', 'و', 'محمد']
+```
 * تفريق النص إلى جمل
 Tokenize text into Sentences.
 
@@ -324,6 +342,11 @@ Tokenize text into tokens with locations
  {'token': 'رايت',  'start': 25, 'end': 29},
  {'token': 'مناما','start': 30, 'end': 35}
  ]
+```
+URLs, ASCII email addresses, @mentions and #hashtags are kept as one token each here too:
+```python
+>>> araby.tokenize_with_location("راسلونا info@example.com")
+[{'token': 'راسلونا', 'start': 0, 'end': 7}, {'token': 'info@example.com', 'start': 8, 'end': 24}]
 ```
 #### وظائف الحروف
 دوال الحروف وهي تعيد صواب إذا انتمى الحرف إلى المجموعة المطلوبة

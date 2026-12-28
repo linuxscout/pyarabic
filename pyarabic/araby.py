@@ -277,6 +277,59 @@ TOKEN_PATTERN_SPLIT = re.compile(r"([\w\u0670\u064b-\u0655']+)", re.UNICODE)
 # ~ """ pattern to tokenize a text with positions"""
 TOKEN_REPLACE = re.compile(u'\t|\r|\f|\v| ')
 
+# Special tokens, kept whole by tokenize() and tokenize_with_location() with
+# preserve_special_tokens=True.
+# The harakat, which \w does not match. Other combining marks, such as the
+# Quranic signs, end a special token as they end a word in TOKEN_PATTERN.
+_MARKS = r"\u0670\u064b-\u0655"
+# A URL starts with http://, https:// or www., but not right after an ASCII
+# letter, a digit, _ or @ (abcwww.example.com, a_https://x.com); an attached
+# Arabic word is split off as its own token (زرتhttps://x.com). It is made of
+# the characters allowed in URLs and of letters in any script
+# (https://ar.wikipedia.org/wiki/مصر), so a space, « » < > " ، ؛ ؟ or … ends
+# it. Parentheses are kept only in pairs, with one level of nesting
+# (Foo_(bar), a_(b_(c))). Trailing punctuation is treated as sentence
+# punctuation: a URL does not end with . , ; : ! ? '
+_URL_CHAR = r"[\w\-.~:/?#\[\]@!$&'*+,;=%" + _MARKS + "]"
+_URL_END = r"[\w\-~/#@$&*+=%" + _MARKS + "]"
+_URL_PARENS = r"\((?:" + _URL_CHAR + r"|\(" + _URL_CHAR + r"*\))*\)"
+URL_PATTERN = (r"(?<![A-Za-z0-9_@])(?:https?://|www\.)"
+               r"(?:" + _URL_CHAR + "|" + _URL_PARENS + ")*"
+               r"(?:" + _URL_END + "|" + _URL_PARENS + ")")
+# An ASCII email address. The part before the @ is at most 64 characters,
+# made of non-empty parts separated by single dots. Its first character is an
+# ASCII letter, a digit or one of _ % + -; the next ones may also be one of
+# ! # $ & ' * / = ? ^ ` { | } ~ (o'brien, a/b=c), so a quote before an
+# address stays apart. Domain labels are at most 63 characters and do not
+# start or end with a hyphen. An address does not start right after an ASCII
+# letter, a digit or one of . _ % + - so the tail of first..last@example.com
+# is not taken. An Arabic word attached before or after it is split off as its
+# own token (عليinfo@example.com, user@example.comكلمة).
+# This recognizes addresses, it is not a full validator: the 253-character
+# limit of a domain is not checked.
+_EMAIL_CHAR = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]"
+_DOMAIN_LABEL = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+EMAIL_PATTERN = (r"(?<![A-Za-z0-9._%+-])(?=[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]{1,64}@)"
+                 r"[A-Za-z0-9_%+-]" + _EMAIL_CHAR + r"*(?:\." + _EMAIL_CHAR + r"+)*@"
+                 + _DOMAIN_LABEL + r"(?:\." + _DOMAIN_LABEL + r")+(?![A-Za-z0-9-])")
+# A mention may follow an attached Arabic letter (و@sara), but not a Latin
+# letter or a digit (ali@mail). Its name may carry harakat (@مُحَمَّد).
+MENTION_PATTERN = r"(?<![A-Za-z0-9_@])@\w[\w" + _MARKS + "]*"
+# A hashtag may follow attached Arabic letters (و#وسم, بال#لغة), but not a
+# Latin letter, a digit, & or # (C#, a#b, &#1234;, ##python). It needs at
+# least one letter: #1 and #2022 are numbers.
+HASHTAG_PATTERN = (r"(?<![A-Za-z0-9_#&])#(?=[\w" + _MARKS + r"]*[^\W\d_])"
+                   r"[\w" + _MARKS + "]+")
+# One group around all the patterns: split() returns every group, and
+# tokenize() relies on a single one. At the same position, the first pattern
+# in the list wins.
+SPECIAL_TOKEN_PATTERN = re.compile("(%s)" % "|".join([
+    URL_PATTERN,
+    EMAIL_PATTERN,
+    MENTION_PATTERN,
+    HASHTAG_PATTERN,
+]))
+
 # Arabic string
 # standard letters and marks: U+0600-U+0652, plus the combining madda/hamza marks that NFD produces
 # (U+0653-U+0655), the superscript alef (U+0670) and alef wasla (U+0671)
@@ -1530,7 +1583,7 @@ def sentence_tokenize(text):
     sentences = re.split("<SPLIT>", text)
     return sentences 
 
-def tokenize(text="", conditions=[], morphs=[]):
+def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=True):
     u"""
     Tokenize text into words.
 
@@ -1553,12 +1606,29 @@ def tokenize(text="", conditions=[], morphs=[]):
         >>>tokenize(text, conditions=lambda x: x.startswith(u'ال'))
         ['البدر', 'الوداع']
     
+    Example 4 (keep special tokens whole; trailing punctuation is treated as
+    sentence punctuation):
+        >>> tokenize("زوروا https://example.com/ar.")
+        ['زوروا', 'https://example.com/ar', '.']
+        >>> tokenize("راسلونا info@example.com")
+        ['راسلونا', 'info@example.com']
+        >>> tokenize("تابعوا @pyarabic")
+        ['تابعوا', '@pyarabic']
+        >>> tokenize("استخدم #تعلم_البرمجة")
+        ['استخدم', '#تعلم_البرمجة']
+        >>> tokenize("زوروا https://example.com/ar.", preserve_special_tokens=False)
+        ['زوروا', 'https', '://', 'example', '.', 'com', '/', 'ar', '.']
+
     @param text: the input text.
     @type text: unicode.
     @param conditions: a list of conditions to be applied on tokens, like avoiding non arabic letters.
     @type conditions: one or list of conditions .
     @param morphs: a list of morphological change functions to be applied on tokens, like striping tashkeel or normalizing tokens.
     @type morphs: one or list of morphological functions .
+    @param preserve_special_tokens: keep each special token whole, instead of
+        splitting it at its punctuation: URLs, ASCII email addresses, @mentions
+        and #hashtags. Default True.
+    @type preserve_special_tokens: bool.
     @return: list of words.
     @rtype: list.
     """
@@ -1568,8 +1638,18 @@ def tokenize(text="", conditions=[], morphs=[]):
         if type(conditions) is not list: conditions = [conditions]
         if type(morphs) is not list: morphs = [morphs]
 
-        tokens = TOKEN_PATTERN.split(text)
-        tokens = [TOKEN_REPLACE.sub('', tok) for tok in tokens if TOKEN_REPLACE.sub('', tok)]
+        # odd parts are the special tokens, kept whole; even parts are the text
+        # between them, tokenized as before
+        parts = SPECIAL_TOKEN_PATTERN.split(text) if preserve_special_tokens else [text]
+        tokens = []
+        for i, part in enumerate(parts):
+            if i % 2:
+                tokens.append(part)
+                continue
+            for tok in TOKEN_PATTERN.split(part):
+                tok = TOKEN_REPLACE.sub('', tok)
+                if tok:
+                    tokens.append(tok)
 
         if conditions:
             tokens = [tok for tok in tokens if all([cond(tok) for cond in conditions])]
@@ -1584,7 +1664,7 @@ def tokenize(text="", conditions=[], morphs=[]):
     else:
         return []
 
-def tokenize_with_location(text: str) -> list:
+def tokenize_with_location(text: str, preserve_special_tokens: bool = True) -> list:
     """
     Tokenize text into words with their positions.
 
@@ -1602,20 +1682,31 @@ def tokenize_with_location(text: str) -> list:
            ]
         
    
+    Example 2 (keep special tokens whole):
+        >>> araby.tokenize_with_location("راسلونا info@example.com")
+        [{'token': 'راسلونا', 'start': 0, 'end': 7},
+         {'token': 'info@example.com', 'start': 8, 'end': 24}]
+
     @param text: the input text.
     @type text: unicode.
+    @param preserve_special_tokens: keep each special token whole, instead of
+        dropping its punctuation: URLs, ASCII email addresses, @mentions and
+        #hashtags. Default True.
+    @type preserve_special_tokens: bool.
     @return: list of dict of (tokens, starts, ends).
     @rtype: list of dict.
     """    
-    tokens = []
-    for match in TOKEN_PATTERN_SPLIT.finditer(text):
-        tokens.append({
-            "token": text[match.start(): match.end()],
-            "start": match.start(),
-            "end": match.end()
-        })
+    spans = []
+    start = 0
+    if preserve_special_tokens:
+        # the text between special tokens is split into words as before
+        for special in SPECIAL_TOKEN_PATTERN.finditer(text):
+            spans += [m.span() for m in TOKEN_PATTERN_SPLIT.finditer(text, start, special.start())]
+            spans.append(special.span())
+            start = special.end()
+    spans += [m.span() for m in TOKEN_PATTERN_SPLIT.finditer(text, start)]
 
-    return tokens        
+    return [{"token": text[s:e], "start": s, "end": e} for s, e in spans]
 
 def fix_spaces(text):
     """
