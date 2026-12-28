@@ -1751,7 +1751,7 @@ def tokenize_with_location(text: str, preserve_special_tokens: bool = True) -> l
     @type text: unicode.
     @param preserve_special_tokens: keep each special token whole, instead of
         dropping its punctuation: URLs, ASCII email addresses, @mentions,
-        #hashtags and numbers with separators. Default True.
+        #hashtags and numeric expressions (12,500.75, 12:30). Default True.
     @type preserve_special_tokens: bool.
     @return: list of dict of (tokens, starts, ends).
     @rtype: list of dict.

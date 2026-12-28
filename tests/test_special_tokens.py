@@ -341,6 +341,9 @@ class TokenizeWithLocationTestCase(unittest.TestCase):
                      "زرتhttps://x.com عليinfo@example.com",
                      "C# a#b &#1234; #1 ##python بال#لغة",
                      "12,500.75ريال و١٢٫٥ وَ١٢٫٥ ١٢٫٥َكلمة 3.14. 1..2 ٣٬٠٠٠ (12,500) १२.५",
+                     "الموعد 12:30 يوم ١٢/٥/٢٠٢٦ [2:255] السعر:12,500.75",
+                     "1//2 12:30م 2026-12-28 ...12,500 https://x.com/a?t=12:30&d=1/2",
+                     "abc1/2 1/2abc ١2/٣ 1.5.२ १२.5/3 السعر:1/2",
                      "#قُلْ\u06da @قال\u06d6 https://x.com/قال\u06d6",
                      "a@x.com,b@y.com",
                      "...",
@@ -566,6 +569,13 @@ class TokenizeNumericExpressionTestCase(unittest.TestCase):
                               ["زرت", "https://x.com/1.5/2", "اليوم"])]:
             with self.subTest(text=text):
                 self.assertEqual(tokenize(text), tokens)
+
+    def test_expression_with_location(self):
+        self.assertEqual(locate("الموعد 12:30 يوم ١٢/٥/٢٠٢٦"), [
+            {"token": "الموعد", "start": 0, "end": 6},
+            {"token": "12:30", "start": 7, "end": 12},
+            {"token": "يوم", "start": 13, "end": 16},
+            {"token": "١٢/٥/٢٠٢٦", "start": 17, "end": 26}])
 
     def test_long_input_is_fast(self):
         for text in ["1:" * 50000,
