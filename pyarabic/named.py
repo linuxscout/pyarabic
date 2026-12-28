@@ -2,7 +2,7 @@
 # -*- coding=utf-8 -*-
 #
 """
-Arabic Named enteties recognation pyarabic.named
+Arabic Named entities recognition pyarabic.named
 @author: Taha Zerrouki
 @contact: taha dot zerrouki at gmail dot com
 @copyright: Arabtechies,  Arabeyes,   Taha Zerrouki
@@ -69,15 +69,16 @@ def is_place_noun(word):
 
 def detect_named_position(wordlist):
     """
-    Detect named enteties words in a text and return positions of each phrase.
+    Detect named entities words in a text and return positions of each phrase.
 
     Example:
-        >>> detect_named_position(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
-        ((1,3), (6,8))
+        >>> wordlist = araby.tokenize(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
+        >>> detect_named_position(wordlist)
+        [(1, 3), (5, 7)]
 
     @param wordlist: wordlist
     @type wordlist: unicode list
-    @return: list of numbers clause positions [(start,end),(start2,end2),]
+    @return: list of named phrase positions [(start,end),(start2,end2),]
     @rtype: list of tuple
     """
     #~ wordlist#=text.split(u' ')
@@ -143,16 +144,16 @@ def detect_named_position(wordlist):
 
 def extract_named(text):
     """
-    Extract named enteties words in a text.
+    Extract named entities words in a text.
 
     Example:
         >>> extract_named(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
-        ("خالد بن رافع"، "أحمد بن عنبر ")
+        ['خالد بن رافع', 'أحمد بن عنبر']
 
     @param text: input text
     @type text: unicode
-    @return: named enteties words extracted from text
-    @rtype: integer
+    @return: named entities words extracted from text
+    @rtype: list of unicode
     """
     phrases = []
     wordlist = araby.tokenize(text)
@@ -167,15 +168,16 @@ def extract_named(text):
 
 def extract_named_within_context(text):
     """
-    Extract number words in a text.
+    Extract named entities in a text, with the word before and the word
+    after each one.
     Example:
         >>> extract_named_within_context(u"تصدق عبد الله بن عمر بدينار")
-        ("تصدق"، "عبد الله بن عمر"، "بدينار")
+        [('تصدق', 'عبد الله بن عمر', 'بدينار')]
 
     @param text: input text
     @type text: unicode
-    @return: number words extracted from text
-    @rtype: integer
+    @return: (previous word, named phrase, next word) for each named phrase
+    @rtype: list of tuple
     """
     phrases = []
     wordlist = araby.tokenize(text)
@@ -267,16 +269,18 @@ def vocalize_named(wordlist, syn_tags=""):
 
 def detect_named(wordlist):
     """
-    Detect named enteties words in a text and return positions of each phrase.
+    Detect named entities words in a text and return a tag for each word.
 
     Example:
-        >>> detect_named_position(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
-        ((1,3), (6,8))
+        >>> wordlist = araby.tokenize(u"قال خالد بن رافع  حدثني أحمد بن عنبر عن خاله")
+        >>> detect_named(wordlist)
+        ['O', 'NB', 'NI', 'NI', 'O', 'NB', 'NI', 'NI', 'O', 'O']
 
     @param wordlist: wordlist
     @type wordlist: unicode list
-    @return: list of numbers clause positions [(start,end),(start2,end2),]
-    @rtype: list of tuple
+    @return: one tag per word: 'NB' for the first word of a named phrase,
+        'NI' for the next words of the phrase, 'O' for the other words
+    @rtype: list of unicode
 
     """
     #~ wordlist#=text.split(u' ')

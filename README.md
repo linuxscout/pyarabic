@@ -119,7 +119,7 @@ import pyarabic.number as number
 #### Files
 * file/directory    category    description 
  * araby.py: arabic routins.
- * named.py: handle named enteties recognation.
+ * named.py: handle named entities recognition.
  * unshape.py: unshaping arabic text
 
 ## وصف
