@@ -15,13 +15,13 @@ class ArabyTestCase(unittest.TestCase):
     """Tests for `araby.py`."""
 
     def test_strip_tashkeel(self):
-        """Test striped tashkeel for العربية?"""
+        """Test stripped tashkeel for العربية?"""
         word = u"الْعَرَبِيَّةُ"
         word_nm = u'العربية'
         self.assertEqual(ar.strip_tashkeel(word), word_nm)
         self.assertNotEqual(ar.strip_tashkeel(word), word)
     def test_strip_harakat(self):
-        """Test striped tashkeel for العربية?"""
+        """Test stripped tashkeel for العربية?"""
         word = u"الْعَرَبِيَّةُ"
         word_nm = u'العربيّة'
         self.assertEqual(ar.strip_harakat(word), word_nm)

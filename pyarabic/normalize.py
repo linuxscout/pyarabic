@@ -31,7 +31,7 @@ except:
 #--------------------------------------
 def strip_tashkeel(text):
     """Strip vowel from a text and return a result text.
-    The striped marks are :
+    The stripped marks are :
         - FATHA, DAMMA, KASRA
         - SUKUN
         - SHADDA
@@ -43,7 +43,7 @@ def strip_tashkeel(text):
 
     @param text: arabic text.
     @type text: unicode.
-    @return: return a striped text.
+    @return: return a stripped text.
     @rtype: unicode.
     """
     return arabconst.strip_tashkeel(text)
@@ -62,7 +62,7 @@ def strip_tatweel(text):
 
     @param text: arabic text.
     @type text: unicode.
-    @return: return a striped text.
+    @return: return a stripped text.
     @rtype: unicode.
     """
     return arabconst.strip_tatweel(text)

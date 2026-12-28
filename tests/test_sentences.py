@@ -111,7 +111,7 @@ def sentence_tokenize(text="", conditions=[], morphs=[]):
     @type text: unicode.
     @param conditions: a list of conditions to be applied on tokens, like avoiding non arabic letters.
     @type conditions: one or list of conditions .
-    @param morphs: a list of morphological change functions to be applied on tokens, like striping tashkeel or normalizing tokens.
+    @param morphs: a list of morphological change functions to be applied on tokens, like stripping tashkeel or normalizing tokens.
     @type morphs: one or list of morphological functions .
     @return: list of sentences.
     @rtype: list.

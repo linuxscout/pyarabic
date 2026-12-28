@@ -17,7 +17,7 @@
 
  * حذف كل الحركات عدا الشدة
 
-Strip Harakat from arabic word except Shadda. The striped marks are :
+Strip Harakat from arabic word except Shadda. The stripped marks are :
 Example:
 
 ```python
@@ -50,7 +50,7 @@ Strip the last Haraka from arabic word except Shadda.
 
 * حذف الزخرفات المختلفة على النص منها الحركات والحروف الصغيرة
 
-Strip diacritics from a text, include harakats and small lettres The striped marks are :
+Strip diacritics from a text, include harakats and small lettres The stripped marks are :
 
 ```python
 >>> from pyarabic.araby import strip_diacritics
