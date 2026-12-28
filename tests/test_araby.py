@@ -277,6 +277,14 @@ class ArabyTestCase(unittest.TestCase):
             self.assertTrue(ar.is_arabicword(word), word)
             self.assertTrue(ar.is_arabicstring(word), word)
 
+    def test_is_arabicword_marks_after_alef_maksura(self):
+        for marks in (ar.FATHATAN, ar.SMALL_ALEF, ar.SMALL_ALEF + ar.MADDA_ABOVE):
+            word = u"\u0639\u0644" + ar.ALEF_MAKSURA + marks  # ain, lam
+            self.assertTrue(ar.is_arabicword(word), word)
+        # a letter after Alef Maksura is still an error
+        word = u"\u0639\u0644" + ar.ALEF_MAKSURA + ar.FATHATAN + ar.ALEF
+        self.assertFalse(ar.is_arabicword(word), word)
+
     def test_is_arabicword_still_rejects_other_scripts(self):
         for word in (u"abc", u"كتابb", u"١٢٣x"):
             self.assertFalse(ar.is_arabicword(word), word)
