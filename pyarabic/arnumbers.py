@@ -105,12 +105,10 @@ class ArNumbers(object):
          @return: True if success, or False if fail
          @rtype: boolean
          """
-        if value in (GENDER_FM, GENDER_ML):
-            self._gender = value
-        elif value  == nbconst.GenderTag.MASCULINE:
-            self._inflection = GENDER_ML
-        elif value == nbconst.GenderTag.FEMININE:
-            self._inflection = GENDER_FM
+        if type(value) == str:
+            value = self.map_gender_to_int(value)
+        self._gender = value
+
 
     def set_format(self, value):
         """
@@ -210,12 +208,41 @@ class ArNumbers(object):
     def set_majrour(self):
         self._inflection = CASE_JR
 
+    def  map_inflection(self, num_code):
+        """
+        Convert inflection code
+        """
+        infl_map = {
+            CASE_RF3: nbconst.InflectionTag.MARFOU3,
+            CASE_NSB: nbconst.InflectionTag.MANSOUB,
+            CASE_JR: nbconst.InflectionTag.MAJROUR,
+        }
+        return infl_map.get(num_code,num_code)
+
+    def  map_inflection_to_int(self, str_code):
+        """
+        Convert inflection code
+        """
+        infl_map = {
+            nbconst.InflectionTag.MARFOU3:CASE_RF3,
+            nbconst.InflectionTag.MANSOUB:CASE_NSB,
+            nbconst.InflectionTag.MAJROUR:CASE_JR,
+        }
+        return infl_map.get(str_code,str_code)
+
     def set_inflection(self, value):
         """
         Get the grammer position flag of counted object
         @return: return current setting of counted object grammer position flag
         @rtype: integer
         """
+        # if type(value) == str:
+        #     value = self.map_inflection_to_int(value)
+        # # self._inflection = value
+        # if value in (CASE_RF3, CASE_NSB, CASE_JR):
+        #     self._inflection = value
+        # else:
+        #     self._inflection = CASE_RF3
         if value in (CASE_RF3, CASE_NSB, CASE_JR):
             self._inflection = value
         elif value == nbconst.InflectionTag.MARFOU3:
@@ -233,16 +260,8 @@ class ArNumbers(object):
         @rtype: integer
         """
         return nbconst.NUMBER_WORDS.get(word, 0)
-    def  map_inflection(self, num_code):
-        """
-        Convert inflection code
-        """
-        infl_map = {
-            CASE_RF3: nbconst.InflectionTag.MARFOU3,
-            CASE_NSB: nbconst.InflectionTag.MANSOUB,
-            CASE_JR: nbconst.InflectionTag.MAJROUR,
-        }
-        return infl_map.get(num_code,num_code)
+
+
 
     def  map_gender(self, num_code):
         """
@@ -253,6 +272,21 @@ class ArNumbers(object):
             GENDER_FM: nbconst.GenderTag.FEMININE,
         }
         return gender_map.get(num_code,num_code)
+
+
+    def  map_gender_to_int(self, str_code):
+        """
+        Convert gender code
+        """
+        gender_map = {
+            "m":GENDER_ML,
+            "مذكر":GENDER_ML,
+            nbconst.GenderTag.MASCULINE:GENDER_ML,
+            "f": GENDER_FM,
+            "مؤنث": GENDER_FM,
+            nbconst.GenderTag.FEMININE: GENDER_FM,
+        }
+        return gender_map.get(str(str_code).lower(),GENDER_ML)
 
     def map_number_tag(self, num_code):
         mapping = {
@@ -611,7 +645,11 @@ class ArNumbers(object):
                 word = lookup_table.get(number, {}).get("attached",{}).get(inflection, "<N/A>")
         return word
 
-def number2text(anumber):
+def number2text(anumber,
+                gender=GENDER_ML,
+                inflection=CASE_RF3,
+                with_counted_name=False
+                ):
     """
     Convert number to arabic words, for example convert 25 --> خمسة و عشرون
 
@@ -638,5 +676,13 @@ def number2text(anumber):
     else:
         return u"صفر"
     arbn = ArNumbers()
+    # configure
+    if type(inflection) == str:
+        inflection = arbn.map_inflection_to_int(inflection)
+    arbn.set_inflection(inflection)
+    arbn.set_gender(gender)
+    if with_counted_name:
+        arbn.enable_counted_noun()
+
     return arbn.int2str(anumber)
 
