@@ -340,6 +340,7 @@ class TokenizeWithLocationTestCase(unittest.TestCase):
                      "شكرا @ahmad_1، و#وسم في (https://x.com/a). راسلني a.b@x.org!",
                      "زرتhttps://x.com عليinfo@example.com",
                      "C# a#b &#1234; #1 ##python بال#لغة",
+                     "12,500.75ريال و١٢٫٥ وَ١٢٫٥ ١٢٫٥َكلمة 3.14. 1..2 ٣٬٠٠٠ (12,500) १२.५",
                      "#قُلْ\u06da @قال\u06d6 https://x.com/قال\u06d6",
                      "a@x.com,b@y.com",
                      "...",
@@ -422,6 +423,12 @@ class TokenizeNumberTestCase(unittest.TestCase):
                              ("#12,500", ["#", "12,500"])]:
             with self.subTest(text=text):
                 self.assertEqual(tokenize(text), tokens)
+
+    def test_number_with_location(self):
+        self.assertEqual(locate("السعر 12,500.75 ريال"), [
+            {"token": "السعر", "start": 0, "end": 5},
+            {"token": "12,500.75", "start": 6, "end": 15},
+            {"token": "ريال", "start": 16, "end": 20}])
 
     def test_long_input_is_fast(self):
         for text in ["1," * 50000,

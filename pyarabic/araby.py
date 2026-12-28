@@ -1704,12 +1704,16 @@ def tokenize_with_location(text: str, preserve_special_tokens: bool = True) -> l
         >>> araby.tokenize_with_location("راسلونا info@example.com")
         [{'token': 'راسلونا', 'start': 0, 'end': 7},
          {'token': 'info@example.com', 'start': 8, 'end': 24}]
+        >>> araby.tokenize_with_location("السعر 12,500.75 ريال")
+        [{'token': 'السعر', 'start': 0, 'end': 5},
+         {'token': '12,500.75', 'start': 6, 'end': 15},
+         {'token': 'ريال', 'start': 16, 'end': 20}]
 
     @param text: the input text.
     @type text: unicode.
     @param preserve_special_tokens: keep each special token whole, instead of
-        dropping its punctuation: URLs, ASCII email addresses, @mentions and
-        #hashtags. Default True.
+        dropping its punctuation: URLs, ASCII email addresses, @mentions,
+        #hashtags and numbers with separators. Default True.
     @type preserve_special_tokens: bool.
     @return: list of dict of (tokens, starts, ends).
     @rtype: list of dict.
