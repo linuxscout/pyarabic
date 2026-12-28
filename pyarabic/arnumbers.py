@@ -454,8 +454,10 @@ class ArNumbers(object):
             variant = 1 if tmp_number == 10 and gender==GENDER_FM else 0
             tags["variant"] =  variant
 
-            if number == tmp_number:
-                tags["attached"]=complement
+            # if number == tmp_number:
+            #     tags["attached"]=complement
+            tags["attached"]=complement
+
             items.append(self._get_numerical_word(tmp_number, tags))
 
         elif 11<=tmp_number <= 19:
