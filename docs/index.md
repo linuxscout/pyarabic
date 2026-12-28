@@ -10,3 +10,4 @@ Welcome to PyArabic documentation.
 
 README
 features
+```
