@@ -1194,9 +1194,20 @@ def normalize_teh(text):
 
 
 def normalize_alef(text):
-    """
-    converts all alefs to ALEF_MAMDODA with the exception of Alef maksura
+    """Normalize the forms of Alef into ALEF, and return a result text.
+    A SMALL_ALEF next to an ALEF_MAKSURA is removed first.
+    The converted letters into ALEF are :
+        - ALEF_MADDA, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, ALEF_WASLA, ALEF_MAKSURA, SMALL_ALEF
 
+    Example:
+        >>> text = u"بِٱلْهُدَىٰ"
+        >>> normalize_alef(text)
+        'بِالْهُدَا'
+
+    @param text: arabic text.
+    @type text: unicode.
+    @return: return a converted text.
+    @rtype: unicode.
     """
     # a small alef before Alef Maksura is ommited
     text = text.replace(SMALL_ALEF+ALEF_MAKSURA, ALEF_MAKSURA)
