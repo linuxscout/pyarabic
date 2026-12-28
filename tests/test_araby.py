@@ -36,6 +36,12 @@ class ArabyTestCase(unittest.TestCase):
         self.assertEqual(ar.strip_quranic_marks(u"أَنَا۠"), u"أَنَا")            # small high zero
         self.assertEqual(ar.strip_quranic_marks(u"لِلَّهِ۝۞۩"), u"لِلَّهِ")       # ayah, hizb, sajdah
 
+    def test_strip_quranic_marks_sajdah_overline(self):
+        """Test strip_quranic_marks removes the overline over the words of a sajdah verse"""
+        # 96:19 in the Quran Academy text, where وَٱسۡجُدۡ is overlined
+        text = u"كَلَّا لَا تُطِعۡهُ وَ\u0305ٱ\u0305سۡ\u0305جُ\u0305دۡ\u0305 وَٱقۡتَرِب"
+        self.assertEqual(ar.strip_quranic_marks(text), u"كَلَّا لَا تُطِعهُ وَاسجُد وَاقتَرِب")
+
     def test_strip_quranic_marks_keeps_standard_text(self):
         """Test strip_quranic_marks does not change standard text"""
         for text in [u"القرآن الكريم آية آمنوا",  # Alef Madda as a letter
