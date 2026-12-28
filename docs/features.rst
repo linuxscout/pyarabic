@@ -345,8 +345,9 @@ them:
     >>> tokenize(text, conditions=lambda x: x.startswith(u'ال'))
             ['البدر', 'الوداع']
 
-URLs, ASCII email addresses, @mentions and #hashtags are kept as one token
-each. Trailing punctuation is treated as sentence punctuation. Use
+URLs, ASCII email addresses, @mentions, #hashtags and numbers with
+separators (``12,500.75``, ``١٢٫٥``) are kept as one token each. Trailing
+punctuation is treated as sentence punctuation. Use
 ``preserve_special_tokens=False`` to split them at their punctuation:
 
 .. code:: python
@@ -357,6 +358,8 @@ each. Trailing punctuation is treated as sentence punctuation. Use
             ['زوروا', 'https://example.com/ar', 'وتابعوا', '@pyarabic', 'و', '#اللغة_العربية']
     >>> tokenize(text, preserve_special_tokens=False)
             ['زوروا', 'https', '://', 'example', '.', 'com', '/', 'ar', 'وتابعوا', '@', 'pyarabic', 'و', '#', 'اللغة_العربية']
+    >>> tokenize("السعر 12,500.75 ريال أو ١٢٫٥ دينار")
+            ['السعر', '12,500.75', 'ريال', 'أو', '١٢٫٥', 'دينار']
 
 Only ASCII email addresses are recognized: in ``علي@x.com``, ``@x`` is
 taken as a mention. A special token is not made of Arabic letters only,
@@ -398,8 +401,8 @@ so ``conditions=is_arabicrange`` drops it:
      {'token': 'مناما','start': 30, 'end': 35}
      ]
 
-URLs, ASCII email addresses, @mentions and #hashtags are kept as one token
-each here too:
+URLs, ASCII email addresses, @mentions, #hashtags and numbers with
+separators are kept as one token each here too:
 
 .. code:: python
 

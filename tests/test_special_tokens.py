@@ -1,5 +1,5 @@
 """Special tokens kept whole by tokenize() and tokenize_with_location():
-URLs, ASCII email addresses, @mentions and #hashtags."""
+URLs, ASCII email addresses, @mentions, #hashtags and numbers."""
 import re
 import time
 import unittest
@@ -340,6 +340,7 @@ class TokenizeWithLocationTestCase(unittest.TestCase):
                      "شكرا @ahmad_1، و#وسم في (https://x.com/a). راسلني a.b@x.org!",
                      "زرتhttps://x.com عليinfo@example.com",
                      "C# a#b &#1234; #1 ##python بال#لغة",
+                     "12,500.75ريال و١٢٫٥ وَ١٢٫٥ ١٢٫٥َكلمة 3.14. 1..2 ٣٬٠٠٠ (12,500) १२.५",
                      "#قُلْ\u06da @قال\u06d6 https://x.com/قال\u06d6",
                      "a@x.com,b@y.com",
                      "...",
@@ -356,6 +357,87 @@ class TokenizeWithLocationTestCase(unittest.TestCase):
                         self.assertLessEqual(tok["end"], len(text))
                         self.assertEqual(text[tok["start"]:tok["end"]], tok["token"])
                         previous_end = tok["end"]
+
+class TokenizeNumberTestCase(unittest.TestCase):
+
+    def test_number_is_one_token(self):
+        for number in ["12,500.75", "1,000,000", "0.5", "12,50,000", "1,2,3", "3.14.15",
+                       "١٢٫٥", "٣٬٠٠٠", "١٢٬٥٠٠٫٧٥", "۱۲٫۵", "1٫٥"]:
+            with self.subTest(number=number):
+                self.assertEqual(tokenize("السعر %s ريال" % number), ["السعر", number, "ريال"])
+
+    def test_number_end_punctuation(self):
+        # a separator needs a digit on both sides
+        for text, tokens in [("pi 3.14.", ["pi", "3.14", "."]),
+                             ("رقم 5.", ["رقم", "5", "."]),
+                             ("3,", ["3", ","]),
+                             ("سعره ١٢٫٥، ثم", ["سعره", "١٢٫٥", "،", "ثم"]),
+                             ("(12,500)", ["(", "12,500", ")"]),
+                             ("1,,2", ["1", ",,", "2"]),
+                             ("1..2", ["1", "..", "2"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_number_with_attached_letters_unchanged(self):
+        # a number with a letter attached is left as it was, not cut short
+        for text in ["v2.0", "1.5k", "a1,000", "1,000a", "و١٢٫٥", "12,500ريال", "12,500.75ريال"]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokenize(text, preserve_special_tokens=False))
+
+    def test_number_with_attached_harakat_unchanged(self):
+        # a haraka is not matched by \w, but it is part of the word attached
+        for text, tokens in [("وَ١٢٫٥", ["وَ١٢", "٫", "٥"]),
+                             ("١٢٫٥َكلمة", ["١٢", "٫", "٥َكلمة"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+                self.assertEqual(tokenize(text), tokenize(text, preserve_special_tokens=False))
+
+    def test_number_without_separator_unchanged(self):
+        for text in ["5", "2026", "٢٠٢٦", "و5", "mp3", "5k"]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), [text])
+
+    def test_other_digit_systems_unchanged(self):
+        # only ASCII, Arabic-Indic and Persian digits
+        for text, tokens in [("१२.५", ["१२", ".", "५"]),
+                             ("１２.５", ["１２", ".", "５"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_not_part_of_a_number(self):
+        # signs, percent signs, times, dates and the Arabic comma
+        for text, tokens in [("-5", ["-", "5"]),
+                             ("+20", ["+", "20"]),
+                             ("50%", ["50", "%"]),
+                             ("٥٠٪", ["٥٠", "٪"]),
+                             ("12:30", ["12", ":", "30"]),
+                             ("١٢/٥/٢٠٢٦", ["١٢", "/", "٥", "/", "٢٠٢٦"]),
+                             ("2026-12-28", ["2026", "-", "12", "-", "28"]),
+                             ("١،٢،٣", ["١", "،", "٢", "،", "٣"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_number_in_other_special_tokens(self):
+        for text, tokens in [("https://x.com/1.5", ["https://x.com/1.5"]),
+                             ("a1.5@x.com", ["a1.5@x.com"]),
+                             ("#12,500", ["#", "12,500"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
+    def test_number_with_location(self):
+        self.assertEqual(locate("السعر 12,500.75 ريال"), [
+            {"token": "السعر", "start": 0, "end": 5},
+            {"token": "12,500.75", "start": 6, "end": 15},
+            {"token": "ريال", "start": 16, "end": 20}])
+
+    def test_long_input_is_fast(self):
+        for text in ["1," * 50000,
+                     "1" * 100000 + ".",
+                     ".1" * 50000,
+                     "1,1" * 33333 + "a",
+                     "1,1" * 33333 + "\u064e"]:
+            with self.subTest(text=text[:12]):
+                self.assertTrue(is_fast(tokenize, text))
 
 class DefaultTestCase(unittest.TestCase):
 
