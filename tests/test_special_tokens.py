@@ -432,6 +432,17 @@ class TokenizeNumberTestCase(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(tokenize(text), tokens)
 
+    def test_number_start(self):
+        # a number may follow a word and a separator, but does not start in the
+        # middle of another number or after two separators in a row
+        for text, tokens in [("انتهى.1,500 زائر", ["انتهى", ".", "1,500", "زائر"]),
+                             ("1.5,000", ["1.5,000"]),
+                             ("1..2,3", ["1", "..", "2", ",", "3"]),
+                             ("1,,2.5", ["1", ",,", "2", ".", "5"]),
+                             ("...12,500", ["...", "12", ",", "500"])]:
+            with self.subTest(text=text):
+                self.assertEqual(tokenize(text), tokens)
+
     def test_number_in_other_special_tokens(self):
         for text, tokens in [("https://x.com/1.5", ["https://x.com/1.5"]),
                              ("a1.5@x.com", ["a1.5@x.com"]),

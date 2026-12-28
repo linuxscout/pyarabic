@@ -328,12 +328,16 @@ HASHTAG_PATTERN = (r"(?<![A-Za-z0-9_#&])#(?=[\w" + _MARKS + r"]*[^\W\d_])"
 # A number with a letter or a haraka attached on either side is left as it
 # was (v2.0, 1,000a, وَ١٢٫٥, ١٢٫٥َكلمة), and so is a number next to a digit
 # of another system (1.5.२): the match does not stop before a separator and
-# a digit, so no part of 12,500.75ريال is taken. Numbers without a separator
-# are already one token. Signs, percent signs, times and dates are not part
-# of a number.
+# a digit, so no part of 12,500.75ريال is taken. A number does not start in
+# the middle of another one or after two separators in a row (1..2,3), but
+# may follow a word and a separator (انتهى.1,500). Numbers without a
+# separator are already one token. Signs, percent signs, times and dates are
+# not part of a number.
 _DIGIT = r"[0-9\u0660-\u0669\u06f0-\u06f9]"
-_NUMBER_SEP = r"[.,\u066b\u066c]"
-NUMBER_PATTERN = (r"(?<![\w.,\u066b\u066c" + _MARKS + "])"
+_NUMBER_SEP_CHARS = r".,\u066b\u066c"
+_NUMBER_SEP = "[" + _NUMBER_SEP_CHARS + "]"
+NUMBER_PATTERN = (r"(?<![\w" + _MARKS + "])"
+                  r"(?<![\d" + _NUMBER_SEP_CHARS + "]" + _NUMBER_SEP + ")"
                   + _DIGIT + "+(?:" + _NUMBER_SEP + _DIGIT + "+)+"
                   r"(?![\w" + _MARKS + "]|" + _NUMBER_SEP + r"\d)")
 # One group around all the patterns: split() returns every group, and
