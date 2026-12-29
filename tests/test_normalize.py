@@ -119,6 +119,19 @@ class NormalizeTestCase(unittest.TestCase):
             self.assertEqual(normalize.reduce_repeated_letters(word, max_repeat=2), word)
 
 
+    def test_reduce_repeated_letters_max_repeat_not_an_integer(self):
+        """Test reduce_repeated_letters rejects a max_repeat that is not an integer"""
+        for max_repeat in (2.5, 2.0, "2", None):
+            for text in ("هههه", "abc"):
+                with self.subTest(max_repeat=max_repeat, text=text):
+                    with self.assertRaises(TypeError):
+                        normalize.reduce_repeated_letters(text, max_repeat=max_repeat)
+        # True and False are integers below 2
+        for max_repeat in (True, False):
+            with self.assertRaises(ValueError):
+                normalize.reduce_repeated_letters("هههه", max_repeat=max_repeat)
+
+
 
 if __name__ == '__main__':
     unittest.main()
