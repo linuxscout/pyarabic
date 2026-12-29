@@ -7,6 +7,79 @@ from pyarabic import normalize
 class NormalizeTestCase(unittest.TestCase):
     """Tests for `normalize.py`."""
 
+    def test_strip_quranic_marks(self):
+        """Test strip_quranic_marks removes Quranic marks and keeps harakat"""
+        self.assertEqual(normalize.strip_quranic_marks(u"أَمْرِهِۦ"), u"أَمْرِهِ")        # small Yeh
+        self.assertEqual(normalize.strip_quranic_marks(u"أَنَّهُۥ"), u"أَنَّهُ")          # small Waw
+        self.assertEqual(normalize.strip_quranic_marks(u"عِبَادِهِۦٓ"), u"عِبَادِهِ")    # Maddah above
+        self.assertEqual(normalize.strip_quranic_marks(u"أَنَا۠"), u"أَنَا")            # small high zero
+        self.assertEqual(normalize.strip_quranic_marks(u"لِلَّهِ۝۞۩"), u"لِلَّهِ")       # ayah, hizb, sajdah
+
+    def test_strip_quranic_marks_sajdah_overline(self):
+        """Test strip_quranic_marks removes the overline over the words of a sajdah verse"""
+        # 96:19 in the Quran Academy text, where وَٱسۡجُدۡ is overlined
+        text = u"كَلَّا لَا تُطِعۡهُ وَ\u0305ٱ\u0305سۡ\u0305جُ\u0305دۡ\u0305 وَٱقۡتَرِب"
+        self.assertEqual(normalize.strip_quranic_marks(text), u"كَلَّا لَا تُطِعهُ وَاسجُد وَاقتَرِب")
+
+    def test_strip_quranic_marks_keeps_standard_text(self):
+        """Test strip_quranic_marks does not change standard text"""
+        for text in [u"القرآن الكريم آية آمنوا",  # Alef Madda as a letter
+                     u"الْقُرْآنُ",
+                     u"عَلَىٰ هٰذا الرَّحْمٰنُ",     # Small Alef alone
+                     u"سألَ",
+                     u""]:
+            self.assertEqual(normalize.strip_quranic_marks(text), text)
+
+    def test_strip_quranic_marks_alef_wasla(self):
+        """Test strip_quranic_marks turns Alef Wasla into Alef"""
+        self.assertEqual(normalize.strip_quranic_marks(u"بِٱلرُّوحِ"), u"بِالرُّوحِ")
+
+    def test_strip_quranic_marks_small_alef_maddah(self):
+        """Test strip_quranic_marks turns Small Alef with Maddah into Alef"""
+        self.assertEqual(normalize.strip_quranic_marks(u"ٱلْمَلَٰٓئِكَةَ"), u"الْمَلَائِكَةَ")
+
+    def test_strip_quranic_marks_madd_alef(self):
+        """Test strip_quranic_marks turns the madd Alef into Alef"""
+        self.assertEqual(normalize.strip_quranic_marks(u"يَشَآءُ"), u"يَشَاءُ")        # before a Hamza
+        self.assertEqual(normalize.strip_quranic_marks(u"لَآ إِلَّآ"), u"لَا إِلَّا")    # end of a word
+
+    def test_strip_quranic_marks_silent_alef(self):
+        """Test strip_quranic_marks removes the Sukun on a silent Alef"""
+        self.assertEqual(normalize.strip_quranic_marks(u"أَنذِرُوٓاْ"), u"أَنذِرُوا")
+
+    def test_strip_quranic_marks_verse(self):
+        """Test strip_quranic_marks on the Uthmani verse of issue #60"""
+        text = (u"يُنَزِّلُ ٱلْمَلَٰٓئِكَةَ بِٱلرُّوحِ مِنْ أَمْرِهِۦ عَلَىٰ مَن يَشَآءُ "
+                u"مِنْ عِبَادِهِۦٓ أَنْ أَنذِرُوٓاْ أَنَّهُۥ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱتَّقُونِ")
+        expected = (u"يُنَزِّلُ الْمَلَائِكَةَ بِالرُّوحِ مِنْ أَمْرِهِ عَلَىٰ مَن يَشَاءُ "
+                    u"مِنْ عِبَادِهِ أَنْ أَنذِرُوا أَنَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاتَّقُونِ")
+        self.assertEqual(normalize.strip_quranic_marks(text), expected)
+
+    def test_strip_quranic_marks_standalone_signs(self):
+        """Test strip_quranic_marks removes a sign written as a word with one space"""
+        cases = [
+            (u"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",   # waqf sign
+             u"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا"),
+            (u"كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩",                       # sajdah sign
+             u"كَلَّا لَا تُطِعْهُ وَاسْجُدْ وَاقْتَرِب"),
+            (u"۞ وَٱلْعَصْرِ", u"وَالْعَصْرِ"),                                 # at the start of a line
+        ]
+        for text, expected in cases:
+            self.assertEqual(normalize.strip_quranic_marks(text), expected)
+
+    def test_strip_quranic_marks_tatweel_carrier(self):
+        """Test strip_quranic_marks removes a tatweel that carries a Small Alef or a small letter"""
+        cases = [
+            (u"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ", u"الْحَمْدُ لِلَّهِ رَبِّ الْعَٰلَمِينَ"),   # Small Alef
+            (u"وَٱلصَّـٰٓفَّـٰتِ صَفًّا", u"وَالصَّافَّٰتِ صَفًّا"),                    # Small Alef with Maddah
+            (u"ٱلنَّبِيِّـۧنَ", u"النَّبِيِّنَ"),                                    # small high Yeh
+        ]
+        for text, expected in cases:
+            self.assertEqual(normalize.strip_quranic_marks(text), expected)
+        for text in [u"شَيْـًٔا",           # tatweel carrying a Hamza
+                     u"الـلـغـة"]:          # tatweel in standard text
+            self.assertEqual(normalize.strip_quranic_marks(text), text)
+
     def test_normalize_searchtext(self):
         """Test that ALEF MAKSURA becomes YEH, as the docstring states"""
         self.assertEqual(

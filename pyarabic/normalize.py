@@ -134,6 +134,70 @@ def normalize_spellerrors(text):
     text = re.sub(u'[%s]' % arabconst.TEH_MARBUTA, arabconst.HEH, text)
     return re.sub(u'[%s]' % arabconst.ALEF_MAKSURA, arabconst.YEH, text)
 
+#--------------------------------------
+# Quranic marks: honorific signs, Maddah above, waqf signs and small high
+# letters, small Waw and Yeh, end of ayah, rub el hizb and sajdah signs,
+# the overline that some texts draw over the words of a sajdah verse
+# (U+0305 COMBINING OVERLINE), and the Quranic marks of Arabic Extended-A
+QURANIC_MARKS = r"[\u0305\u0610-\u061A\u0653\u06D6-\u06ED\u08D3-\u08FF]"
+# A mark written as a separate word, as waqf signs are in Tanzil text, is
+# removed with one space: the space after it at the start of a line, the
+# space before it elsewhere.
+QURANIC_MARKS_PATTERN = re.compile(r"^%s+(?: |$)| %s+(?= |$)|%s"
+                                   % (QURANIC_MARKS, QURANIC_MARKS, QURANIC_MARKS),
+                                   re.MULTILINE)
+# Alef with Madda used as a prolongation (madd) sign in Uthmani text:
+# before a Hamza, or at the end of a word
+MADD_ALEF_PATTERN = re.compile(r"%s(?=[%s]|[^\u0621-\u064A]|$)"
+                               % (arabconst.ALEF_MADDA, "".join(arabconst.HAMZAT)))
+# Tatweel used in Uthmani text only to carry a Small Alef, a small Waw or a
+# small Yeh
+TATWEEL_CARRIER_PATTERN = re.compile(r"%s(?=[\u0670\u06E5-\u06E7])" % arabconst.TATWEEL)
+
+def strip_quranic_marks(text):
+    """Strip Quranic marks from a text, and convert the Uthmani spelling
+    marks into standard spelling. Harakat and Shadda are kept.
+    The changes are :
+        - Quranic marks are removed: Maddah above, waqf signs, small high
+          letters, small Waw and small Yeh, end of ayah, rub el hizb and
+          sajdah signs, and the overline drawn over the words of a sajdah
+          verse.
+        - Alef Wasla becomes Alef: ٱ -> ا
+        - Small Alef with Maddah becomes Alef: ٰٓ -> ا
+        - Alef with Madda used as a prolongation sign, before a Hamza or
+          at the end of a word, becomes Alef: يَشَآءُ -> يَشَاءُ
+        - Sukun on Alef (silent Alef) is removed: اْ -> ا
+        - Tatweel that only carries a Small Alef or a small letter is
+          removed: الْعَـٰلَمِينَ -> الْعَٰلَمِينَ
+    The Small Alef alone is kept, as in عَلَىٰ.
+    A mark written as a separate word, such as a waqf sign, is removed
+    with the space before it.
+    Small Waw and small Yeh are removed even where the standard spelling
+    writes a full letter: دَاوُۥدَ gives دَاوُدَ, not داوود.
+
+    Example:
+        >>> text = u"وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"
+        >>> strip_quranic_marks(text)
+        وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ
+        >>> text = u"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا"
+        >>> strip_quranic_marks(text)
+        فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا
+
+    @param text: arabic text.
+    @type text: unicode.
+    @return: return a stripped text.
+    @rtype: unicode.
+    """
+    if not text:
+        return text
+    text = text.replace(arabconst.ALEF_WASLA, arabconst.ALEF)
+    text = TATWEEL_CARRIER_PATTERN.sub('', text)
+    text = text.replace(arabconst.SMALL_ALEF + arabconst.MADDA_ABOVE, arabconst.ALEF)
+    text = QURANIC_MARKS_PATTERN.sub('', text)
+    text = MADD_ALEF_PATTERN.sub(arabconst.ALEF, text)
+    text = text.replace(arabconst.ALEF + arabconst.SUKUN, arabconst.ALEF)
+    return text
+
 ######################################################################
 #{ Normalize One Function
 ######################################################################
