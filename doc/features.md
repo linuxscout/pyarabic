@@ -490,6 +490,32 @@ Convert arabic text into number, for example convert تسعة وعشرون = >29
 523
 ```
 
+* تصحيح العبارات العددية
+
+`autocorrect_number_phrase()` reads the number in a number phrase and
+writes it again correctly, for the given gender and case. Give it the
+number phrase alone: other words are not kept.
+
+The functions that read numbers in a text are also methods of the
+`TextNumber` class: `text2number()`, `extract_number_phrases()`,
+`extract_number_context()`, `detect_number_phrases_position()`,
+`detect_numbers()` and `pre_tashkeel_number()`.
+`autocorrect_number_phrase()` is its `autocorrect()` method.
+
+```python
+>>> from pyarabic.number import autocorrect_number_phrase, TextNumber
+>>> from pyarabic.number import GENDER_FM, CASE_NSB
+>>> autocorrect_number_phrase("ثلاث الاف وخمسمئة وسبع وعشرين")
+ثلاثة آلاف وخمسمئة وسبعة وعشرون
+>>> autocorrect_number_phrase("اثنا عشر", gender=GENDER_FM, inflection=CASE_NSB)
+اثنتي عشرة
+>>> tn = TextNumber()
+>>> tn.text2number("ثلاثة عشر")
+13
+>>> tn.autocorrect("ثلاثة عشر", gender=GENDER_FM)
+ثلاث عشرة
+```
+
 * تشكيل جملة كلمات عددية
 Vocalize a number words clause
 
