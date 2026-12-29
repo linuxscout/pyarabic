@@ -69,6 +69,57 @@ def strip_tatweel(text):
 
 
 #--------------------------------------
+# A run of the same Arabic letter, as in an elongated word (جمييييل) or in
+# laughter (ههههه). A letter followed by a mark is not part of a run, so a
+# mark is never moved to another letter.
+# The marks are listed explicitly, so they are the same on every Python
+# version: the Arabic combining marks up to Unicode 15.1 (harakat, shadda,
+# sukun, superscript alef, Maddah and hamza above and below, and Quranic
+# marks), and the combining marks of other scripts that strip_decoration()
+# removes, as in decorated text (ال͠ع͠رب).
+_COMBINING_MARKS = (r"\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4"
+                    r"\u06E7\u06E8\u06EA-\u06ED\u0898-\u089F\u08CA-\u08E1\u08E3-\u08FF"
+                    r"\U00010EFD-\U00010EFF"
+                    r"\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE20-\uFE2F")
+REPEATED_LETTER_PATTERN = re.compile(r"([%s])(?:\1(?![%s]))+"
+                                     % (arabconst.LETTERS, _COMBINING_MARKS))
+
+
+def reduce_repeated_letters(text, max_repeat=3):
+    """
+    Reduce a run of the same Arabic letter to at most max_repeat letters, as
+    in elongated words and laughter in informal text such as social media.
+    The elongation carries meaning (emphasis, laughter, hesitation), and this
+    removes some of it.
+
+    Only Arabic letters are reduced: tatweel, digits, punctuation, emoji and
+    Latin letters are kept. A letter followed by a mark is not part of a run.
+    Tatweel hides a repeat: strip it first with strip_tatweel().
+
+    Example:
+        >>> reduce_repeated_letters("هههههههه")
+        ههه
+        >>> reduce_repeated_letters("جمييييييل", max_repeat=2)
+        جمييل
+
+    @param text: arabic text.
+    @type text: unicode.
+    @param max_repeat: the most times a letter is repeated. Default 3.
+    @type max_repeat: int.
+    @return: return a reduced text.
+    @rtype: unicode.
+
+    """
+    if not text:
+        return text
+
+    def shorten(match):
+        unit = match.group(1)
+        return unit * min(len(match.group()) // len(unit), max_repeat)
+    return REPEATED_LETTER_PATTERN.sub(shorten, text)
+
+
+#--------------------------------------
 def normalize_hamza(text):
     """Normalize Hamza forms into one form, and return a result text.
     The converted letters are :
