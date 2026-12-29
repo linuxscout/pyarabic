@@ -481,6 +481,23 @@ its Arabic name: "مرفوع", "منصوب" or "مجرور".
 اثنتي عشرة
 ```
 
+- تشكيل الأعداد المكتوبة بالحروف
+
+Write a number in words with harakat, using the `ArNumbers` class. The
+class takes the same gender and case options as `number2text()`.
+
+``` python
+>>> from pyarabic.number import ArNumbers, GENDER_FM, CASE_NSB
+>>> converter = ArNumbers()
+>>> converter.enable_vocalization()
+>>> converter.int2str("523")
+خَمْسُمِئَةٍ وَثَلَاثَةٌ وَعِشْرُونَ
+>>> converter = ArNumbers(gender=GENDER_FM, case=CASE_NSB)
+>>> converter.enable_vocalization()
+>>> converter.int2str("13")
+ثَلَاثَ عَشْرَةَ
+```
+
 - تحويل عدد إلى كلمات ترتيبية Convert number to ordinal words
 
 ``` python
