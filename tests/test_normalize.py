@@ -1,5 +1,6 @@
 #!/usr/bin/python
 # -*- coding=utf-8 -*-
+import unicodedata
 import unittest
 from pyarabic import normalize
 
@@ -130,6 +131,40 @@ class NormalizeTestCase(unittest.TestCase):
         for max_repeat in (True, False):
             with self.assertRaises(ValueError):
                 normalize.reduce_repeated_letters("هههه", max_repeat=max_repeat)
+
+
+    def test_reduce_repeated_letters_harakat(self):
+        """Test reduce_repeated_letters on letters with marks"""
+        cases = [
+            ("يَيَيَيَيَ", 2, "يَيَ"),
+            ("يَيَيَيَيَ", 3, "يَيَيَ"),
+            ("حُلووووو", 2, "حُلوو"),
+            ("مُممم", 2, "مُمم"),                  # the first Meem, with a Damma, is not a repeat
+            ("مَّمَّمَّ", 2, "مَّمَّ"),                # a unit with two marks
+            ("مَمَمَمُمُمُ", 2, "مَمَمُمُ"),
+            ("مَمَمَمَّ", 2, "مَمَمَّ"),          # the last Meem, with a shadda, is not a repeat
+            ("ووُوُوُو", 2, "ووُوُو"),          # a plain Waw is not a repeat of a Waw with Damma
+            ("مُحَمَّد", 2, "مُحَمَّد"),
+            ("مُمٌمًمَمَمٌ", 2, "مُمٌمًمَمَمٌ"),    # different harakat
+            ("\u0627\u0653" * 4 + "ه", 3, "\u0627\u0653" * 3 + "ه"),   # alef and Maddah above
+            ("هَ" * 100000, 3, "هَهَهَ"),
+        ]
+        for text, max_repeat, expected in cases:
+            with self.subTest(text=text[:12]):
+                self.assertEqual(normalize.reduce_repeated_letters(text, max_repeat=max_repeat),
+                                 expected)
+        # different harakat hide a repeat: strip them first
+        text = normalize.strip_tashkeel("مُمٌمًمَمَمٌ")
+        self.assertEqual(normalize.reduce_repeated_letters(text), "ممم")
+
+    def test_reduce_repeated_letters_mark_order(self):
+        """Test reduce_repeated_letters compares units code point by code point"""
+        shadda_fatha, fatha_shadda = "\u0645\u0651\u064e", "\u0645\u064e\u0651"
+        mixed = (shadda_fatha + fatha_shadda) * 2
+        self.assertEqual(normalize.reduce_repeated_letters(mixed, max_repeat=2), mixed)
+        # NFC puts the marks in one order
+        self.assertEqual(normalize.reduce_repeated_letters(unicodedata.normalize("NFC", mixed),
+                                                    max_repeat=2), fatha_shadda * 2)
 
 
 

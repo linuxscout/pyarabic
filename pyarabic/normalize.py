@@ -70,8 +70,9 @@ def strip_tatweel(text):
 
 #--------------------------------------
 # A run of the same Arabic letter, as in an elongated word (جمييييل) or in
-# laughter (ههههه). A letter followed by a mark is not part of a run, so a
-# mark is never moved to another letter.
+# laughter (ههههه). A letter and its marks form one unit, and only
+# consecutive identical units are a run: يَيَيَيَ is a run, مُمٌمًمَ is not.
+# A unit is never cut, so a mark is never removed or moved to another letter.
 # The marks are listed explicitly, so they are the same on every Python
 # version: the Arabic combining marks up to Unicode 15.1 (harakat, shadda,
 # sukun, superscript alef, Maddah and hamza above and below, and Quranic
@@ -81,8 +82,8 @@ _COMBINING_MARKS = (r"\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4
                     r"\u06E7\u06E8\u06EA-\u06ED\u0898-\u089F\u08CA-\u08E1\u08E3-\u08FF"
                     r"\U00010EFD-\U00010EFF"
                     r"\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE20-\uFE2F")
-REPEATED_LETTER_PATTERN = re.compile(r"([%s])(?:\1(?![%s]))+"
-                                     % (arabconst.LETTERS, _COMBINING_MARKS))
+REPEATED_LETTER_PATTERN = re.compile(r"([%s][%s]*)(?:\1(?![%s]))+"
+                                     % (arabconst.LETTERS, _COMBINING_MARKS, _COMBINING_MARKS))
 
 
 def reduce_repeated_letters(text, max_repeat=3):
@@ -93,8 +94,12 @@ def reduce_repeated_letters(text, max_repeat=3):
     removes some of it.
 
     Only Arabic letters are reduced: tatweel, digits, punctuation, emoji and
-    Latin letters are kept. A letter followed by a mark is not part of a run.
-    Tatweel hides a repeat: strip it first with strip_tatweel().
+    Latin letters are kept. A letter and its combining marks form one unit.
+    Only consecutive identical units are considered repetitions, so marks
+    are never removed or moved. Units are compared code point by code
+    point: normalize the text first (NFC) if the order of its marks varies.
+    Tatweel and different harakat hide a repeat: strip them first with
+    strip_tatweel() and strip_tashkeel().
 
     max_repeat is an integer of at least 2, as some words have the same
     letter twice: الله, الليل, مما.
@@ -104,6 +109,8 @@ def reduce_repeated_letters(text, max_repeat=3):
         ههه
         >>> reduce_repeated_letters("جمييييييل", max_repeat=2)
         جمييل
+        >>> reduce_repeated_letters("يَيَيَيَيَ", max_repeat=2)
+        يَيَ
 
     @param text: arabic text.
     @type text: unicode.
