@@ -198,6 +198,40 @@ def strip_quranic_marks(text):
     text = text.replace(arabconst.ALEF + arabconst.SUKUN, arabconst.ALEF)
     return text
 
+#--------------------------------------
+# Decoration added to Arabic letters: Heh Goal used as a fake tatweel (and its
+# presentation forms), non-Arabic combining marks, harakat, Small Alef and
+# tatweel. The combining Hamza above and below (U+0654, U+0655) are kept.
+DECORATION_PATTERN = re.compile(r"[\u06C1\uFBA6-\uFBA9"
+                                r"\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE20-\uFE2F"
+                                r"\u064B-\u0653\u0656-\u065F\u0670\u0640]")
+
+def strip_decoration(text):
+    """Strip decoration added to Arabic letters, as in decorated names
+    on social media. The stripped marks are :
+        - Heh Goal used as a fake tatweel: الہلہغہة -> اللغة
+        - Non-Arabic combining marks: ال͠ل͠غ͠ة -> اللغة
+        - Harakat, Shadda and Small Alef, which decoration tools add
+          freely: الہٰلہٰغة -> اللغة
+        - Tatweel
+    Harakat are removed too, so this function is meant for decorated
+    text, not for vocalized text.
+    Symbols such as hearts are not removed.
+
+    Example:
+        >>> text = u"الہلہغہة ال͠ع͠رب͠ي͠ة"
+        >>> strip_decoration(text)
+        اللغة العربية
+
+    @param text: arabic text.
+    @type text: unicode.
+    @return: return a stripped text.
+    @rtype: unicode.
+    """
+    if not text:
+        return text
+    return DECORATION_PATTERN.sub('', text)
+
 ######################################################################
 #{ Normalize One Function
 ######################################################################

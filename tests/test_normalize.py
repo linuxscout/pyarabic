@@ -80,6 +80,25 @@ class NormalizeTestCase(unittest.TestCase):
                      u"الـلـغـة"]:          # tatweel in standard text
             self.assertEqual(normalize.strip_quranic_marks(text), text)
 
+    def test_strip_decoration(self):
+        """Test strip_decoration on decorated text"""
+        for text in [u"الہلہغہة الہعہربيہة",      # Heh Goal as a fake tatweel
+                     u"ال͠ل͠غ͠ة ال͠ع͠رب͠ي͠ة",          # combining double tilde
+                     u"ال̲ل̲غ̲ة ال̲ع̲ر̲ب̲ي̲ة",          # combining low line
+                     u"الـلـغـة الـعـربـيـة"]:     # tatweel
+            self.assertEqual(normalize.strip_decoration(text), u"اللغة العربية")
+
+    def test_strip_decoration_keeps_letters(self):
+        """Test strip_decoration keeps plain letters"""
+        self.assertEqual(normalize.strip_decoration(u"اللغة العربية"), u"اللغة العربية")
+
+    def test_strip_decoration_harakat(self):
+        """Test strip_decoration removes harakat and Small Alef, keeps combining Hamza"""
+        self.assertEqual(normalize.strip_decoration(u"الہٰلہٰغة الہٰعربٰٰيٰة"), u"اللغة العربية")
+        self.assertEqual(normalize.strip_decoration(u"عٍحٍ قٌ"), u"عح ق")
+        decomposed_alef_hamza = u"\u0627\u0654"   # أ in decomposed (NFD) form
+        self.assertEqual(normalize.strip_decoration(decomposed_alef_hamza), decomposed_alef_hamza)
+
     def test_normalize_searchtext(self):
         """Test that ALEF MAKSURA becomes YEH, as the docstring states"""
         self.assertEqual(
