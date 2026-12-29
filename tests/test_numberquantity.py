@@ -71,7 +71,7 @@ class NumberQuantityTestCase(unittest.TestCase):
             for unity, number, words, message, expected in test_data:
                 with self.subTest(unity=unity,
                                   number=number):
-                    self.compare(number, unity, words, group, expected)
+                    self.compare(unity, number, words, group, expected)
     @unittest.skip("skipping this test")
     def test_gender_unvocalized_marfou3(self):
         self.converter.set_marfou3()
