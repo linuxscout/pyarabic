@@ -418,6 +418,24 @@ Convert number to words
 مئة و خمسة وعشرون
 
 ```
+* تحويل عدد إلى كلمات مع تحديد الجنس والحالة الإعرابية
+
+Convert a number to words for a feminine counted noun with
+`gender=GENDER_FM`, and in the accusative or genitive case with
+`inflection=CASE_NSB` or `inflection=CASE_JR`. The default is masculine
+and nominative (`GENDER_ML`, `CASE_RF3`). The case can also be given by
+its Arabic name: "مرفوع", "منصوب" or "مجرور".
+
+```python
+>>> from pyarabic.number import number2text, GENDER_FM, CASE_NSB
+>>> number2text(523, gender=GENDER_FM)
+خمسمئة وثلاث وعشرون
+>>> number2text(22, inflection=CASE_NSB)
+اثنين وعشرين
+>>> number2text(12, gender=GENDER_FM, inflection="مجرور")
+اثنتي عشرة
+```
+
 * تحويل عدد إلى كلمات ترتيبية
 Convert number to ordinal words
 
