@@ -156,6 +156,14 @@ TestData_mansoub_GROUPS = {
     (FEMININE, '23', u"الثالثة والعشرين", "", CORRECT),
     (FEMININE, '99', u"التاسعة والتسعين", "", CORRECT),
 ],
+"accusative units":[
+    # واحدا and ثمانيا are accusative forms, they gave الواحدا and الثمانيا
+    (MASCULINE, '21', u"الحادي والعشرين", "", CORRECT),
+    (MASCULINE, '91', u"الحادي والتسعين", "", CORRECT),
+    (MASCULINE, '21000', u"الحادي والعشرين ألفا", "", CORRECT),
+    (FEMININE, '8', u"الثامنة", "", CORRECT),
+    (FEMININE, '28', u"الثامنة والعشرين", "", CORRECT),
+],
 "tens":[
     (FEMININE, '30', u"الثلاثين", "", CORRECT),
     (MASCULINE, '90', u"التسعين", "", CORRECT),
