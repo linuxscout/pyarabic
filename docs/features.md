@@ -68,7 +68,7 @@ Strip Quranic marks, and convert Uthmani spelling marks (Alef Wasla,
 Madda) into standard spelling. Harakat are kept.
 
 ``` python
->>> from pyarabic.araby import strip_quranic_marks
+>>> from pyarabic.normalize import strip_quranic_marks
 >>> text = u"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا"
 >>> strip_quranic_marks(text)
 فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا
@@ -80,7 +80,7 @@ Strip decoration added to Arabic letters (Heh Goal used as a fake
 tatweel, combining marks, harakat, tatweel).
 
 ``` python
->>> from pyarabic.araby import strip_decoration
+>>> from pyarabic.normalize import strip_decoration
 >>> text = u"الہلہغہة ال͠ع͠رب͠ي͠ة"
 >>> strip_decoration(text)
 اللغة العربية
@@ -93,7 +93,7 @@ and keycaps. Text symbols such as © and arrows are removed only when
 shown as emoji.
 
 ``` python
->>> from pyarabic.araby import strip_emoji
+>>> from pyarabic.normalize import strip_emoji
 >>> text = u"عائلة 👨‍👩‍👧‍👦 ومهندس 👩🏽‍💻"
 >>> strip_emoji(text)
 عائلة ومهندس
