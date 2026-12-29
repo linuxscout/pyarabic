@@ -144,6 +144,22 @@ class NumberQuantityTestCase(unittest.TestCase):
             with self.subTest(number=number):
                 self.assertEqual(self.converter.number2quantity(number, "دينار"), words)
 
+    def test_number2quantity_vocalized(self):
+        """number2quantity() vocalizes the unit with the number"""
+        cases = [
+            ("دينار", "1", "دِينَارٌ"),
+            ("دينار", "2", "دِينَارَانِ"),
+            ("دينار", "3", "ثَلَاثَةُ دَنَانِيرَ"),
+            ("دينار", "25", "خَمْسَةٌ وَعِشْرُونَ دِينَارًا"),
+            ("دينار", "2000", "أَلْفَا دِينَارٍ"),
+            ("ليرة", "3", "ثَلَاثُ لِيرَاتٍ"),
+            ("ليرة", "11", "إِحْدَى عَشْرَةَ لِيرَةً"),
+        ]
+        for unity, number, words in cases:
+            with self.subTest(unity=unity, number=number):
+                converter = nq.NumberQuantity()
+                self.assertEqual(converter.number2quantity(number, unity, vocalized=True), words)
+
     # -------------------------
     # Unit validation
     # -------------------------

@@ -158,7 +158,7 @@ class NumberQuantity(nb.ArNumbers):
         """
         inflection = tags.get("inflection", nb.CASE_RF3)
         number_tag = tags.get("number_tag", nbconst.NumberTag.SINGULAR)
-        vocalized = tags.get("vocalized")
+        vocalized = self.vocalized
 
         # ntag_key = self.map_number_tag(number_tag)
         ntag_key = self.map_number_tag(number_tag)
