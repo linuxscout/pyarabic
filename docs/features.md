@@ -637,6 +637,41 @@ Vocalized a number clauses in a text.
 وجدت خَمْسمِئَة وَثَلاثَة وَعِشْرِينَ دينارا فاشتريت ثَلاثَةَ عَشَرَ دفترا
 ```
 
+- تحويل عدد مع المعدود
+
+`NumberQuantity` writes a number with its unit (the counted noun), and
+makes them agree: the number takes the gender of the unit, and the unit
+takes the form the number calls for (dual, plural, or singular in the
+accusative or genitive). The case is given as for `number2text()`.
+
+The unit must be one of these units:
+
+| النوع | الوحدات |
+|:---|:---|
+| الزمن | يوم، ليلة، أسبوع، شهر، سنة، عام |
+| الطول | شبر، ذراع، بوصة، ميل، فرسخ، كيلومتر |
+| الوزن والحجم | رطل، كيلوغرام، لتر |
+| العملات | دينار، درهم، ريال، جنيه، ليرة، دولار، يورو، قرش، فلس، هللة، سنتيم |
+| أخرى | درجة، صفحة، نقطة |
+
+``` python
+>>> from pyarabic.numberquantity import NumberQuantity
+>>> from pyarabic.number import CASE_NSB
+>>> converter = NumberQuantity()
+>>> converter.number2quantity("3", "دينار")
+ثلاثة دنانير
+>>> converter.number2quantity("3", "ليرة")
+ثلاث ليرات
+>>> converter.number2quantity("11", "ليرة")
+إحدى عشرة ليرة
+>>> converter.number2quantity("25", "دينار")
+خمسة وعشرون دينارا
+>>> converter.number2quantity("2000", "دينار", CASE_NSB)
+ألفي دينار
+>>> converter.is_available_unit("دينار")
+True
+```
+
 # وظائف تنميط الأرقام
 
 تستعمل في العربية تنويعتين مشرقية ومغربية، وتنويعات أخرى مثل الفارسية
