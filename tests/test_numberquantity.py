@@ -132,6 +132,18 @@ class NumberQuantityTestCase(unittest.TestCase):
             with self.subTest(unity=unity, number=number):
                 self.compare(unity, number, words)
 
+    def test_number2quantity_int(self):
+        """number2quantity() takes an int, as number2text() does"""
+        cases = [
+            (3, "ثلاثة دنانير"),
+            (25, "خمسة وعشرون دينارا"),
+            (101, "مئة دينار ودينار"),
+            (3000, "ثلاثة آلاف دينار"),
+        ]
+        for number, words in cases:
+            with self.subTest(number=number):
+                self.assertEqual(self.converter.number2quantity(number, "دينار"), words)
+
     # -------------------------
     # Unit validation
     # -------------------------

@@ -300,7 +300,7 @@ class ArNumbers(object):
         """
          Spell integer number in Arabic idiom
          @param number: The number you want to spell in Arabic idiom
-         @type number: integer
+         @type number: integer, float or string
          @param  output_charset: (optional) Output charset [utf-8|windows-1256|iso-8859-6]
          default value is None (use set output charset)
          @type  output_charset: string
@@ -309,7 +309,7 @@ class ArNumbers(object):
          @return: The Arabic idiom that spells inserted number
          @rtype: string
          """
-        temp = number.split('.')
+        temp = str(number).split('.')
         string = self._int2str(temp[0])
         if len(temp) > 1:
             # Leading zeros of the decimal part are part of the value: 1.05 and 1.5
