@@ -8,6 +8,7 @@
 حذف الحركات كلها ماعدا الشدة|strip_harakat(text)
 حذف الحركة الأخيرة|strip_lastharaka(text)
 حذف التطويل| strip_tatweel(text)
+تقليص الحروف المكررة| reduce_repeated_letters(text)
 تنميط أشكال الهمزة المختلفة | normalize_hamza(text)
 تفريق كلمات النص |tokenize(text)
 تفريق جمل النص |sentence_tokenize(text)
@@ -114,6 +115,33 @@ Strip tatweel or Shadda from a text.
 >>> text = u"الشّمسيّة"
 >>> strip_shadda(text)
  الشمسية
+```
+
+* تقليص الحروف المكررة
+
+Reduce a run of the same Arabic letter to at most `max_repeat` letters (3 by default), as in elongated words and laughter in informal text such as social media. The elongation carries meaning (emphasis, laughter, hesitation), and this removes some of it: use it when matching or counting words matters more.
+
+```python
+>>> from pyarabic.normalize import reduce_repeated_letters
+>>> reduce_repeated_letters(u"هههههههه")
+ههه
+>>> reduce_repeated_letters(u"جمييييييل", max_repeat=2)
+جمييل
+>>> reduce_repeated_letters(u"يَيَيَيَيَ", max_repeat=2)
+يَيَ
+>>> reduce_repeated_letters(u"مُمٌمًمَمَمٌ")
+مُمٌمًمَمَمٌ
+```
+Only Arabic letters are reduced: tatweel, digits, punctuation, emoji and Latin letters are kept. A letter and its combining marks form one unit. Only consecutive identical units are considered repetitions, so marks are never removed or moved. Units are compared code point by code point, not by how they look: normalize the text first (`unicodedata.normalize("NFC", text)`) if the order of its marks varies. `max_repeat` must be an integer of at least 2, as some words have the same letter twice (الله, الليل, مما).
+
+`reduce_repeated_letters()` keeps tatweel and harakat: `strip_tatweel()` removes tatweel and `strip_tashkeel()` removes harakat. Tatweel and different harakat hide a repeat, so call them first to reduce it:
+
+```python
+>>> from pyarabic.normalize import strip_tatweel, strip_tashkeel
+>>> reduce_repeated_letters(strip_tatweel(u"جمييــيييل"))
+جميييل
+>>> reduce_repeated_letters(strip_tashkeel(u"مُمٌمًمَمَمٌ"))
+ممم
 ```
 
 * تنميط الحروف المركبة والهمزة
