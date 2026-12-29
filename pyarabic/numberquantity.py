@@ -17,9 +17,9 @@ class NumberQuantity(nb.ArNumbers):
         """
         return bool(unit in self.default_unity_table)
 
-    def show_available_units(self, unit):
+    def show_available_units(self):
         """
-        Show available units
+        Return the available units, with the custom units marked [custom]
         """
         units = list(self.default_unity_table.keys())
         custom_units = [unit+"[custom]" for unit in self.custom_unity_table]

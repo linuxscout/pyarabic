@@ -302,7 +302,9 @@ class NumberQuantityTestCase(unittest.TestCase):
         self.converter.add_custom_unit("دينار", self.dinar)
         self.converter.add_custom_unit("ليرة", self.lira)
 
-        units = self.converter.show_available_units("")
+        units = self.converter.show_available_units()
+
+        self.assertIn("سنة", units)
 
         self.assertIn("دينار[custom]", units)
         self.assertIn("ليرة[custom]", units)
