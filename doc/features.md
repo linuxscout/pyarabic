@@ -463,6 +463,24 @@ Convert number to ordinal words
 
 ```
 
+* تحويل عدد إلى كلمات ترتيبية مع تحديد الجنس والحالة الإعرابية
+
+`number2ordinal()` gives the feminine ordinal with `feminin=True`, and
+the accusative or genitive case with `case=CASE_NSB` or `case=CASE_JR`.
+The `NumberOrdinal` class does the same conversion.
+
+```python
+>>> from pyarabic.number import number2ordinal, NumberOrdinal, CASE_JR
+>>> number2ordinal(11, feminin=True)
+الحادية عشرة
+>>> number2ordinal(20, case=CASE_JR)
+العشرين
+>>> converter = NumberOrdinal()
+>>> converter.set_feminine()
+>>> converter.number2ordinal(3)
+الثالثة
+```
+
 * تحويل الكلمات إلى أعداد
 Convert arabic text into number, for example convert تسعة وعشرون = >29.
 
