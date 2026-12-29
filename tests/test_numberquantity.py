@@ -279,6 +279,21 @@ class NumberQuantityTestCase(unittest.TestCase):
         self.assertIn("دينار[custom]", units)
         self.assertIn("ليرة[custom]", units)
 
+    def test_number2quantity_dual_case(self):
+        """The unit of 2 takes the case of the number"""
+        cases = [
+            ("دينار", "2", nb.CASE_RF3, "ديناران"),
+            ("دينار", "2", nb.CASE_NSB, "دينارين"),
+            ("دينار", "2", nb.CASE_JR, "دينارين"),
+            ("ليرة", "2", nb.CASE_NSB, "ليرتين"),
+            ("دينار", "102", nb.CASE_NSB, "مئة دينار ودينارين"),
+            ("دينار", "1002", nb.CASE_JR, "ألف دينار ودينارين"),
+        ]
+        for unity, number, inflection, words in cases:
+            with self.subTest(unity=unity, number=number, inflection=inflection):
+                converter = nq.NumberQuantity()
+                self.assertEqual(converter.number2quantity(number, unity, inflection), words)
+
     # -------------------------
     # Number tags
     # -------------------------

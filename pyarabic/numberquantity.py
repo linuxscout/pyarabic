@@ -121,7 +121,9 @@ class NumberQuantity(nb.ArNumbers):
             self.enable_vocalization()
 
         text = self.int2str(number)
-        qty_tags, qty_tags_2nd = self._prepare_complement_tags(int(number), complement=True)
+        qty_tags, qty_tags_2nd = self._prepare_complement_tags(int(number),
+                                                               inflection=self.get_inflection(),
+                                                               complement=True)
         qword = self._get_quantity_words(number, unity, qty_tags)
         qword2nd = self._get_quantity_words(number, unity, qty_tags_2nd)
 
