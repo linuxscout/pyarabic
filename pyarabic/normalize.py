@@ -96,6 +96,9 @@ def reduce_repeated_letters(text, max_repeat=3):
     Latin letters are kept. A letter followed by a mark is not part of a run.
     Tatweel hides a repeat: strip it first with strip_tatweel().
 
+    max_repeat is at least 2, as some words have the same letter twice:
+    الله, الليل, مما.
+
     Example:
         >>> reduce_repeated_letters("هههههههه")
         ههه
@@ -108,8 +111,11 @@ def reduce_repeated_letters(text, max_repeat=3):
     @type max_repeat: int.
     @return: return a reduced text.
     @rtype: unicode.
+    @raise ValueError: if max_repeat is less than 2.
 
     """
+    if max_repeat < 2:
+        raise ValueError("max_repeat must be at least 2, not %r" % (max_repeat,))
     if not text:
         return text
 

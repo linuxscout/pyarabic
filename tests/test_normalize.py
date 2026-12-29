@@ -105,6 +105,20 @@ class NormalizeTestCase(unittest.TestCase):
                                  "مم" + char)
 
 
+    def test_reduce_repeated_letters_max_repeat_below_2(self):
+        """Test reduce_repeated_letters rejects a max_repeat below 2"""
+        for max_repeat in (1, 0, -1):
+            with self.assertRaises(ValueError):
+                normalize.reduce_repeated_letters("ههه", max_repeat=max_repeat)
+        with self.assertRaises(ValueError):
+            normalize.reduce_repeated_letters("", max_repeat=1)
+
+    def test_reduce_repeated_letters_keeps_words(self):
+        """Test reduce_repeated_letters keeps words with the same letter twice"""
+        for word in ["الله", "الليل", "مما", "إنني"]:
+            self.assertEqual(normalize.reduce_repeated_letters(word, max_repeat=2), word)
+
+
 
 if __name__ == '__main__':
     unittest.main()
