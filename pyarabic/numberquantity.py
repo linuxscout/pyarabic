@@ -112,13 +112,18 @@ class NumberQuantity(nb.ArNumbers):
         """
         Get word value by tag
         """
+        if vocalized and not self.vocalized:
+            # vocalize this call only
+            self.enable_vocalization()
+            try:
+                return self.number2quantity(number, unity, inflection)
+            finally:
+                self.vocalized = False
         # gender extract from the unity
         # inflection, input
 
         self.set_gender(self.get_unity_gender(unity))
         self.set_inflection(inflection)
-        if vocalized:
-            self.enable_vocalization()
 
         text = self.int2str(number)
         qty_tags, qty_tags_2nd = self._prepare_complement_tags(int(number),

@@ -241,6 +241,23 @@ class NumberQuantityTestCase(unittest.TestCase):
                 self.assertNotIn("<", vocalized)
                 self.assertEqual(araby.strip_tashkeel(vocalized), words)
 
+    def test_number2quantity_vocalized_one_call(self):
+        """vocalized=True vocalizes one call, not the next ones"""
+        converter = nq.NumberQuantity()
+        converter.number2quantity("3", "دينار", vocalized=True)
+        self.assertEqual(converter.number2quantity("3", "دينار"), "ثلاثة دنانير")
+        # enable_vocalization() still vocalizes every call
+        converter.enable_vocalization()
+        converter.number2quantity("3", "دينار", vocalized=True)
+        self.assertTrue(converter.number2quantity("3", "دينار").startswith("ثَلَاثَةُ"))
+
+    def test_number2quantity_vocalized_after_error(self):
+        """vocalized=True is turned off even when the call fails"""
+        converter = nq.NumberQuantity()
+        with self.assertRaises(ValueError):
+            converter.number2quantity("abc", "دينار", vocalized=True)
+        self.assertEqual(converter.number2quantity("3", "دينار"), "ثلاثة دنانير")
+
     # -------------------------
     # Unit template
     # -------------------------
