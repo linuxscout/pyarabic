@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding=utf-8 -*-
 import unittest
+import pyarabic.araby as araby
 import pyarabic.number as nb
 import pyarabic.numberquantity as nq
 import pyarabic.number_const as nbconst
@@ -230,6 +231,15 @@ class NumberQuantityTestCase(unittest.TestCase):
         self.assertFalse(
             self.converter.validate_unit(unit)
         )
+
+    def test_number2quantity_vocalized_placeholders(self):
+        """With vocalization, 101 and 1001 keep the unit and no placeholder"""
+        for number in ("101", "102", "1001", "1002", "2001", "3001", "3002"):
+            with self.subTest(number=number):
+                words = nq.NumberQuantity().number2quantity(number, "دينار")
+                vocalized = nq.NumberQuantity().number2quantity(number, "دينار", vocalized=True)
+                self.assertNotIn("<", vocalized)
+                self.assertEqual(araby.strip_tashkeel(vocalized), words)
 
     # -------------------------
     # Unit template

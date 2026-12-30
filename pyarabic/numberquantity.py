@@ -128,15 +128,18 @@ class NumberQuantity(nb.ArNumbers):
         qword2nd = self._get_quantity_words(number, unity, qty_tags_2nd)
 
         # حالة الواحد والاثنين
+        # int2str() writes the waw with a fatha when vocalized
+        waw = araby.WAW + araby.FATHA if self.vocalized else araby.WAW
+        joiner = " " + waw
         if text == "<EMPTY>":
             text = qword
         elif text.endswith("<EMPTY>"):
             qty1000_tags, _ = self._prepare_complement_tags(1000, complement=True)
             qword1000 = self._get_quantity_words(1000, unity, qty1000_tags)
-            text = text.replace("و<EMPTY>", nb.WAW_JOINER.join([qword1000,qword2nd]))
+            text = text.replace(waw + "<EMPTY>", joiner.join([qword1000,qword2nd]))
         elif text.endswith("<REPEAT>"):
-            text = text.replace("و<REPEAT>", "")
-            text += "" + nb.WAW_JOINER.join([qword, qword2nd])
+            text = text.replace(waw + "<REPEAT>", "")
+            text += joiner.join([qword, qword2nd])
         else:
             text += " " + qword
         return text
