@@ -149,6 +149,19 @@ class NumberQuantity(nb.ArNumbers):
         gender = nbconst.VOCALIZED_UNITY_TABLE.get(unity, {}).get("gender", nb.GENDER_ML)
         return nb.GENDER_FM if gender in ("مؤنث",2, "feminine") else nb.GENDER_ML
 
+    def _get_unity_table(self, unity=""):
+        """
+        Get the dictionary of a unit from the custom table if select_table
+        is "custom", else from the default table, or {} if it is not found
+        """
+        unit_nm = araby.strip_tashkeel(unity)
+        # lookup in customized table, then if not exist, lookup in default table,
+        # by this way, we allow to a user, to use it's own configuation,
+        # and override available units
+        if self.select_table == "custom":
+            return self.custom_unity_table.get(unit_nm, {})
+        return self.default_unity_table.get(unit_nm, {})
+
     def map_number_tag(self, num_code):
         mapping = {
             nbconst.NumberTag.SINGULAR:"مفرد",
@@ -170,13 +183,7 @@ class NumberQuantity(nb.ArNumbers):
         inf_tag_key = self.map_inflection(inflection)
 
         unit_nm = araby.strip_tashkeel(unity)
-        # lookup in customized table, then if not exist, lookup in default table,
-        # by this way, we allow to a user, to use it's own configuation,
-        # and override available units
-        if self.select_table == "custom":
-            unity_table = self.custom_unity_table.get(unit_nm, {})
-        else:
-            unity_table = self.default_unity_table.get(unit_nm, {})
+        unity_table = self._get_unity_table(unity)
 
         if not unity_table:
             # return a unity with tags
