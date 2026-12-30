@@ -403,6 +403,11 @@ class NumberTestCase(unittest.TestCase):
     def test_int2_str(self):
         an = nb.ArNumbers()
         self.assertEqual(an.int2str('125'), u"مئة وخمسة وعشرون")
+    def test_int2_str_number(self):
+        """int2str() takes an int or a float, as number2text() does"""
+        an = nb.ArNumbers()
+        self.assertEqual(an.int2str(125), u"مئة وخمسة وعشرون")
+        self.assertEqual(an.int2str(12.5), an.int2str('12.5'))
     def test_int2_str_feminine(self):
         """The default is a masculine counted object, set_feminine(2) a feminine one."""
         self.compare("masculine",'3', u"ثلاثة")
