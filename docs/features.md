@@ -375,10 +375,10 @@ them:
         ['البدر', 'الوداع']
 ```
 
-URLs, ASCII email addresses, \@mentions, #hashtags and numbers with
-separators (`12,500.75`, `١٢٫٥`) are kept as one token each. Trailing
-punctuation is treated as sentence punctuation. Use
-`preserve_special_tokens=False` to split them at their punctuation:
+URLs, ASCII email addresses, \@mentions, #hashtags and numeric
+expressions are kept as one token each. Trailing punctuation is treated
+as sentence punctuation. Use `preserve_special_tokens=False` to split
+them at their punctuation:
 
 ``` python
 >>> from pyarabic.araby import tokenize
@@ -389,7 +389,15 @@ punctuation is treated as sentence punctuation. Use
         ['زوروا', 'https', '://', 'example', '.', 'com', '/', 'ar', 'وتابعوا', '@', 'pyarabic', 'و', '#', 'اللغة_العربية']
 >>> tokenize("السعر 12,500.75 ريال أو ١٢٫٥ دينار")
         ['السعر', '12,500.75', 'ريال', 'أو', '١٢٫٥', 'دينار']
+>>> tokenize("الموعد 12:30 يوم ١٢/٥/٢٠٢٦")
+        ['الموعد', '12:30', 'يوم', '١٢/٥/٢٠٢٦']
 ```
+
+Numeric expressions are kept as one token when every separator (`.` `,`
+`:` `/` `٫` `٬`) has a digit on both sides: decimal and grouped numbers,
+dates, times, fractions, ratios and references such as `2:255`. The
+digits may be ASCII, Arabic-Indic or Persian. The tokenizer does not
+interpret what an expression means.
 
 Only ASCII email addresses are recognized: in `علي@x.com`, `@x` is taken
 as a mention. A special token is not made of Arabic letters only, so
@@ -430,8 +438,8 @@ as a mention. A special token is not made of Arabic letters only, so
  ]
 ```
 
-URLs, ASCII email addresses, \@mentions, #hashtags and numbers with
-separators are kept as one token each here too:
+URLs, ASCII email addresses, \@mentions, #hashtags and numeric
+expressions are kept as one token each here too:
 
 ``` python
 >>> araby.tokenize_with_location("راسلونا info@example.com")
