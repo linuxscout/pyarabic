@@ -125,7 +125,7 @@ class ArNumbers(object):
     def enable_vocalization(self):
         self.vocalized = True
 
-    def disabble_vocalization(self):
+    def disable_vocalization(self):
         self.vocalized = False
 
     def has_counted_noun(self):
