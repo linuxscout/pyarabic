@@ -132,7 +132,7 @@ class ArNumbers(object):
         return self.with_counted_noun
     def enable_counted_noun(self):
         self.with_counted_noun = True
-    def disabble_counted_noun(self):
+    def disable_counted_noun(self):
         self.with_counted_noun = False
     def get_feminine(self):
         """

@@ -421,5 +421,11 @@ class NumberTestCase(unittest.TestCase):
         self.compare("masculine",'13000', u"ثلاثة عشر ألف")
         self.compare("feminine",'25013', u"خمسة وعشرون ألفا وثلاث عشرة")
 
+    def test_disable_counted_noun(self):
+        """disable_counted_noun() turns enable_counted_noun() off"""
+        self.masculine.disable_counted_noun()
+        self.assertFalse(self.masculine.has_counted_noun())
+        self.assertEqual(self.masculine.int2str('2'), u"اثنان")
+
 if __name__ == '__main__':
     unittest.main()
