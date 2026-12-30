@@ -513,12 +513,65 @@ for word in words:
 مئة و خمسة وعشرون
 ```
 
+- تحويل عدد إلى كلمات مع تحديد الجنس والحالة الإعرابية
+
+Convert a number to words for a feminine counted noun with
+`gender=GENDER_FM`, and in the accusative or genitive case with
+`inflection=CASE_NSB` or `inflection=CASE_JR`. The default is masculine
+and nominative (`GENDER_ML`, `CASE_RF3`). The case can also be given by
+its Arabic name: "مرفوع", "منصوب" or "مجرور".
+
+``` python
+>>> from pyarabic.number import number2text, GENDER_FM, CASE_NSB
+>>> number2text(523, gender=GENDER_FM)
+خمسمئة وثلاث وعشرون
+>>> number2text(22, inflection=CASE_NSB)
+اثنين وعشرين
+>>> number2text(12, gender=GENDER_FM, inflection="مجرور")
+اثنتي عشرة
+```
+
+- تشكيل الأعداد المكتوبة بالحروف
+
+Write a number in words with harakat, using the `ArNumbers` class. The
+class takes the same gender and case options as `number2text()`.
+
+``` python
+>>> from pyarabic.number import ArNumbers, GENDER_FM, CASE_NSB
+>>> converter = ArNumbers()
+>>> converter.enable_vocalization()
+>>> converter.int2str("523")
+خَمْسُمِئَةٍ وَثَلَاثَةٌ وَعِشْرُونَ
+>>> converter = ArNumbers(gender=GENDER_FM, case=CASE_NSB)
+>>> converter.enable_vocalization()
+>>> converter.int2str("13")
+ثَلَاثَ عَشْرَةَ
+```
+
 - تحويل عدد إلى كلمات ترتيبية Convert number to ordinal words
 
 ``` python
 >>> import pyarabic.number
 >>> pyarabic.number.number2ordinal(125)
 المئة والخامس والعشرون
+```
+
+- تحويل عدد إلى كلمات ترتيبية مع تحديد الجنس والحالة الإعرابية
+
+`number2ordinal()` gives the feminine ordinal with `feminin=True`, and
+the accusative or genitive case with `case=CASE_NSB` or `case=CASE_JR`.
+The `NumberOrdinal` class does the same conversion.
+
+``` python
+>>> from pyarabic.number import number2ordinal, NumberOrdinal, CASE_JR
+>>> number2ordinal(11, feminin=True)
+الحادية عشرة
+>>> number2ordinal(20, case=CASE_JR)
+العشرين
+>>> converter = NumberOrdinal()
+>>> converter.set_feminine()
+>>> converter.number2ordinal(3)
+الثالثة
 ```
 
 - تحويل الكلمات إلى أعداد Convert arabic text into number, for example
@@ -528,6 +581,32 @@ for word in words:
 >>> from pyarabic.number import text2number
 >>> text2number(u"خمسمئة وثلاث وعشرون")
 523
+```
+
+- تصحيح العبارات العددية
+
+`autocorrect_number_phrase()` reads the number in a number phrase and
+writes it again correctly, for the given gender and case. Give it the
+number phrase alone: other words are not kept.
+
+The functions that read numbers in a text are also methods of the
+`TextNumber` class: `text2number()`, `extract_number_phrases()`,
+`extract_number_context()`, `detect_number_phrases_position()`,
+`detect_numbers()` and `pre_tashkeel_number()`.
+`autocorrect_number_phrase()` is its `autocorrect()` method.
+
+``` python
+>>> from pyarabic.number import autocorrect_number_phrase, TextNumber
+>>> from pyarabic.number import GENDER_FM, CASE_NSB
+>>> autocorrect_number_phrase("ثلاث الاف وخمسمئة وسبع وعشرين")
+ثلاثة آلاف وخمسمئة وسبعة وعشرون
+>>> autocorrect_number_phrase("اثنا عشر", gender=GENDER_FM, inflection=CASE_NSB)
+اثنتي عشرة
+>>> tn = TextNumber()
+>>> tn.text2number("ثلاثة عشر")
+13
+>>> tn.autocorrect("ثلاثة عشر", gender=GENDER_FM)
+ثلاث عشرة
 ```
 
 - تشكيل جملة كلمات عددية Vocalize a number words clause
@@ -606,6 +685,41 @@ Vocalized a number clauses in a text.
 >>> vocalized =  pre_tashkeel_number(wordlist)
 >>> print(u" ".join(vocalized))
 وجدت خَمْسمِئَة وَثَلاثَة وَعِشْرِينَ دينارا فاشتريت ثَلاثَةَ عَشَرَ دفترا
+```
+
+- تحويل عدد مع المعدود
+
+`NumberQuantity` writes a number with its unit (the counted noun), and
+makes them agree: the number takes the gender of the unit, and the unit
+takes the form the number calls for (dual, plural, or singular in the
+accusative or genitive). The case is given as for `number2text()`.
+
+The unit must be one of these units:
+
+| النوع | الوحدات |
+|:---|:---|
+| الزمن | يوم، ليلة، أسبوع، شهر، سنة، عام |
+| الطول | شبر، ذراع، بوصة، ميل، فرسخ، كيلومتر |
+| الوزن والحجم | رطل، كيلوغرام، لتر |
+| العملات | دينار، درهم، ريال، جنيه، ليرة، دولار، يورو، قرش، فلس، هللة، سنتيم |
+| أخرى | درجة، صفحة، نقطة |
+
+``` python
+>>> from pyarabic.numberquantity import NumberQuantity
+>>> from pyarabic.number import CASE_NSB
+>>> converter = NumberQuantity()
+>>> converter.number2quantity("3", "دينار")
+ثلاثة دنانير
+>>> converter.number2quantity("3", "ليرة")
+ثلاث ليرات
+>>> converter.number2quantity("11", "ليرة")
+إحدى عشرة ليرة
+>>> converter.number2quantity("25", "دينار")
+خمسة وعشرون دينارا
+>>> converter.number2quantity("2000", "دينار", CASE_NSB)
+ألفي دينار
+>>> converter.is_available_unit("دينار")
+True
 ```
 
 # وظائف تنميط الأرقام
