@@ -147,6 +147,13 @@ class ArabyTestCase(unittest.TestCase):
         text2 = u"كل فرد في الأمة مجند لمعركة المصير: الفلاح في حقله، والعامل في مصنعه، والطالب في معهده، والموظف في ديوانه..."
         self.assertEqual(ar.fix_spaces(text1), text2)
         
+    def test_fix_spaces_keeps_numbers(self):
+        """fix_spaces must not split numbers and times"""
+        for text in (u"السعر 3.14 دولار", u"الساعة 12:30 ظهرا", u"نحو 1,000 كتاب",
+                     u"النسبة \u0663.\u0665"):
+            self.assertEqual(ar.fix_spaces(text), text)
+        self.assertEqual(ar.fix_spaces(u"عام 2020 .ثم 5,ثم"), u"عام 2020. ثم 5, ثم")
+
     def test_autocorrect(self):
         """Test  auto correct"""
         word1 = u"مُُضاعَفة"

@@ -1577,8 +1577,16 @@ def tokenize_with_location(text: str, preserve_special_tokens: bool = True) -> l
 def fix_spaces(text):
     """
     """
-    text = FIX_SPACES_PAT.sub(lambda x: "{} ".format(x.group(1).replace(" ", "")), text)
-    return text.strip()
+    def _fix(match):
+        start, end = match.span()
+        # a mark written between two digits is part of a number: 3.14, 12:30
+        if (match.group(0) in (".", ",", ":")
+                and text[start - 1:start].isdigit()
+                and text[end:end + 1].isdigit()):
+            return match.group(0)
+        return "{} ".format(match.group(1).replace(" ", ""))
+
+    return FIX_SPACES_PAT.sub(_fix, text).strip()
 
 def autocorrect(text):
     """
