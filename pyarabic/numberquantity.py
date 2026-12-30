@@ -146,7 +146,7 @@ class NumberQuantity(nb.ArNumbers):
 
     def get_unity_gender(self, unity=""):
 
-        gender = nbconst.VOCALIZED_UNITY_TABLE.get(unity, {}).get("gender", nb.GENDER_ML)
+        gender = self._get_unity_table(unity).get("gender", nb.GENDER_ML)
         return nb.GENDER_FM if gender in ("مؤنث",2, "feminine") else nb.GENDER_ML
 
     def _get_unity_table(self, unity=""):

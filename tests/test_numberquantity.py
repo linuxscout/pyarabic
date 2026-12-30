@@ -292,6 +292,21 @@ class NumberQuantityTestCase(unittest.TestCase):
             self.dinar
         )
 
+    def test_custom_unit_gender(self):
+        """A feminine custom unit takes a feminine number"""
+        converter = nq.NumberQuantity()
+        hour = converter.make_unit_template("ساعة", "مؤنث", "سَاعَة", "سَاعَات")
+        converter.add_custom_unit("ساعة", hour)
+        converter.select_table = "custom"
+        self.assertEqual(converter.number2quantity("3", "ساعة"), "ثلاث ساعات")
+        self.assertEqual(converter.number2quantity("10", "ساعة"), "عشر ساعات")
+        self.assertEqual(converter.number2quantity("3", "سَاعَة"), "ثلاث ساعات")
+
+    def test_unit_gender_vocalized_name(self):
+        """A unit written with harakat has the gender of the unit"""
+        converter = nq.NumberQuantity()
+        self.assertEqual(converter.number2quantity("3", "لِيرَة"), "ثلاث ليرات")
+
     def test_add_invalid_custom_unit(self):
         self.converter.add_custom_unit("invalid", {})
 
