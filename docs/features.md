@@ -402,6 +402,23 @@ them:
         ['البدر', 'الوداع']
 ```
 
+To drop the punctuation tokens, Arabic or Latin, use
+`is_punctuation()`. A token is punctuation if all its characters are
+punctuation marks in Unicode, such as ، ؛ ؟ « » … . ! ?; symbols such
+as $ + = are not:
+
+``` python
+>>> from pyarabic.araby import tokenize, is_punctuation
+>>> text = u"قال: «مرحبا»؟ نعم!! (حقا) ١٢٫٥ ..."
+>>> tokenize(text, conditions=lambda token: not is_punctuation(token))
+        ['قال', 'مرحبا', 'نعم', 'حقا', '١٢٫٥']
+```
+
+It filters whole tokens, and does not remove the marks inside a token.
+Some marks are part of numbers: ٪ and % are punctuation in Unicode, and
+tokenize() gives them apart from the number, so the percent sign of ٥٠٪
+is dropped too.
+
 URLs, ASCII email addresses, \@mentions, #hashtags and numeric
 expressions are kept as one token each. Trailing punctuation is treated
 as sentence punctuation. Use `preserve_special_tokens=False` to split
@@ -494,6 +511,7 @@ expressions are kept as one token each here too:
 | التحقق مما إذا كان الحرف المعطى حرفًا صغيرًا | `is_small(archar)` |
 | التحقق مما إذا كان الحرف المعطى حرف علة | `is_weak(archar)` |
 | التحقق مما إذا كان الحرف المعطى حرفًا قمريًا | `is_moon(archar)` |
+| التحقق مما إذا كان الحرف أو النص المعطى علامات ترقيم فقط | `is_punctuation(text)` |
 
 ## مثال
 
