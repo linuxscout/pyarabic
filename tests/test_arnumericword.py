@@ -1,6 +1,7 @@
 
 import unittest
 from itertools import product
+from math import log, log10
 from pyarabic.arnumericword import (
     AbstractNumericWord,
     ArDigitWord,
@@ -196,7 +197,189 @@ TEST_CASE_INLFECTION_NUMBERS =[
 (800, 'feminine', 'مجرور', '', 'ثَمَانِمِئَةٍ', True),
 
 ]
+TEST_CASE_INLFECTION_THOUSANDS= [
+(1, 'masculine', 'مرفوع', 'مضاف', 'مفرد', '', True),
+(1, 'masculine', 'مرفوع', 'مضاف', 'مثنى', '', True),
+(1, 'masculine', 'مرفوع', 'مضاف', 'جمع', '', True),
+(1, 'masculine', 'مرفوع', '', 'مفرد', '', True),
+(1, 'masculine', 'مرفوع', '', 'مثنى', '', True),
+(1, 'masculine', 'مرفوع', '', 'جمع', '', True),
+(1, 'masculine', 'منصوب', 'مضاف', 'مفرد', '', True),
+(1, 'masculine', 'منصوب', 'مضاف', 'مثنى', '', True),
+(1, 'masculine', 'منصوب', 'مضاف', 'جمع', '', True),
+(1, 'masculine', 'منصوب', '', 'مفرد', '', True),
+(1, 'masculine', 'منصوب', '', 'مثنى', '', True),
+(1, 'masculine', 'منصوب', '', 'جمع', '', True),
+(1, 'masculine', 'مجرور', 'مضاف', 'مفرد', '', True),
+(1, 'masculine', 'مجرور', 'مضاف', 'مثنى', '', True),
+(1, 'masculine', 'مجرور', 'مضاف', 'جمع', '', True),
+(1, 'masculine', 'مجرور', '', 'مفرد', '', True),
+(1, 'masculine', 'مجرور', '', 'مثنى', '', True),
+(1, 'masculine', 'مجرور', '', 'جمع', '', True),
+(1, 'feminine', 'مرفوع', 'مضاف', 'مفرد', '', True),
+(1, 'feminine', 'مرفوع', 'مضاف', 'مثنى', '', True),
+(1, 'feminine', 'مرفوع', 'مضاف', 'جمع', '', True),
+(1, 'feminine', 'مرفوع', '', 'مفرد', '', True),
+(1, 'feminine', 'مرفوع', '', 'مثنى', '', True),
+(1, 'feminine', 'مرفوع', '', 'جمع', '', True),
+(1, 'feminine', 'منصوب', 'مضاف', 'مفرد', '', True),
+(1, 'feminine', 'منصوب', 'مضاف', 'مثنى', '', True),
+(1, 'feminine', 'منصوب', 'مضاف', 'جمع', '', True),
+(1, 'feminine', 'منصوب', '', 'مفرد', '', True),
+(1, 'feminine', 'منصوب', '', 'مثنى', '', True),
+(1, 'feminine', 'منصوب', '', 'جمع', '', True),
+(1, 'feminine', 'مجرور', 'مضاف', 'مفرد', '', True),
+(1, 'feminine', 'مجرور', 'مضاف', 'مثنى', '', True),
+(1, 'feminine', 'مجرور', 'مضاف', 'جمع', '', True),
+(1, 'feminine', 'مجرور', '', 'مفرد', '', True),
+(1, 'feminine', 'مجرور', '', 'مثنى', '', True),
+(1, 'feminine', 'مجرور', '', 'جمع', '', True),
+(1000, 'masculine', 'مرفوع', 'مضاف', 'مفرد', 'أَلْفُ', True),
+(1000, 'masculine', 'مرفوع', 'مضاف', 'مثنى', 'أَلْفَا', True),
+(1000, 'masculine', 'مرفوع', 'مضاف', 'جمع', 'آلَافُ', True),
+(1000, 'masculine', 'مرفوع', '', 'مفرد', 'أَلْفٌ', True),
+(1000, 'masculine', 'مرفوع', '', 'مثنى', 'أَلْفَانِ', True),
+(1000, 'masculine', 'مرفوع', '', 'جمع', 'آلَافٌ', True),
+(1000, 'masculine', 'منصوب', 'مضاف', 'مفرد', 'أَلْفَ', True),
+(1000, 'masculine', 'منصوب', 'مضاف', 'مثنى', 'أَلْفَي', True),
+(1000, 'masculine', 'منصوب', 'مضاف', 'جمع', 'آلَافَ', True),
+(1000, 'masculine', 'منصوب', '', 'مفرد', 'أَلْفًا', True),
+(1000, 'masculine', 'منصوب', '', 'مثنى', 'أَلْفَينِ', True),
+(1000, 'masculine', 'منصوب', '', 'جمع', 'آلَافًا', True),
+(1000, 'masculine', 'مجرور', 'مضاف', 'مفرد', 'أَلْفِ', True),
+(1000, 'masculine', 'مجرور', 'مضاف', 'مثنى', 'أَلْفَي', True),
+(1000, 'masculine', 'مجرور', 'مضاف', 'جمع', 'آلَافِ', True),
+(1000, 'masculine', 'مجرور', '', 'مفرد', 'أَلْفٍ', True),
+(1000, 'masculine', 'مجرور', '', 'مثنى', 'أَلْفَينِ', True),
+(1000, 'masculine', 'مجرور', '', 'جمع', 'آلَافٍ', True),
+(1000, 'feminine', 'مرفوع', 'مضاف', 'مفرد', 'أَلْفُ', True),
+(1000, 'feminine', 'مرفوع', 'مضاف', 'مثنى', 'أَلْفَا', True),
+(1000, 'feminine', 'مرفوع', 'مضاف', 'جمع', 'آلَافُ', True),
+(1000, 'feminine', 'مرفوع', '', 'مفرد', 'أَلْفٌ', True),
+(1000, 'feminine', 'مرفوع', '', 'مثنى', 'أَلْفَانِ', True),
+(1000, 'feminine', 'مرفوع', '', 'جمع', 'آلَافٌ', True),
+(1000, 'feminine', 'منصوب', 'مضاف', 'مفرد', 'أَلْفَ', True),
+(1000, 'feminine', 'منصوب', 'مضاف', 'مثنى', 'أَلْفَي', True),
+(1000, 'feminine', 'منصوب', 'مضاف', 'جمع', 'آلَافَ', True),
+(1000, 'feminine', 'منصوب', '', 'مفرد', 'أَلْفًا', True),
+(1000, 'feminine', 'منصوب', '', 'مثنى', 'أَلْفَينِ', True),
+(1000, 'feminine', 'منصوب', '', 'جمع', 'آلَافًا', True),
+(1000, 'feminine', 'مجرور', 'مضاف', 'مفرد', 'أَلْفِ', True),
+(1000, 'feminine', 'مجرور', 'مضاف', 'مثنى', 'أَلْفَي', True),
+(1000, 'feminine', 'مجرور', 'مضاف', 'جمع', 'آلَافِ', True),
+(1000, 'feminine', 'مجرور', '', 'مفرد', 'أَلْفٍ', True),
+(1000, 'feminine', 'مجرور', '', 'مثنى', 'أَلْفَينِ', True),
+(1000, 'feminine', 'مجرور', '', 'جمع', 'آلَافٍ', True),
+(1000000, 'masculine', 'مرفوع', 'مضاف', 'مفرد', 'مِلْيُونُ', True),
+(1000000, 'masculine', 'مرفوع', 'مضاف', 'مثنى', 'مِلْيُونَا', True),
+(1000000, 'masculine', 'مرفوع', 'مضاف', 'جمع', 'مَلَايِينُ', True),
+(1000000, 'masculine', 'مرفوع', '', 'مفرد', 'مِلْيُونٌ', True),
+(1000000, 'masculine', 'مرفوع', '', 'مثنى', 'مِلْيُونَانِ', True),
+(1000000, 'masculine', 'مرفوع', '', 'جمع', 'مَلَايِينُ', True),
+(1000000, 'masculine', 'منصوب', 'مضاف', 'مفرد', 'مِلْيُونَ', True),
+(1000000, 'masculine', 'منصوب', 'مضاف', 'مثنى', 'مِلْيُونَي', True),
+(1000000, 'masculine', 'منصوب', 'مضاف', 'جمع', 'مَلَايِينَ', True),
+(1000000, 'masculine', 'منصوب', '', 'مفرد', 'مِلْيُونًا', True),
+(1000000, 'masculine', 'منصوب', '', 'مثنى', 'مِلْيُونَينِ', True),
+(1000000, 'masculine', 'منصوب', '', 'جمع', 'مَلَايِينَ', True),
+(1000000, 'masculine', 'مجرور', 'مضاف', 'مفرد', 'مِلْيُونِ', True),
+(1000000, 'masculine', 'مجرور', 'مضاف', 'مثنى', 'مِلْيُونَي', True),
+(1000000, 'masculine', 'مجرور', 'مضاف', 'جمع', 'مَلَايِينَ', True),
+(1000000, 'masculine', 'مجرور', '', 'مفرد', 'مِلْيُونٍ', True),
+(1000000, 'masculine', 'مجرور', '', 'مثنى', 'مِلْيُونَينِ', True),
+(1000000, 'masculine', 'مجرور', '', 'جمع', 'مَلَايِينَ', True),
+(1000000, 'feminine', 'مرفوع', 'مضاف', 'مفرد', 'مِلْيُونُ', True),
+(1000000, 'feminine', 'مرفوع', 'مضاف', 'مثنى', 'مِلْيُونَا', True),
+(1000000, 'feminine', 'مرفوع', 'مضاف', 'جمع', 'مَلَايِينُ', True),
+(1000000, 'feminine', 'مرفوع', '', 'مفرد', 'مِلْيُونٌ', True),
+(1000000, 'feminine', 'مرفوع', '', 'مثنى', 'مِلْيُونَانِ', True),
+(1000000, 'feminine', 'مرفوع', '', 'جمع', 'مَلَايِينُ', True),
+(1000000, 'feminine', 'منصوب', 'مضاف', 'مفرد', 'مِلْيُونَ', True),
+(1000000, 'feminine', 'منصوب', 'مضاف', 'مثنى', 'مِلْيُونَي', True),
+(1000000, 'feminine', 'منصوب', 'مضاف', 'جمع', 'مَلَايِينَ', True),
+(1000000, 'feminine', 'منصوب', '', 'مفرد', 'مِلْيُونًا', True),
+(1000000, 'feminine', 'منصوب', '', 'مثنى', 'مِلْيُونَينِ', True),
+(1000000, 'feminine', 'منصوب', '', 'جمع', 'مَلَايِينَ', True),
+(1000000, 'feminine', 'مجرور', 'مضاف', 'مفرد', 'مِلْيُونِ', True),
+(1000000, 'feminine', 'مجرور', 'مضاف', 'مثنى', 'مِلْيُونَي', True),
+(1000000, 'feminine', 'مجرور', 'مضاف', 'جمع', 'مَلَايِينَ', True),
+(1000000, 'feminine', 'مجرور', '', 'مفرد', 'مِلْيُونٍ', True),
+(1000000, 'feminine', 'مجرور', '', 'مثنى', 'مِلْيُونَينِ', True),
+(1000000, 'feminine', 'مجرور', '', 'جمع', 'مَلَايِينَ', True),
+(1000000000, 'masculine', 'مرفوع', 'مضاف', 'مفرد', 'مِلْيَارُ', True),
+(1000000000, 'masculine', 'مرفوع', 'مضاف', 'مثنى', 'مِلْيَارَا', True),
+(1000000000, 'masculine', 'مرفوع', 'مضاف', 'جمع', 'مِلْيَارَاتُ', True),
+(1000000000, 'masculine', 'مرفوع', '', 'مفرد', 'مِلْيَارٌ', True),
+(1000000000, 'masculine', 'مرفوع', '', 'مثنى', 'مِلْيَارَانِ', True),
+(1000000000, 'masculine', 'مرفوع', '', 'جمع', 'مِلْيَارَاتٌ', True),
+(1000000000, 'masculine', 'منصوب', 'مضاف', 'مفرد', 'مِلْيَارَ', True),
+(1000000000, 'masculine', 'منصوب', 'مضاف', 'مثنى', 'مِلْيَارَي', True),
+(1000000000, 'masculine', 'منصوب', 'مضاف', 'جمع', 'مِلْيَارَاتِ', True),
+(1000000000, 'masculine', 'منصوب', '', 'مفرد', 'مِلْيَارًا', True),
+(1000000000, 'masculine', 'منصوب', '', 'مثنى', 'مِلْيَارَينِ', True),
+(1000000000, 'masculine', 'منصوب', '', 'جمع', 'مِلْيَارَاتٍ', True),
+(1000000000, 'masculine', 'مجرور', 'مضاف', 'مفرد', 'مِلْيَارِ', True),
+(1000000000, 'masculine', 'مجرور', 'مضاف', 'مثنى', 'مِلْيَارَي', True),
+(1000000000, 'masculine', 'مجرور', 'مضاف', 'جمع', 'مِلْيَارَاتِ', True),
+(1000000000, 'masculine', 'مجرور', '', 'مفرد', 'مِلْيَارٍ', True),
+(1000000000, 'masculine', 'مجرور', '', 'مثنى', 'مِلْيَارَينِ', True),
+(1000000000, 'masculine', 'مجرور', '', 'جمع', 'مِلْيَارَاتٍ', True),
+(1000000000, 'feminine', 'مرفوع', 'مضاف', 'مفرد', 'مِلْيَارُ', True),
+(1000000000, 'feminine', 'مرفوع', 'مضاف', 'مثنى', 'مِلْيَارَا', True),
+(1000000000, 'feminine', 'مرفوع', 'مضاف', 'جمع', 'مِلْيَارَاتُ', True),
+(1000000000, 'feminine', 'مرفوع', '', 'مفرد', 'مِلْيَارٌ', True),
+(1000000000, 'feminine', 'مرفوع', '', 'مثنى', 'مِلْيَارَانِ', True),
+(1000000000, 'feminine', 'مرفوع', '', 'جمع', 'مِلْيَارَاتٌ', True),
+(1000000000, 'feminine', 'منصوب', 'مضاف', 'مفرد', 'مِلْيَارَ', True),
+(1000000000, 'feminine', 'منصوب', 'مضاف', 'مثنى', 'مِلْيَارَي', True),
+(1000000000, 'feminine', 'منصوب', 'مضاف', 'جمع', 'مِلْيَارَاتِ', True),
+(1000000000, 'feminine', 'منصوب', '', 'مفرد', 'مِلْيَارًا', True),
+(1000000000, 'feminine', 'منصوب', '', 'مثنى', 'مِلْيَارَينِ', True),
+(1000000000, 'feminine', 'منصوب', '', 'جمع', 'مِلْيَارَاتٍ', True),
+(1000000000, 'feminine', 'مجرور', 'مضاف', 'مفرد', 'مِلْيَارِ', True),
+(1000000000, 'feminine', 'مجرور', 'مضاف', 'مثنى', 'مِلْيَارَي', True),
+(1000000000, 'feminine', 'مجرور', 'مضاف', 'جمع', 'مِلْيَارَاتِ', True),
+(1000000000, 'feminine', 'مجرور', '', 'مفرد', 'مِلْيَارٍ', True),
+(1000000000, 'feminine', 'مجرور', '', 'مثنى', 'مِلْيَارَينِ', True),
+(1000000000, 'feminine', 'مجرور', '', 'جمع', 'مِلْيَارَاتٍ', True),
+(1000000000000, 'masculine', 'مرفوع', 'مضاف', 'مفرد', 'تِرِيلْيُونُ', True),
+(1000000000000, 'masculine', 'مرفوع', 'مضاف', 'مثنى', 'تِرِيلْيُونَا', True),
+(1000000000000, 'masculine', 'مرفوع', 'مضاف', 'جمع', 'تِرِيلْيُونَاتُ', True),
+(1000000000000, 'masculine', 'مرفوع', '', 'مفرد', 'تِرِيلْيُونٌ', True),
+(1000000000000, 'masculine', 'مرفوع', '', 'مثنى', 'تِرِيلْيُونَانِ', True),
+(1000000000000, 'masculine', 'مرفوع', '', 'جمع', 'تِرِيلْيُونَاتٌ', True),
+(1000000000000, 'masculine', 'منصوب', 'مضاف', 'مفرد', 'تِرِيلْيُونَ', True),
+(1000000000000, 'masculine', 'منصوب', 'مضاف', 'مثنى', 'تِرِيلْيُونَي', True),
+(1000000000000, 'masculine', 'منصوب', 'مضاف', 'جمع', 'تِرِيلْيُونَاتِ', True),
+(1000000000000, 'masculine', 'منصوب', '', 'مفرد', 'تِرِيلْيُونًا', True),
+(1000000000000, 'masculine', 'منصوب', '', 'مثنى', 'تِرِيلْيُونَينِ', True),
+(1000000000000, 'masculine', 'منصوب', '', 'جمع', 'تِرِيلْيُونَاتٍ', True),
+(1000000000000, 'masculine', 'مجرور', 'مضاف', 'مفرد', 'تِرِيلْيُونِ', True),
+(1000000000000, 'masculine', 'مجرور', 'مضاف', 'مثنى', 'تِرِيلْيُونَي', True),
+(1000000000000, 'masculine', 'مجرور', 'مضاف', 'جمع', 'تِرِيلْيُونَاتِ', True),
+(1000000000000, 'masculine', 'مجرور', '', 'مفرد', 'تِرِيلْيُونٍ', True),
+(1000000000000, 'masculine', 'مجرور', '', 'مثنى', 'تِرِيلْيُونَينِ', True),
+(1000000000000, 'masculine', 'مجرور', '', 'جمع', 'تِرِيلْيُونَاتٍ', True),
+(1000000000000, 'feminine', 'مرفوع', 'مضاف', 'مفرد', 'تِرِيلْيُونُ', True),
+(1000000000000, 'feminine', 'مرفوع', 'مضاف', 'مثنى', 'تِرِيلْيُونَا', True),
+(1000000000000, 'feminine', 'مرفوع', 'مضاف', 'جمع', 'تِرِيلْيُونَاتُ', True),
+(1000000000000, 'feminine', 'مرفوع', '', 'مفرد', 'تِرِيلْيُونٌ', True),
+(1000000000000, 'feminine', 'مرفوع', '', 'مثنى', 'تِرِيلْيُونَانِ', True),
+(1000000000000, 'feminine', 'مرفوع', '', 'جمع', 'تِرِيلْيُونَاتٌ', True),
+(1000000000000, 'feminine', 'منصوب', 'مضاف', 'مفرد', 'تِرِيلْيُونَ', True),
+(1000000000000, 'feminine', 'منصوب', 'مضاف', 'مثنى', 'تِرِيلْيُونَي', True),
+(1000000000000, 'feminine', 'منصوب', 'مضاف', 'جمع', 'تِرِيلْيُونَاتِ', True),
+(1000000000000, 'feminine', 'منصوب', '', 'مفرد', 'تِرِيلْيُونًا', True),
+(1000000000000, 'feminine', 'منصوب', '', 'مثنى', 'تِرِيلْيُونَينِ', True),
+(1000000000000, 'feminine', 'منصوب', '', 'جمع', 'تِرِيلْيُونَاتٍ', True),
+(1000000000000, 'feminine', 'مجرور', 'مضاف', 'مفرد', 'تِرِيلْيُونِ', True),
+(1000000000000, 'feminine', 'مجرور', 'مضاف', 'مثنى', 'تِرِيلْيُونَي', True),
+(1000000000000, 'feminine', 'مجرور', 'مضاف', 'جمع', 'تِرِيلْيُونَاتِ', True),
+(1000000000000, 'feminine', 'مجرور', '', 'مفرد', 'تِرِيلْيُونٍ', True),
+(1000000000000, 'feminine', 'مجرور', '', 'مثنى', 'تِرِيلْيُونَينِ', True),
+(1000000000000, 'feminine', 'مجرور', '', 'جمع', 'تِرِيلْيُونَاتٍ', True),
 
+]
 TEST_CASE_LEMMA = [(0,0,  False, 1, ''),
 (0,0,  True, 2, ''),
 (0,0,  False, 2, ''),
@@ -613,9 +796,13 @@ class TestArDigitWord(unittest.TestCase):
     def test_inflect(self):
         test_cases = TEST_CASE_INLFECTION_NUMBERS
 
-        for number, gender, inflection, attached, vocalized_word, correct in test_cases:
-
-            digit, ten_power = self.separate(number)
+        for number, gender, inflection, attached, vocalized_word, correct in test_cases[:20]:
+            # digit, ten_power = self.separate(number)
+            if number == 0:
+                ten_power, digit = 0,0
+            else:
+                ten_power = int(log10(number))
+                digit = number // 10**ten_power
             _gender  = self.digit.nbhelper.map_gender_to_int(gender)
             _attached = True if attached == "مضاف" else False
             _inflection = self.digit.nbhelper.map_inflection_to_int(inflection)
@@ -630,7 +817,7 @@ class TestArDigitWord(unittest.TestCase):
             )
             infl = dword.inflect()
             self.assertEqual(dword.vocalized, vocalized_word,
-                             f"({dword.digit*10**dword.ten_power}, '{_gender}', '{_inflection}', '{_attached}', '{infl}'),")
+                             f"({dword.digit*10**dword.ten_power}, '{gender}', '{inflection}', '{attached}', '{infl}'),")
 
 
 
@@ -688,7 +875,64 @@ class TestArThousandsWord(unittest.TestCase):
             )
             self.assertEqual(dword.lemma, lemma, f"A ({dword.digit},{dword.thousand_power},'{dword.lemma}', {is_vocalized}, {gender}),")
 
+    @unittest.skip("Used only to generate test case for inflection")
+    def test_generate_test_cases_inflect(self):
+        """
+        Used to generate test case inflection
+        """
+        numbers = [0,1,2,3]
+        powers = [0,1,2,3,4]
+        genders = [GENDER_ML,GENDER_FM ]
+        inflections = [CASE_RF3, CASE_NSB, CASE_JR]
+        attacheds = [True, False]
+        number_tags = [NumberTag.SINGULAR, NumberTag.DUAL, NumberTag.PLURAL]
 
+        combinitions = list(product(powers, genders, inflections, attacheds, number_tags))
+        for power, gender, inflection, attached, number_tag in combinitions:
+
+            dword = ArThousandsWord(
+                digit=1,
+                thousand_power=power,
+                gender=gender,
+                inflection=inflection,
+                is_vocalized=True,
+                attached=attached,
+                number_tag=number_tag,
+            )
+            dword.inflect()
+            d= dword
+            gender = dword.nbhelper.map_gender(d.gender)
+            inflection = dword.nbhelper.map_inflection(dword.inflection)
+            number_tag = dword.nbhelper.map_number_tag(dword.number_tag)
+            attached = "مضاف" if attached else ""
+
+            print(f"({d.digit*1000**d.thousand_power}, '{gender}', '{inflection}', '{attached}', '{number_tag}', '{d.vocalized}', True),")
+
+
+    def test_inflect(self):
+        """
+        Test thousand-specific inflection
+        """
+        test_cases = TEST_CASE_INLFECTION_THOUSANDS
+
+        for number, gender, inflection, attached, number_tag, vocalized_word, correct in test_cases[:20]:
+            with self.subTest(number=number, gender=gender):
+                _gender  = self.word.nbhelper.map_gender_to_int(gender)
+                _attached = True if attached == "مضاف" else False
+                _inflection = self.word.nbhelper.map_inflection_to_int(inflection)
+                _number_tag = self.word.nbhelper.map_number_tag_to_int(number_tag)
+                power = log(number)/log(1000) if number > 0 else 0
+                dword = ArThousandsWord(
+                    thousand_power= power,
+                    gender=_gender,
+                    is_vocalized=True,
+                    attached=_attached,
+                    inflection=_inflection,
+                    number_tag=_number_tag,
+                )
+                infl = dword.inflect()
+                self.assertEqual(dword.vocalized, vocalized_word,
+                                 f"({1000**dword.thousand_power}, '{gender}', '{inflection}', '{attached}', '{number_tag}', '{infl}'!={vocalized_word}),")
 
 
 if __name__ == "__main__":

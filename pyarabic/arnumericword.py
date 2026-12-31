@@ -17,7 +17,7 @@ from .number_const import (
     CASE_RF3, CASE_NSB, CASE_JR
 )
 import math
-from .arnumbers import ArNumbers
+from .arnumbers import ArNumbers, WAW_JOINER
 
 class AbstractNumericWord(ABC):
     """
@@ -343,11 +343,12 @@ class ArThousandsWord(AbstractNumericWord):
         is_vocalized=False,
         attached=False,
         lemma_variant="",
+        number_tag=0,
          ):
         super().__init__(
         lemma="",
         gender=gender,
-        number_tag= 0,
+        number_tag= number_tag,
         inflection= inflection,
         is_vocalized=is_vocalized,
         attached=attached,
@@ -397,7 +398,12 @@ class ArThousandsWord(AbstractNumericWord):
         """
         number = 1000 ** (self.thousand_power)
         tags = self.get_tags()
-        return self.nbhelper._get_thausands_multiples_word_by_tags(number, tags, self.is_vocalized)
+        tags["inflection"] = self.nbhelper.map_inflection(self.inflection)
+        tags["gender"] = self.nbhelper.map_gender(self.gender)
+        nword = self.nbhelper._get_thausands_multiples_word_by_tags(number, tags, self.is_vocalized)
+        self.vocalized = nword
+        self.word = araby.strip_tashkeel(nword)
+        return nword
 
     def get_lemma(self):
         # lookup for lemma in a dictonary
@@ -506,6 +512,32 @@ class ModifiedArNumbers(ArNumbers):
         @return: The Arabic idiom that spells inserted sub block
         @rtype: String
         """
+        if number >= 1000:
+            return ((None, None), (None, None), (None, None))
+        unit  = number % 10
+        ten = (number % 100 )//10
+        hundred = number //100
+        unit_dword = ArDigitWord(digit=unit,ten_power=0,
+                                 gender=gender,
+                                 inflection=inflection,
+                                 attached=complement,
+                                 is_vocalized=True,
+                                 )
+        unit_complement = ArThousandsWord()
+        ten_dword = ArDigitWord(digit=ten,ten_power=1,
+                                 gender=gender,
+                                 inflection=inflection,
+                                 attached=complement,
+                                 is_vocalized=True,
+                                 )
+        hundred_dword = ArDigitWord(digit=hundred,ten_power=2,
+                                    gender=gender,
+                                    inflection=inflection,
+                                    attached=complement,
+                                    is_vocalized=True,
+                                    )
+
+
         tags = {"gender": gender, "inflection": inflection,
                 # "attached": complement
                 }
