@@ -11,6 +11,7 @@ from pyarabic.number import (
     extract_number_context,
     detect_numbers,
     vocalize_number,
+    pre_tashkeel_number,
 )
 
 TEST_CASES = [
@@ -183,6 +184,15 @@ class TestNumberFunctions(unittest.TestCase):
                 expected = case["tashkeel"]
 
                 self.assertEqual(actual, expected)
+
+    def test_pre_tashkeel_number_last_phrase(self):
+        """The case is given by the word before the phrase, also at the end of the text"""
+        words = ["إلى", "مئة", "وثلاثة"]
+        self.assertEqual(pre_tashkeel_number(words + ["رجال"]), ["إلى", "مِئَةٍ", "وَثَلاثَةِ", "رجال"])
+        self.assertEqual(pre_tashkeel_number(words), ["إلى", "مِئَةٍ", "وَثَلاثَةِ"])
+        # it is not the case of an earlier phrase
+        text = "إلى مئة وثلاثة رجال كان مئة وثلاثة"
+        self.assertEqual(pre_tashkeel_number(text.split())[-2:], ["مِئَةٌ", "وَثَلاثَةُ"])
 
     def test_text2number(self):
         for case in self.test_cases:
