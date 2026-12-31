@@ -1299,10 +1299,8 @@ def shaddalike(partial, fully):
         else:
             # if debug: print "+2", Pstack.items, Plast, Vstack.items, Vlast
             break
-    if not (pstack.is_empty() and vstack.is_empty()):
-        return False
-    else:
-        return True
+    # the last letters taken from the stacks must be compared too
+    return plast is None and vlast is None
 
 
 def reduce_tashkeel(text):
