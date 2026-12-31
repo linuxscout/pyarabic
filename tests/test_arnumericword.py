@@ -13,7 +13,168 @@ from pyarabic.arnumericword import (
 )
 from pyarabic.number_const import NumberTag
 
+TEST_CASE_LEMMA = [(0,0,  False, 1, ''),
+(0,0,  True, 2, ''),
+(0,0,  False, 2, ''),
+(0,1,  True, 1, ''),
+(0,1,  False, 1, ''),
+(0,1,  True, 2, ''),
+(0,1,  False, 2, ''),
+(0,2,  True, 1, ''),
+(0,2,  False, 1, ''),
+(0,2,  True, 2, ''),
+(0,2,  False, 2, ''),
+(1,0,  True, 1, 'وَاحِدٌ'),
+(1,0,  False, 1, 'وَاحِدٌ'),
+(1,0,  True, 2, 'وَاحِدٌ'),
+(1,0,  False, 2, 'وَاحِدٌ'),
+(1,1,  True, 1, 'عَشَرٌ'),
+(1,1,  False, 1, 'عَشَرٌ'),
+(1,1,  True, 2, 'عَشَرٌ'),
+(1,1,  False, 2, 'عَشَرٌ'),
+(1,2,  True, 1, 'مِئَةٌ'),
+(1,2,  False, 1, 'مِئَةٌ'),
+(1,2,  True, 2, 'مِئَةٌ'),
+(1,2,  False, 2, 'مِئَةٌ'),
+(2,0,  True, 1, 'اِثْنَانِ'),
+(2,0,  False, 1, 'اِثْنَانِ'),
+(2,0,  True, 2, 'اِثْنَانِ'),
+(2,0,  False, 2, 'اِثْنَانِ'),
+(2,1,  True, 1, 'عِشْرُونَ'),
+(2,1,  False, 1, 'عِشْرُونَ'),
+(2,1,  True, 2, 'عِشْرُونَ'),
+(2,1,  False, 2, 'عِشْرُونَ'),
+(2,2,  True, 1, 'مِئَتَانِ'),
+(2,2,  False, 1, 'مِئَتَانِ'),
+(2,2,  True, 2, 'مِئَتَانِ'),
+(2,2,  False, 2, 'مِئَتَانِ'),
+(3,0,  True, 1, 'ثَلَاثٌ'),
+(3,0,  False, 1, 'ثَلَاثٌ'),
+(3,0,  True, 2, 'ثَلَاثٌ'),
+(3,0,  False, 2, 'ثَلَاثٌ'),
+(3,1,  True, 1, 'ثَلَاثُونَ'),
+(3,1,  False, 1, 'ثَلَاثُونَ'),
+(3,1,  True, 2, 'ثَلَاثُونَ'),
+(3,1,  False, 2, 'ثَلَاثُونَ'),
+(3,2,  True, 1, 'ثَلَاثُمِئَةٍ'),
+(3,2,  False, 1, 'ثَلَاثُمِئَةٍ'),
+(3,2,  True, 2, 'ثَلَاثُمِئَةٍ'),
+(3,2,  False, 2, 'ثَلَاثُمِئَةٍ'),
+(8,0,  True, 1, 'ثَمَانٌ'),
+(8,0,  False, 1, 'ثَمَانٌ'),
+(8,0,  True, 2, 'ثَمَانٌ'),
+(8,0,  False, 2, 'ثَمَانٌ'),
+(8,1,  True, 1, 'ثَمَانُونَ'),
+(8,1,  False, 1, 'ثَمَانُونَ'),
+(8,1,  True, 2, 'ثَمَانُونَ'),
+(8,1,  False, 2, 'ثَمَانُونَ'),
+(8,2,  True, 1, 'ثَمَانُمِئَةٍ'),
+(8,2,  False, 1, 'ثَمَانُمِئَةٍ'),
+(8,2,  True, 2, 'ثَمَانُمِئَةٍ'),
+(8,2,  False, 2, 'ثَمَانُمِئَةٍ'),
+]
+TEST_CASE_THOUSANDS_LEMMA = [(0,0,  True, 1, ''),
+(0,0,  False, 1, ''),
+(0,0,  True, 2, ''),
+(0,0,  False, 2, ''),
+(0,1,  True, 1, 'أَلْفٌ'),
+(0,1,  False, 1, 'أَلْفٌ'),
+(0,1,  True, 2, 'أَلْفٌ'),
+(0,1,  False, 2, 'أَلْفٌ'),
+(0,2,  True, 1, 'مِلْيُونٌ'),
+(0,2,  False, 1, 'مِلْيُونٌ'),
+(0,2,  True, 2, 'مِلْيُونٌ'),
+(0,2,  False, 2, 'مِلْيُونٌ'),
+(0,3,  True, 1, 'مِلْيَارٌ'),
+(0,3,  False, 1, 'مِلْيَارٌ'),
+(0,3,  True, 2, 'مِلْيَارٌ'),
+(0,3,  False, 2, 'مِلْيَارٌ'),
+(0,4,  True, 1, 'تِرِيلْيُونٌ'),
+(0,4,  False, 1, 'تِرِيلْيُونٌ'),
+(0,4,  True, 2, 'تِرِيلْيُونٌ'),
+(0,4,  False, 2, 'تِرِيلْيُونٌ'),
+(1,0,  True, 1, ''),
+(1,0,  False, 1, ''),
+(1,0,  True, 2, ''),
+(1,0,  False, 2, ''),
+(1,1,  True, 1, 'أَلْفٌ'),
+(1,1,  False, 1, 'أَلْفٌ'),
+(1,1,  True, 2, 'أَلْفٌ'),
+(1,1,  False, 2, 'أَلْفٌ'),
+(1,2,  True, 1, 'مِلْيُونٌ'),
+(1,2,  False, 1, 'مِلْيُونٌ'),
+(1,2,  True, 2, 'مِلْيُونٌ'),
+(1,2,  False, 2, 'مِلْيُونٌ'),
+(1,3,  True, 1, 'مِلْيَارٌ'),
+(1,3,  False, 1, 'مِلْيَارٌ'),
+(1,3,  True, 2, 'مِلْيَارٌ'),
+(1,3,  False, 2, 'مِلْيَارٌ'),
+(1,4,  True, 1, 'تِرِيلْيُونٌ'),
+(1,4,  False, 1, 'تِرِيلْيُونٌ'),
+(1,4,  True, 2, 'تِرِيلْيُونٌ'),
+(1,4,  False, 2, 'تِرِيلْيُونٌ'),
+(2,0,  True, 1, ''),
+(2,0,  False, 1, ''),
+(2,0,  True, 2, ''),
+(2,0,  False, 2, ''),
+(2,1,  True, 1, 'أَلْفٌ'),
+(2,1,  False, 1, 'أَلْفٌ'),
+(2,1,  True, 2, 'أَلْفٌ'),
+(2,1,  False, 2, 'أَلْفٌ'),
+(2,2,  True, 1, 'مِلْيُونٌ'),
+(2,2,  False, 1, 'مِلْيُونٌ'),
+(2,2,  True, 2, 'مِلْيُونٌ'),
+(2,2,  False, 2, 'مِلْيُونٌ'),
+(2,3,  True, 1, 'مِلْيَارٌ'),
+(2,3,  False, 1, 'مِلْيَارٌ'),
+(2,3,  True, 2, 'مِلْيَارٌ'),
+(2,3,  False, 2, 'مِلْيَارٌ'),
+(2,4,  True, 1, 'تِرِيلْيُونٌ'),
+(2,4,  False, 1, 'تِرِيلْيُونٌ'),
+(2,4,  True, 2, 'تِرِيلْيُونٌ'),
+(2,4,  False, 2, 'تِرِيلْيُونٌ'),
+(3,0,  True, 1, ''),
+(3,0,  False, 1, ''),
+(3,0,  True, 2, ''),
+(3,0,  False, 2, ''),
+(3,1,  True, 1, 'أَلْفٌ'),
+(3,1,  False, 1, 'أَلْفٌ'),
+(3,1,  True, 2, 'أَلْفٌ'),
+(3,1,  False, 2, 'أَلْفٌ'),
+(3,2,  True, 1, 'مِلْيُونٌ'),
+(3,2,  False, 1, 'مِلْيُونٌ'),
+(3,2,  True, 2, 'مِلْيُونٌ'),
+(3,2,  False, 2, 'مِلْيُونٌ'),
+(3,3,  True, 1, 'مِلْيَارٌ'),
+(3,3,  False, 1, 'مِلْيَارٌ'),
+(3,3,  True, 2, 'مِلْيَارٌ'),
+(3,3,  False, 2, 'مِلْيَارٌ'),
+(3,4,  True, 1, 'تِرِيلْيُونٌ'),
+(3,4,  False, 1, 'تِرِيلْيُونٌ'),
+(3,4,  True, 2, 'تِرِيلْيُونٌ'),
+(3,4,  False, 2, 'تِرِيلْيُونٌ'),
+(8,0,  True, 1, ''),
+(8,0,  False, 1, ''),
+(8,0,  True, 2, ''),
+(8,0,  False, 2, ''),
+(8,1,  True, 1, 'أَلْفٌ'),
+(8,1,  False, 1, 'أَلْفٌ'),
+(8,1,  True, 2, 'أَلْفٌ'),
+(8,1,  False, 2, 'أَلْفٌ'),
+(8,2,  True, 1, 'مِلْيُونٌ'),
+(8,2,  False, 1, 'مِلْيُونٌ'),
+(8,2,  True, 2, 'مِلْيُونٌ'),
+(8,2,  False, 2, 'مِلْيُونٌ'),
+(8,3,  True, 1, 'مِلْيَارٌ'),
+(8,3,  False, 1, 'مِلْيَارٌ'),
+(8,3,  True, 2, 'مِلْيَارٌ'),
+(8,3,  False, 2, 'مِلْيَارٌ'),
+(8,4,  True, 1, 'تِرِيلْيُونٌ'),
+(8,4,  False, 1, 'تِرِيلْيُونٌ'),
+(8,4,  True, 2, 'تِرِيلْيُونٌ'),
+(8,4,  False, 2, 'تِرِيلْيُونٌ'),
 
+]
 class TestAbstractNumericWord(unittest.TestCase):
     """Test the common properties of numeric words."""
 
@@ -198,7 +359,9 @@ class TestArDigitWord(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(TypeError):
                     self.digit.ten_power = value
-    def test_get_lemma(self):
+    @unittest.skip("Used to generate test cases")
+    def test_generate_test_case_lemma(self):
+        """Used to generate test case lemma."""
         numbers = [0,1,2,3,8]
         ten_powers = [0,1,2]
         genders = [GENDER_ML,GENDER_FM ]
@@ -211,10 +374,23 @@ class TestArDigitWord(unittest.TestCase):
                 gender=gender,
                 is_vocalized=is_vocalized,
             )
-            print(f"A {dword.digit*10**dword.ten_power}: {dword.lemma}")
+            print(f"({dword.digit},{dword.ten_power},  {is_vocalized}, {gender}, '{dword.lemma}'), ")
 
-    @unittest.skip("skip test")
-    def test_inflect(self):
+    def test_get_lemma(self):
+        test_cases = TEST_CASE_LEMMA
+
+        combinitions = test_cases
+        for (digit, ten_power, is_vocalized, gender,  lemma) in combinitions:
+            dword = ArDigitWord(
+                digit=digit,
+                ten_power= ten_power,
+                gender=gender,
+                is_vocalized=is_vocalized,
+            )
+            self.assertEqual(dword.lemma, lemma, f"A ({dword.digit},{dword.ten_power},'{dword.lemma}', {is_vocalized}, {gender}),")
+
+    # @unittest.skip("skip test")
+    def test_generate_test_cases_inflect(self):
         numbers = [0,1,2,3,8]
         ten_powers = [0,1,2]
         genders = [GENDER_ML,GENDER_FM ]
@@ -230,8 +406,13 @@ class TestArDigitWord(unittest.TestCase):
                 inflection=inflection,
                 is_vocalized=is_vocalized,
             )
-            dword.inflect()
-            print(f"A {dword.digit*10**dword.ten_power}: {dword.word}")
+            infl = dword.inflect()
+            # print("X",infl)
+            # print(f"B {dword.digit*10**dword.ten_power}: {dword.vocalized}")
+            d= dword
+            gender = dword.nbhelper.map_gender(d.gender)
+            inflection = dword.nbhelper.map_inflection(dword.inflection)
+            print(f"({d.digit*10**d.ten_power}, {d.digit}, {d.ten_power}, '{gender}', '{inflection}', {d.attached}, {d.is_vocalized}, '{d.vocalized}',)")
 
 
 
@@ -258,8 +439,9 @@ class TestArThousandsWord(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(TypeError):
                     self.word.thousand_power = value
-
-    def test_get_lemma(self):
+    @unittest.skip("skip Generation")
+    def test_generate_test_case_lemma(self):
+        """ Used to generate test case lemma"""
         numbers = [0,1,2,3,8]
         th_powers = [0,1,2,3,4]
         genders = [GENDER_ML,GENDER_FM ]
@@ -272,7 +454,20 @@ class TestArThousandsWord(unittest.TestCase):
                 gender=gender,
                 is_vocalized=is_vocalized,
             )
-            print(f"A {dword.digit*1000**dword.thousand_power}: '{dword.lemma}'")
+            print(f"({dword.digit},{dword.thousand_power},  {is_vocalized}, {gender}, '{dword.lemma}'), ")
+
+    def test_get_lemma(self):
+        test_cases = TEST_CASE_THOUSANDS_LEMMA
+
+        combinitions = test_cases
+        for (digit, th_power, is_vocalized, gender,  lemma) in combinitions:
+            dword = ArThousandsWord(
+                digit=digit,
+                thousand_power= th_power,
+                gender=gender,
+                is_vocalized=is_vocalized,
+            )
+            self.assertEqual(dword.lemma, lemma, f"A ({dword.digit},{dword.thousand_power},'{dword.lemma}', {is_vocalized}, {gender}),")
 
 
 

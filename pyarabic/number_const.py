@@ -25,6 +25,11 @@ except ImportError:
     class StrEnum(str, Enum):
         def __str__(self):
             return self.value
+GENDER_ML = 1
+GENDER_FM = 2
+CASE_RF3 = 1
+CASE_NSB = 2
+CASE_JR  = 3
 
 class NumberTag(IntEnum):
     SINGULAR = 1

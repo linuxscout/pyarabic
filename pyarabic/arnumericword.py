@@ -285,6 +285,8 @@ class ArDigitWord(AbstractNumericWord):
         """
         number = int(self.digit) * 10**(self.ten_power)
         tags_new = self.get_tags()
+        tags_new["inflection"] = self.nbhelper.map_inflection(self.inflection)
+        tags_new["gender"] = self.nbhelper.map_gender(self.gender)
         nword  = self.lemma
         if number >= 100:
             nword = self.nbhelper._get_hundreds_word_by_tags(number, tags_new, vocalized=True)

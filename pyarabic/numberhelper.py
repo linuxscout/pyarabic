@@ -1,5 +1,10 @@
 from . import araby
 from . import number_const as nbconst
+from .number_const import (
+GENDER_ML, GENDER_FM,
+CASE_RF3, CASE_NSB, CASE_JR
+)
+
 
 class ArNumbersHelper:
     def __init__(self):
@@ -323,3 +328,59 @@ class ArNumbersHelper:
             return word
         else:
             return araby.strip_tashkeel(word)
+
+    def  map_inflection(self, num_code):
+        """
+        Convert inflection code
+        """
+        infl_map = {
+            CASE_RF3: nbconst.InflectionTag.MARFOU3,
+            CASE_NSB: nbconst.InflectionTag.MANSOUB,
+            CASE_JR: nbconst.InflectionTag.MAJROUR,
+        }
+        return infl_map.get(num_code,num_code)
+
+    def  map_inflection_to_int(self, str_code):
+        """
+        Convert inflection code
+        """
+        infl_map = {
+            nbconst.InflectionTag.MARFOU3:CASE_RF3,
+            nbconst.InflectionTag.MANSOUB:CASE_NSB,
+            nbconst.InflectionTag.MAJROUR:CASE_JR,
+        }
+        return infl_map.get(str_code,str_code)
+
+
+    def  map_gender(self, num_code):
+        """
+        Convert gender code
+        """
+        gender_map = {
+            GENDER_ML: nbconst.GenderTag.MASCULINE,
+            GENDER_FM: nbconst.GenderTag.FEMININE,
+        }
+        return gender_map.get(num_code,num_code)
+
+
+    def  map_gender_to_int(self, str_code):
+        """
+        Convert gender code
+        """
+        gender_map = {
+            "m":GENDER_ML,
+            "مذكر":GENDER_ML,
+            nbconst.GenderTag.MASCULINE:GENDER_ML,
+            "f": GENDER_FM,
+            "مؤنث": GENDER_FM,
+            nbconst.GenderTag.FEMININE: GENDER_FM,
+        }
+        return gender_map.get(str(str_code).lower(),GENDER_ML)
+
+    def map_number_tag(self, num_code):
+        mapping = {
+            nbconst.NumberTag.SINGULAR:"مفرد",
+            nbconst.NumberTag.DUAL:"مثنى",
+            nbconst.NumberTag.PLURAL: "جمع",
+        }
+        return mapping.get(num_code, num_code)
