@@ -249,5 +249,37 @@ class ArabyTestCase(unittest.TestCase):
         for word in (u"abc", u"كتابb", u"١٢٣x"):
             self.assertFalse(ar.is_arabicword(word), word)
 
+    def test_is_punctuation(self):
+        """Arabic and Latin punctuation marks, alone or in a run, as tokenize() gives them"""
+        for text in (u"؟", u"،", u"؛", u"«", u"»", u"٪", u"۔", u"٫", u"٬", u"؍", u"؞", u"٭",
+                     u"﴾", u"﴿", u"…", u".", u",", u"!", u"?", u":", u"%", u"(", u")",
+                     u'"', u"'", u"-", u"—", u"_", u"@", u"#", u"“", u"”", u"¿",
+                     u"؟!", u"...", u":«", u"»؟", u"!!(", u".\n", u"، ", u"؟\n!", u" \n؟\t"):
+            self.assertTrue(ar.is_punctuation(text), text)
+
+    def test_is_punctuation_unicode_categories(self):
+        """A mark of each Unicode punctuation category, and the ASCII marks against the ASCII symbols"""
+        for char, category in ((u"_", "Pc"), (u"-", "Pd"), (u"(", "Ps"), (u")", "Pe"),
+                               (u"«", "Pi"), (u"»", "Pf"), (u"؟", "Po")):
+            self.assertEqual(unicodedata.category(char), category, char)
+            self.assertTrue(ar.is_punctuation(char), char)
+        for char in u"!\"#%&'()*,-./:;?@[\\]_{}":
+            self.assertTrue(ar.is_punctuation(char), char)
+        for char in u"$+<=>^`|~":
+            self.assertFalse(ar.is_punctuation(char), char)
+
+    def test_is_punctuation_other_characters(self):
+        """Letters, digits, harakat, tatweel, white space and symbols are not punctuation marks"""
+        for text in (u"", u" ", u"\n", u"\t", u"كلمة", u"a", u"٥", u"5", ar.TATWEEL, ar.FATHA, ar.SHADDA,
+                     u"٥٠٪", u"؟a", u"“hello”", u"@#$+=", u"@سارة", u"#وسم", u"١٢٫٥",
+                     u"﷼", u"©", u"\U0001F600"):
+            self.assertFalse(ar.is_punctuation(text), text)
+
+    def test_is_punctuation_tokenize(self):
+        """is_punctuation() drops the punctuation tokens of tokenize(), and keeps a number with its marks"""
+        text = u"قال: «مرحبا»؟ نعم!! (حقا) ١٢٫٥ ..."
+        self.assertEqual(ar.tokenize(text, conditions=lambda token: not ar.is_punctuation(token)),
+                         [u"قال", u"مرحبا", u"نعم", u"حقا", u"١٢٫٥"])
+
 if __name__ == '__main__':
     unittest.main()
