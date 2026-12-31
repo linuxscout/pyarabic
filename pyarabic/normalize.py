@@ -565,6 +565,33 @@ def replace_emails(text, repl="_EMAIL_"):
     """
     return _replace_special_tokens(text, "email", repl)
 
+def replace_mentions(text, repl="_MENTION_"):
+    """Replace @mentions with a placeholder, _MENTION_ by default.
+    The @ of an email address or of a URL is not a mention.
+    The placeholder stays one token in tokenize(): a space is added next
+    to it only where tokenize() would otherwise join it to the text
+    around the mention, as و in و@سارة.
+    Where there is no space within 1,000 characters of the mention, only
+    those characters are looked at, and a space may be added where it is
+    not needed, or missed.
+    Nothing else in the text changes. Pass repl="" to remove them: the
+    spaces around them are kept.
+
+    Example:
+        >>> replace_mentions(u"شكرا @سارة على المقال")
+        شكرا _MENTION_ على المقال
+        >>> replace_mentions(u"شكرا @سارة و@علي")
+        شكرا _MENTION_ و _MENTION_
+
+    @param text: arabic text.
+    @type text: unicode.
+    @param repl: the text that replaces each one.
+    @type repl: unicode.
+    @return: return the text with the replacements.
+    @rtype: unicode.
+    """
+    return _replace_special_tokens(text, "mention", repl)
+
 ######################################################################
 #{ Normalize One Function
 ######################################################################

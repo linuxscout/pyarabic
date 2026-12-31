@@ -260,6 +260,58 @@ class NormalizeTestCase(unittest.TestCase):
                      u"1,2%x@a.com"]:    # 1,2 is a number: there is no address
             self.assertEqual(normalize.replace_emails(text), text)
 
+    def test_replace_mentions(self):
+        """Test replace_mentions on names in Arabic, with harakat, and in Latin"""
+        cases = [
+            (u"شكرا @سارة على المقال", u"شكرا _MENTION_ على المقال"),
+            (u"@مُحَمَّد و @ali_99", u"_MENTION_ و _MENTION_"),
+        ]
+        for text, expected in cases:
+            self.assertEqual(normalize.replace_mentions(text), expected)
+
+    def test_replace_mentions_attached_word(self):
+        """Test replace_mentions separates the placeholder from an attached word"""
+        cases = [
+            (u"شكرا و@سارة", u"شكرا و _MENTION_"),
+            (u"كلمةُ@سارة", u"كلمةُ _MENTION_"),            # harakat
+            (u"شكرا ك@user", u"شكرا ك _MENTION_"),
+            (u"@sara's", u"_MENTION_ 's"),                  # after it
+            (u"شكرا.@سارة", u"شكرا._MENTION_"),             # after punctuation
+            (u"@سارة#وسم", u"_MENTION_ #وسم"),              # before a hashtag
+            (u"@userhttps://example.com", u"_MENTION_://example.com"),  # as in tokenize()
+            (u"ك" * 150 + u"@user", u"ك" * 150 + u" _MENTION_"),        # a long word
+            (u"@user'" + u"ك" * 150, u"_MENTION_ '" + u"ك" * 150),
+        ]
+        for text, expected in cases:
+            self.assertEqual(normalize.replace_mentions(text), expected)
+
+    def test_replace_mentions_long_text(self):
+        """Test replace_mentions next to long tokens and in a text without spaces"""
+        cases = [
+            (u"https://x.com/" + u"a" * 1200 + u"؟@user",
+             u"https://x.com/" + u"a" * 1200 + u"؟_MENTION_"),
+            (u"ك" * 1001 + u"@user", u"ك" * 1001 + u" _MENTION_"),
+            (u"و@سارة،" * 150, u"و _MENTION_،" * 150),
+        ]
+        for text, expected in cases:
+            self.assertEqual(normalize.replace_mentions(text), expected)
+
+    def test_replace_mentions_repeated(self):
+        """Test replace_mentions on the same mention, attached or not"""
+        cases = [
+            (u"@user نص @user", u"_MENTION_ نص _MENTION_"),
+            (u"و@user @user", u"و _MENTION_ _MENTION_"),
+            (u"@user@user", u"_MENTION_@user"),     # the second @ is not a mention
+        ]
+        for text, expected in cases:
+            self.assertEqual(normalize.replace_mentions(text), expected)
+
+    def test_replace_mentions_keeps_other_tokens(self):
+        """Test replace_mentions keeps emails and URLs"""
+        for text in [u"ali@example.com", u"https://example.com/@user",
+                     u"https://example.com/@user#tag", u"12@user"]:
+            self.assertEqual(normalize.replace_mentions(text), text)
+
     def test_normalize_searchtext(self):
         """Test that ALEF MAKSURA becomes YEH, as the docstring states"""
         self.assertEqual(
