@@ -13,6 +13,190 @@ from pyarabic.arnumericword import (
 )
 from pyarabic.number_const import NumberTag
 
+TEST_CASE_INLFECTION_NUMBERS =[
+(0, 'masculine', 'مرفوع', 'مضاف', '', True),
+(0, 'masculine', 'مرفوع', '', '', True),
+(0, 'masculine', 'منصوب', 'مضاف', '', True),
+(0, 'masculine', 'منصوب', '', '', True),
+(0, 'masculine', 'مجرور', 'مضاف', '', True),
+(0, 'masculine', 'مجرور', '', '', True),
+(0, 'feminine', 'مرفوع', 'مضاف', '', True),
+(0, 'feminine', 'مرفوع', '', '', True),
+(0, 'feminine', 'منصوب', 'مضاف', '', True),
+(0, 'feminine', 'منصوب', '', '', True),
+(0, 'feminine', 'مجرور', 'مضاف', '', True),
+(0, 'feminine', 'مجرور', '', '', True),
+(0, 'masculine', 'مرفوع', 'مضاف', '', True),
+(0, 'masculine', 'مرفوع', '', '', True),
+(0, 'masculine', 'منصوب', 'مضاف', '', True),
+(0, 'masculine', 'منصوب', '', '', True),
+(0, 'masculine', 'مجرور', 'مضاف', '', True),
+(0, 'masculine', 'مجرور', '', '', True),
+(0, 'feminine', 'مرفوع', 'مضاف', '', True),
+(0, 'feminine', 'مرفوع', '', '', True),
+(0, 'feminine', 'منصوب', 'مضاف', '', True),
+(0, 'feminine', 'منصوب', '', '', True),
+(0, 'feminine', 'مجرور', 'مضاف', '', True),
+(0, 'feminine', 'مجرور', '', '', True),
+(0, 'masculine', 'مرفوع', 'مضاف', '', True),
+(0, 'masculine', 'مرفوع', '', '', True),
+(0, 'masculine', 'منصوب', 'مضاف', '', True),
+(0, 'masculine', 'منصوب', '', '', True),
+(0, 'masculine', 'مجرور', 'مضاف', '', True),
+(0, 'masculine', 'مجرور', '', '', True),
+(0, 'feminine', 'مرفوع', 'مضاف', '', True),
+(0, 'feminine', 'مرفوع', '', '', True),
+(0, 'feminine', 'منصوب', 'مضاف', '', True),
+(0, 'feminine', 'منصوب', '', '', True),
+(0, 'feminine', 'مجرور', 'مضاف', '', True),
+(0, 'feminine', 'مجرور', '', '', True),
+(1, 'masculine', 'مرفوع', 'مضاف', 'وَاحِدُ', True),
+(1, 'masculine', 'مرفوع', '', 'وَاحِدٌ', True),
+(1, 'masculine', 'منصوب', 'مضاف', 'وَاحِدَ', True),
+(1, 'masculine', 'منصوب', '', 'وَاحِدًا', True),
+(1, 'masculine', 'مجرور', 'مضاف', 'وَاحِدِ', True),
+(1, 'masculine', 'مجرور', '', 'وَاحِدِ', True),
+(1, 'feminine', 'مرفوع', 'مضاف', 'وَاحِدَةُ', True),
+(1, 'feminine', 'مرفوع', '', 'وَاحِدَةٌ', True),
+(1, 'feminine', 'منصوب', 'مضاف', 'وَاحِدَةَ', True),
+(1, 'feminine', 'منصوب', '', 'وَاحِدَةً', True),
+(1, 'feminine', 'مجرور', 'مضاف', 'وَاحِدَةِ', True),
+(1, 'feminine', 'مجرور', '', 'وَاحِدَةِ', True),
+(10, 'masculine', 'مرفوع', 'مضاف', 'عَشَرُ', True),
+(10, 'masculine', 'مرفوع', '', 'عَشَرٌ', True),
+(10, 'masculine', 'منصوب', 'مضاف', 'عَشَرَ', True),
+(10, 'masculine', 'منصوب', '', 'عَشَرًا', True),
+(10, 'masculine', 'مجرور', 'مضاف', 'عَشَرِ', True),
+(10, 'masculine', 'مجرور', '', 'عَشَرٍ', True),
+(10, 'feminine', 'مرفوع', 'مضاف', 'عَشَرَةُ', True),
+(10, 'feminine', 'مرفوع', '', 'عَشَرَةٌ', True),
+(10, 'feminine', 'منصوب', 'مضاف', 'عَشَرَةَ', True),
+(10, 'feminine', 'منصوب', '', 'عَشَرَةً', True),
+(10, 'feminine', 'مجرور', 'مضاف', 'عَشَرَةِ', True),
+(10, 'feminine', 'مجرور', '', 'عَشَرَةٍ', True),
+(100, 'masculine', 'مرفوع', 'مضاف', 'مِئَةُ', True),
+(100, 'masculine', 'مرفوع', '', 'مِئَةٌ', True),
+(100, 'masculine', 'منصوب', 'مضاف', 'مِئَةَ', True),
+(100, 'masculine', 'منصوب', '', 'مِئَةً', True),
+(100, 'masculine', 'مجرور', 'مضاف', 'مِئَةِ', True),
+(100, 'masculine', 'مجرور', '', 'مِئَةٍ', True),
+(100, 'feminine', 'مرفوع', 'مضاف', 'مِئَةُ', True),
+(100, 'feminine', 'مرفوع', '', 'مِئَةٌ', True),
+(100, 'feminine', 'منصوب', 'مضاف', 'مِئَةَ', True),
+(100, 'feminine', 'منصوب', '', 'مِئَةً', True),
+(100, 'feminine', 'مجرور', 'مضاف', 'مِئَةِ', True),
+(100, 'feminine', 'مجرور', '', 'مِئَةٍ', True),
+(2, 'masculine', 'مرفوع', 'مضاف', 'اِثْنَا', True),
+(2, 'masculine', 'مرفوع', '', 'اِثْنَانِ', True),
+(2, 'masculine', 'منصوب', 'مضاف', 'اِثْنَي', True),
+(2, 'masculine', 'منصوب', '', 'اِثْنَينِ', True),
+(2, 'masculine', 'مجرور', 'مضاف', 'اِثْنَي', True),
+(2, 'masculine', 'مجرور', '', 'اِثْنَينِ', True),
+(2, 'feminine', 'مرفوع', 'مضاف', 'اِثْنَتَا', True),
+(2, 'feminine', 'مرفوع', '', 'اِثْنَتَانِ', True),
+(2, 'feminine', 'منصوب', 'مضاف', 'اِثْنَتَي', True),
+(2, 'feminine', 'منصوب', '', 'اِثْنَتَينِ', True),
+(2, 'feminine', 'مجرور', 'مضاف', 'اِثْنَتَي', True),
+(2, 'feminine', 'مجرور', '', 'اِثْنَتَينِ', True),
+(20, 'masculine', 'مرفوع', 'مضاف', 'عِشْرُونَ', True),
+(20, 'masculine', 'مرفوع', '', 'عِشْرُونَ', True),
+(20, 'masculine', 'منصوب', 'مضاف', 'عِشْرِينَ', True),
+(20, 'masculine', 'منصوب', '', 'عِشْرِينَ', True),
+(20, 'masculine', 'مجرور', 'مضاف', 'عِشْرِينَ', True),
+(20, 'masculine', 'مجرور', '', 'عِشْرِينَ', True),
+(20, 'feminine', 'مرفوع', 'مضاف', 'عِشْرُونَ', True),
+(20, 'feminine', 'مرفوع', '', 'عِشْرُونَ', True),
+(20, 'feminine', 'منصوب', 'مضاف', 'عِشْرِينَ', True),
+(20, 'feminine', 'منصوب', '', 'عِشْرِينَ', True),
+(20, 'feminine', 'مجرور', 'مضاف', 'عِشْرِينَ', True),
+(20, 'feminine', 'مجرور', '', 'عِشْرِينَ', True),
+(200, 'masculine', 'مرفوع', 'مضاف', 'مِئَتَا', True),
+(200, 'masculine', 'مرفوع', '', 'مِئَتَانِ', True),
+(200, 'masculine', 'منصوب', 'مضاف', 'مِئَتَي', True),
+(200, 'masculine', 'منصوب', '', 'مِئَتَينِ', True),
+(200, 'masculine', 'مجرور', 'مضاف', 'مِئَتَي', True),
+(200, 'masculine', 'مجرور', '', 'مِئَتَينِ', True),
+(200, 'feminine', 'مرفوع', 'مضاف', 'مِئَتَا', True),
+(200, 'feminine', 'مرفوع', '', 'مِئَتَانِ', True),
+(200, 'feminine', 'منصوب', 'مضاف', 'مِئَتَي', True),
+(200, 'feminine', 'منصوب', '', 'مِئَتَينِ', True),
+(200, 'feminine', 'مجرور', 'مضاف', 'مِئَتَي', True),
+(200, 'feminine', 'مجرور', '', 'مِئَتَينِ', True),
+(3, 'masculine', 'مرفوع', 'مضاف', 'ثَلَاثُ', True),
+(3, 'masculine', 'مرفوع', '', 'ثَلَاثٌ', True),
+(3, 'masculine', 'منصوب', 'مضاف', 'ثَلَاثَ', True),
+(3, 'masculine', 'منصوب', '', 'ثَلَاثًا', True),
+(3, 'masculine', 'مجرور', 'مضاف', 'ثَلَاثِ', True),
+(3, 'masculine', 'مجرور', '', 'ثَلَاثِ', True),
+(3, 'feminine', 'مرفوع', 'مضاف', 'ثَلَاثَةُ', True),
+(3, 'feminine', 'مرفوع', '', 'ثَلَاثَةٌ', True),
+(3, 'feminine', 'منصوب', 'مضاف', 'ثَلَاثَةَ', True),
+(3, 'feminine', 'منصوب', '', 'ثَلَاثَةً', True),
+(3, 'feminine', 'مجرور', 'مضاف', 'ثَلَاثَةِ', True),
+(3, 'feminine', 'مجرور', '', 'ثَلَاثَةِ', True),
+(30, 'masculine', 'مرفوع', 'مضاف', 'ثَلَاثُونَ', True),
+(30, 'masculine', 'مرفوع', '', 'ثَلَاثُونَ', True),
+(30, 'masculine', 'منصوب', 'مضاف', 'ثَلَاثِينَ', True),
+(30, 'masculine', 'منصوب', '', 'ثَلَاثِينَ', True),
+(30, 'masculine', 'مجرور', 'مضاف', 'ثَلَاثِينَ', True),
+(30, 'masculine', 'مجرور', '', 'ثَلَاثِينَ', True),
+(30, 'feminine', 'مرفوع', 'مضاف', 'ثَلَاثُونَ', True),
+(30, 'feminine', 'مرفوع', '', 'ثَلَاثُونَ', True),
+(30, 'feminine', 'منصوب', 'مضاف', 'ثَلَاثِينَ', True),
+(30, 'feminine', 'منصوب', '', 'ثَلَاثِينَ', True),
+(30, 'feminine', 'مجرور', 'مضاف', 'ثَلَاثِينَ', True),
+(30, 'feminine', 'مجرور', '', 'ثَلَاثِينَ', True),
+(300, 'masculine', 'مرفوع', 'مضاف', 'ثَلَاثُمِئَةِ', True),
+(300, 'masculine', 'مرفوع', '', 'ثَلَاثُمِئَةٍ', True),
+(300, 'masculine', 'منصوب', 'مضاف', 'ثَلَاثَمِئَةِ', True),
+(300, 'masculine', 'منصوب', '', 'ثَلَاثَمِئَةٍ', True),
+(300, 'masculine', 'مجرور', 'مضاف', 'ثَلَاثِمِئَةِ', True),
+(300, 'masculine', 'مجرور', '', 'ثَلَاثِمِئَةٍ', True),
+(300, 'feminine', 'مرفوع', 'مضاف', 'ثَلَاثُمِئَةِ', True),
+(300, 'feminine', 'مرفوع', '', 'ثَلَاثُمِئَةٍ', True),
+(300, 'feminine', 'منصوب', 'مضاف', 'ثَلَاثَمِئَةِ', True),
+(300, 'feminine', 'منصوب', '', 'ثَلَاثَمِئَةٍ', True),
+(300, 'feminine', 'مجرور', 'مضاف', 'ثَلَاثِمِئَةِ', True),
+(300, 'feminine', 'مجرور', '', 'ثَلَاثِمِئَةٍ', True),
+(8, 'masculine', 'مرفوع', 'مضاف', 'ثَمَانِي', True),
+(8, 'masculine', 'مرفوع', '', 'ثَمَانٍ', True),
+(8, 'masculine', 'منصوب', 'مضاف', 'ثَمَانِيَ', True),
+(8, 'masculine', 'منصوب', '', 'ثَمَانِيًا', True),
+(8, 'masculine', 'مجرور', 'مضاف', 'ثَمَانِي', True),
+(8, 'masculine', 'مجرور', '', 'ثَمَانٍ', True),
+(8, 'feminine', 'مرفوع', 'مضاف', 'ثَمَانِيَةُ', True),
+(8, 'feminine', 'مرفوع', '', 'ثَمَانِيَةٌ', True),
+(8, 'feminine', 'منصوب', 'مضاف', 'ثَمَانِيَةَ', True),
+(8, 'feminine', 'منصوب', '', 'ثَمَانِيَةً', True),
+(8, 'feminine', 'مجرور', 'مضاف', 'ثَمَانِيَةِ', True),
+(8, 'feminine', 'مجرور', '', 'ثَمَانِيَةِ', True),
+(80, 'masculine', 'مرفوع', 'مضاف', 'ثَمَانُونَ', True),
+(80, 'masculine', 'مرفوع', '', 'ثَمَانُونَ', True),
+(80, 'masculine', 'منصوب', 'مضاف', 'ثَمَانِينَ', True),
+(80, 'masculine', 'منصوب', '', 'ثَمَانِينَ', True),
+(80, 'masculine', 'مجرور', 'مضاف', 'ثَمَانِينَ', True),
+(80, 'masculine', 'مجرور', '', 'ثَمَانِينَ', True),
+(80, 'feminine', 'مرفوع', 'مضاف', 'ثَمَانُونَ', True),
+(80, 'feminine', 'مرفوع', '', 'ثَمَانُونَ', True),
+(80, 'feminine', 'منصوب', 'مضاف', 'ثَمَانِينَ', True),
+(80, 'feminine', 'منصوب', '', 'ثَمَانِينَ', True),
+(80, 'feminine', 'مجرور', 'مضاف', 'ثَمَانِينَ', True),
+(80, 'feminine', 'مجرور', '', 'ثَمَانِينَ', True),
+(800, 'masculine', 'مرفوع', 'مضاف', 'ثَمَانُمِئَةِ', True),
+(800, 'masculine', 'مرفوع', '', 'ثَمَانُمِئَةٍ', True),
+(800, 'masculine', 'منصوب', 'مضاف', 'ثَمَانَمِئَةِ', True),
+(800, 'masculine', 'منصوب', '', 'ثَمَانَمِئَةٍ', True),
+(800, 'masculine', 'مجرور', 'مضاف', 'ثَمَانِمِئَةِ', True),
+(800, 'masculine', 'مجرور', '', 'ثَمَانِمِئَةٍ', True),
+(800, 'feminine', 'مرفوع', 'مضاف', 'ثَمَانُمِئَةِ', True),
+(800, 'feminine', 'مرفوع', '', 'ثَمَانُمِئَةٍ', True),
+(800, 'feminine', 'منصوب', 'مضاف', 'ثَمَانَمِئَةِ', True),
+(800, 'feminine', 'منصوب', '', 'ثَمَانَمِئَةٍ', True),
+(800, 'feminine', 'مجرور', 'مضاف', 'ثَمَانِمِئَةِ', True),
+(800, 'feminine', 'مجرور', '', 'ثَمَانِمِئَةٍ', True),
+
+]
+
 TEST_CASE_LEMMA = [(0,0,  False, 1, ''),
 (0,0,  True, 2, ''),
 (0,0,  False, 2, ''),
@@ -389,7 +573,7 @@ class TestArDigitWord(unittest.TestCase):
             )
             self.assertEqual(dword.lemma, lemma, f"A ({dword.digit},{dword.ten_power},'{dword.lemma}', {is_vocalized}, {gender}),")
 
-    # @unittest.skip("skip test")
+    @unittest.skip("skip test")
     def test_generate_test_cases_inflect(self):
         numbers = [0,1,2,3,8]
         ten_powers = [0,1,2]
@@ -405,16 +589,48 @@ class TestArDigitWord(unittest.TestCase):
                 gender=gender,
                 inflection=inflection,
                 is_vocalized=is_vocalized,
+                attached=attached
             )
-            infl = dword.inflect()
-            # print("X",infl)
-            # print(f"B {dword.digit*10**dword.ten_power}: {dword.vocalized}")
+            dword.inflect()
             d= dword
             gender = dword.nbhelper.map_gender(d.gender)
             inflection = dword.nbhelper.map_inflection(dword.inflection)
             attached = "مضاف" if attached else ""
             word = d.vocalized if is_vocalized else dword.word
             print(f"({d.digit*10**d.ten_power}, '{gender}', '{inflection}', '{attached}', '{word}', True),")
+    def separate(self, number):
+        if 100 <= number <= 999:
+            digit = number // 100
+            ten_power = 2
+        elif 10 <= number <= 99:
+            digit = number // 10
+            ten_power = 1
+        else:
+            digit = number % 10
+            ten_power = 0
+        return digit, ten_power
+
+    def test_inflect(self):
+        test_cases = TEST_CASE_INLFECTION_NUMBERS
+
+        for number, gender, inflection, attached, vocalized_word, correct in test_cases:
+
+            digit, ten_power = self.separate(number)
+            _gender  = self.digit.nbhelper.map_gender_to_int(gender)
+            _attached = True if attached == "مضاف" else False
+            _inflection = self.digit.nbhelper.map_inflection_to_int(inflection)
+
+            dword = ArDigitWord(
+                digit=digit,
+                ten_power= ten_power,
+                gender=_gender,
+                is_vocalized=True,
+                attached=_attached,
+                inflection=_inflection,
+            )
+            infl = dword.inflect()
+            self.assertEqual(dword.vocalized, vocalized_word,
+                             f"({dword.digit*10**dword.ten_power}, '{_gender}', '{_inflection}', '{_attached}', '{infl}'),")
 
 
 
@@ -441,6 +657,7 @@ class TestArThousandsWord(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(TypeError):
                     self.word.thousand_power = value
+
     @unittest.skip("skip Generation")
     def test_generate_test_case_lemma(self):
         """ Used to generate test case lemma"""
