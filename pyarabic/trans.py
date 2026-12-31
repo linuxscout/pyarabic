@@ -132,6 +132,7 @@ a2en_table= {'ء': "2",
  'إ': '2',
  'ئ': '2',
  'ا': 'A',
+ 'ٱ': 'A',
  'ب': 'b',
  'ة': 't',
  'ت': 't',
@@ -175,6 +176,7 @@ a2en_table= {'ء': "2",
 a2t_table = {v: k for k, v in t2a_table.items()}
 # correct case
 a2t_table[ar.ALEF] = 'A'
+a2t_table[ar.ALEF_WASLA] = '{'
 
 if (sys.version_info > (3, 0)):
     # Python 3 code in this block
