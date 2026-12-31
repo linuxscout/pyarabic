@@ -16,7 +16,9 @@ install3:
 	sudo python3 setup.py install
 # Publish to github
 publish:
-	git push origin master 
+	git push origin master
+pull:
+	git pull origin master
 
 md2html:
 	pandoc -s -r markdown -w html README.md -o README.html
