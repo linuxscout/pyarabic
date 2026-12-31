@@ -396,7 +396,7 @@ class TestArDigitWord(unittest.TestCase):
         genders = [GENDER_ML,GENDER_FM ]
         inflections = [CASE_RF3, CASE_NSB, CASE_JR]
         attacheds = [True, False]
-        vocalizeds = [True, False]
+        vocalizeds = [True]
         combinitions = list(product(numbers, ten_powers, genders, inflections, attacheds, vocalizeds))
         for digit, ten_power, gender, inflection, attached,is_vocalized in combinitions:
             dword = ArDigitWord(
@@ -412,7 +412,9 @@ class TestArDigitWord(unittest.TestCase):
             d= dword
             gender = dword.nbhelper.map_gender(d.gender)
             inflection = dword.nbhelper.map_inflection(dword.inflection)
-            print(f"({d.digit*10**d.ten_power}, {d.digit}, {d.ten_power}, '{gender}', '{inflection}', {d.attached}, {d.is_vocalized}, '{d.vocalized}',)")
+            attached = "مضاف" if attached else ""
+            word = d.vocalized if is_vocalized else dword.word
+            print(f"({d.digit*10**d.ten_power}, '{gender}', '{inflection}', '{attached}', '{word}', True),")
 
 
 
