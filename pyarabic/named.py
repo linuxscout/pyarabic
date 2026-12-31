@@ -333,7 +333,7 @@ def detect_named(wordlist):
             startnamed = True
             taglist.append("NB")
         else:
-            if startnamed >= 0: #There are a previous number phrase.
+            if startnamed: #There are a previous number phrase.
                 if word_nm.startswith(u'ال') and word_nm.endswith(u'ي'):
                     # add family name إضافة الكنية
                     taglist.append("NI")
