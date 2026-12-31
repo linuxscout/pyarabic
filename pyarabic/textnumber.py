@@ -319,6 +319,26 @@ class TextNumber():
         return phrases
 
 
+    @staticmethod
+    def is_number_word(word, nextword):
+        """
+        Test if a word is a number word. Some words, such as أحد, are only a
+        number word before عشر or عشرة, and أحد and إحدى before the tens too.
+        @param word: given word, without tashkeel and prefix
+        @type word: unicode
+        @param nextword: the word after it, without tashkeel, or None
+        @type nextword: unicode
+        @return: True if the word is a number word
+        @rtype: Boolean
+        """
+        if word in (u'أحد', u'إحدى', u'اثنا', u'اثني', u'اثنتي', u'اثنتا'):
+            if nextword in (u'عشر', u'عشرة'):
+                return True
+            if word in (u'أحد', u'إحدى') and nextword and nextword.startswith(araby.WAW):
+                return 20 <= nbconst.NUMBER_WORDS.get(nextword[1:], 0) <= 90
+            return False
+        return word in nbconst.NUMBER_WORDS or word in nbconst.TEXT2NUMBER_WORDS or word.isnumeric()
+
     def detect_number_phrases_position(self, wordlist):
         """
         Detect number words in a text and return positions of each phrase.
@@ -352,17 +372,15 @@ class TextNumber():
             word_nm = araby.strip_tashkeel(word)
             key = word_nm
             # the first word can have prefixes
-            if word_nm and startnumber < 0 and word_nm != u'واحد' \
+            if word_nm and startnumber < 0 and not word_nm.startswith(u'واحد') \
                     and word_nm[0] in (u'و', u'ف', u'ل', u'ب', u'ك'):
                 key = word_nm[1:]
             elif self.startswith_waw(word_nm):
                 key = word_nm[1:]
-            if key in nbconst.NUMBER_WORDS or key.isnumeric():
-                if key not in (u'أحد', u'إحدى', u'اثنا', u'اثني', u'اثنتي', \
-                               u'اثنتا') or nextword in (u'عشر', u'عشرة'):
-                    if startnumber < 0:
-                        startnumber = i
-                    endnumber = i
+            if self.is_number_word(key, nextword):
+                if startnumber < 0:
+                    startnumber = i
+                endnumber = i
                 # phrase.append(word)
             else:
                 if startnumber >= 0:  # There are a previous number phrase.
@@ -403,22 +421,17 @@ class TextNumber():
             word_nm = araby.strip_tashkeel(word)
             key = word_nm
             # the first word can have prefixes
-            if word_nm and not starts and word_nm != u'واحد' \
+            if word_nm and not starts and not word_nm.startswith(u'واحد') \
                     and word_nm[0] in (u'و', u'ف', u'ل', u'ب', u'ك'):
                 key = word_nm[1:]
             elif self.startswith_waw(word_nm):
                 key = word_nm[1:]
-            if key in nbconst.NUMBER_WORDS or key.isnumeric():
-                if key not in (u'أحد', u'إحدى', u'اثنا', u'اثني', u'اثنتي', \
-                               u'اثنتا') or nextword in (u'عشر', u'عشرة'):
-                    if not starts:
-                        taglist.append("DB")
-                        starts = True
-                    else:
-                        taglist.append("DI")
+            if self.is_number_word(key, nextword):
+                if not starts:
+                    taglist.append("DB")
+                    starts = True
                 else:
-                    starts = False
-                    taglist.append("O")
+                    taglist.append("DI")
             else:
                 starts = False
                 taglist.append("O")

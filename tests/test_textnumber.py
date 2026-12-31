@@ -3,6 +3,7 @@ import unittest
 import random
 
 from pyarabic import araby, number_const
+from pyarabic.arnumbers import ArNumbers, GENDER_FM
 from pyarabic.number import (
     number2text,
     text2number,
@@ -170,6 +171,27 @@ class TestNumberFunctions(unittest.TestCase):
                 expected = case["tags"]
 
                 self.assertEqual(actual, expected)
+
+    def test_detect_written_numbers(self):
+        """The words which number2text() writes are found as one phrase"""
+        numbers = [1, 2, 8, 21, 31, 101, 121, 200, 1021, 200000, 1200001, 11000000, 20000000, 3201882, 200000000000]
+        for number in numbers:
+            for converter in (ArNumbers(), ArNumbers(gender=GENDER_FM)):
+                for case in (1, 2):
+                    converter.set_format(case)
+                    phrase = converter.int2str(str(number))
+                    with self.subTest(phrase=phrase):
+                        words = araby.tokenize("قال " + phrase + " فقط")
+                        size = len(words) - 2
+                        self.assertEqual(detect_number_phrases_position(words), [(1, size)])
+                        self.assertEqual(detect_numbers(words), ["O", "DB"] + ["DI"] * (size - 1) + ["O"])
+
+    def test_detect_one_without_a_number(self):
+        """أحد and إحدى alone are not numbers"""
+        for text in ("لم يأت أحد", "جاء أحد وقال ذلك", "إحدى المدن"):
+            words = araby.tokenize(text)
+            self.assertEqual(detect_number_phrases_position(words), [])
+            self.assertEqual(detect_numbers(words), ["O"] * len(words))
 
     def test_vocalize_number(self):
         for case in self.test_cases:
