@@ -27,6 +27,10 @@ class NormalizeTestCase(unittest.TestCase):
             normalize.normalize_hamza(u"أهؤلاء من أولئكُ"),
             u"اهءلاء من اولءكُ")
         self.assertEqual(normalize.normalize_hamza(u"آمن إسلام"), u"امن اسلام")
+
+    def test_normalize_hamza_folds_alef_wasla(self):
+        """Alef Wasla becomes a bare Alef, as strip_quranic_marks does"""
+        self.assertEqual(normalize.normalize_hamza(u"ٱلرحمن"), u"الرحمن")
         self.assertEqual(normalize.normalize_hamza(u"ٱلْحَمْدُ"), u"الْحَمْدُ")
 
     def test_normalize_searchtext_drops_the_superscript_alef(self):

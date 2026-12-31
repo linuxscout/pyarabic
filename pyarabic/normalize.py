@@ -28,10 +28,13 @@ except:
 #{ Indivudual Functions
 ######################################################################
 
-# ``ALEFAT`` holds every letter written in the shape of an Alef, including
-# Alef Maksura and the superscript Alef. Only the ones carrying a Hamza or a
-# Madda are Hamza forms: rewriting the others as a bare Alef changes the word
-# (على would become علا), so they are left out here.
+# ``ALEFAT`` holds every letter written in the shape of an Alef. Two of them
+# are not Hamza forms and must not become a bare Alef: Alef Maksura (ى) and the
+# superscript Alef (ٰ) change the word when they are (على would become علا).
+# Alef Wasla is folded on purpose, as ``strip_quranic_marks`` does.
+#
+# The pattern lives here rather than in the public ``ALEFAT_PATTERN``, whose
+# behaviour code outside this module may rely on.
 HAMZA_ALEFAT_PATTERN = re.compile(
     u"[" + u"".join(
         letter
@@ -87,7 +90,8 @@ def normalize_hamza(text):
     The converted letters are :
         - The converted lettersinto HAMZA are: WAW_HAMZA,YEH_HAMZA
         - The converted lettersinto ALEF are: ALEF_MADDA,
-        ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW ,HAMZA_ABOVE, HAMZA_BELOW
+        ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW ,HAMZA_ABOVE, HAMZA_BELOW,
+        ALEF_WASLA
 
     Alef Maksura and the superscript Alef are Alef-shaped letters but not
     Hamza forms, so they are left as they are.
@@ -158,6 +162,7 @@ def normalize_searchtext(text):
     """Normalize input text and return a result text.
     Normalize a text by :
         - strip tashkeel
+        - drop the superscript Alef
         - strip tatweel
         - normalize  Hamza
         - normalize Lam Alef.
