@@ -1449,8 +1449,11 @@ def sentence_tokenize(text):
     @return: list of sentences.
     @rtype: list.
     """
-    text = re.sub(u"([.,:;،؟?\n]+?)([\n\t\r ])+",r"\1<SPLIT>", text, flags=re.UNICODE)
+    text = re.sub(u"([.,:;،؛؟?!\n]+?)([\n\t\r ])+",r"\1<SPLIT>", text, flags=re.UNICODE)
     sentences = re.split("<SPLIT>", text)
+    # white space after the last mark is not a sentence
+    if len(sentences) > 1 and not sentences[-1]:
+        sentences.pop()
     return sentences 
 
 def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=True):
