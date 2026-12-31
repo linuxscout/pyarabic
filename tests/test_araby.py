@@ -196,6 +196,17 @@ class ArabyTestCase(unittest.TestCase):
         sentences2 = [u"انتظر...", u"ثم عاد.", u"وصل"]
         self.assertEqual(ar.sentence_tokenize(text2), sentences2)
 
+    def test_sentence_tokenize_marks(self):
+        """The Arabic semicolon and the exclamation mark end a sentence as the other marks do"""
+        self.assertEqual(ar.sentence_tokenize(u"اجتهد؛ تنجح! أليس كذلك؟ بلى."),
+                         [u"اجتهد؛", u"تنجح!", u"أليس كذلك؟", u"بلى."])
+
+    def test_sentence_tokenize_trailing_space(self):
+        """White space at the end of the text does not add an empty sentence"""
+        for end in (u" ", u"\n", u" \n"):
+            self.assertEqual(ar.sentence_tokenize(u"العربية لغة جميلة. والبلاد بعيدة." + end),
+                             [u"العربية لغة جميلة.", u"والبلاد بعيدة."])
+
     def test_is_arabicword_unicode_variants(self):
         """Words with alef wasla, superscript alef, or NFD-decomposed hamza/madda are still Arabic words"""
         import unicodedata
