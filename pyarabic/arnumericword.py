@@ -9,11 +9,10 @@ except ImportError:
     from . import araby
     from . import number_const as nbconst
     from . import numberhelper
-GENDER_ML = 1
-GENDER_FM = 2
-CASE_RF3 = 1
-CASE_NSB = 2
-CASE_JR  = 3
+from .number_const import (
+    GENDER_ML, GENDER_FM,
+    CASE_RF3, CASE_NSB, CASE_JR
+)
 
 
 class AbstractNumericWord(ABC):
