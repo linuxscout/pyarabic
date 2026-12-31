@@ -1,7 +1,10 @@
 #!/usr/bin/python
 # -*- coding=utf-8 -*-
 import unicodedata
+import itertools
+import re
 import unittest
+from pyarabic import araby
 from pyarabic import normalize
 
 
@@ -145,6 +148,82 @@ class NormalizeTestCase(unittest.TestCase):
         ]
         for text, expected in cases:
             self.assertEqual(normalize.strip_emoji(text), expected)
+
+    def test_replace_urls(self):
+        """Test replace_urls on links, with the punctuation around them"""
+        cases = [
+            (u"زوروا https://ar.wikipedia.org/wiki/مصر اليوم", u"زوروا _URL_ اليوم"),
+            (u"الموقع: www.example.com.", u"الموقع: _URL_."),
+            (u"الرابط (https://en.wikipedia.org/wiki/Foo_(bar))", u"الرابط (_URL_)"),
+            (u"http://a.com و https://b.com/?q=1&r=2", u"_URL_ و _URL_"),
+            (u"https://example.com/user@example.com", u"_URL_"),
+        ]
+        for text, expected in cases:
+            self.assertEqual(normalize.replace_urls(text), expected)
+
+    def test_replace_urls_attached_word(self):
+        """Test replace_urls separates the placeholder from an attached word"""
+        cases = [
+            (u"زرتhttps://x.com اليوم", u"زرت _URL_ اليوم"),
+            (u"زرتُhttps://x.com", u"زرتُ _URL_"),            # harakat
+            (u"https://x.com اليوم", u"_URL_ اليوم"),         # at the start
+            (u"زرت https://x.com", u"زرت _URL_"),            # after a space
+            (u"الموقع:https://x.com", u"الموقع:_URL_"),       # after punctuation
+            (u"(https://x.com)", u"(_URL_)"),
+            (u"١٢٫٥https://x.com", u"١٢٫٥ _URL_"),            # after a number
+            (u"زرتhttps://x.com https://x.com", u"زرت _URL_ _URL_"),   # the same URL again
+            (u"ك" * 150 + u"https://x.com", u"ك" * 150 + u" _URL_"),   # a long word
+            (u"ك" * 1001 + u"https://x.com", u"ك" * 1001 + u" _URL_"),  # past 1,000
+        ]
+        for text, expected in cases:
+            self.assertEqual(normalize.replace_urls(text), expected)
+
+    def test_replace_urls_repl(self):
+        """Test replace_urls with another placeholder, or none"""
+        text = u"زوروا https://example.com اليوم"
+        self.assertEqual(normalize.replace_urls(text, repl=u"رابط"), u"زوروا رابط اليوم")
+        self.assertEqual(normalize.replace_urls(text, repl=u""), u"زوروا  اليوم")
+        self.assertEqual(normalize.replace_urls(u"زرتhttps://x.com", repl=u""), u"زرت")
+        self.assertEqual(normalize.replace_urls(u"زرتhttps://x.com", repl=u"[رابط]"), u"زرت[رابط]")
+        # no space keeps ( and ) apart in tokenize(), so none is added
+        self.assertEqual(normalize.replace_urls(u"(https://x.com)", repl=u""), u"()")
+        # a replacement that is a special token itself
+        text = normalize.replace_urls(u"زرتhttps://x.com اليوم", repl=u"@admin")
+        self.assertEqual(text, u"زرت@admin اليوم")
+        self.assertEqual(araby.tokenize(text), [u"زرت", u"@admin", u"اليوم"])
+
+    def test_replace_urls_without_spaces(self):
+        """Test replace_urls in a long text without spaces"""
+        self.assertEqual(normalize.replace_urls(u"وhttps://x.com،" * 100), u"و _URL_،" * 100)
+
+    def test_replace_safe_boundaries(self):
+        """Test tokenize() gives the same tokens on each side of a safe boundary"""
+        pieces = [u"كلمة", u"a", u"1.5", u" ", u"\n", u"@سارة", u"#وسم", u"https://x.com",
+                  u"a@b.com", u".", u"،", u"'", u"\u064e",
+                  # combining marks that are not harakat, and joiners
+                  u"\u0656", u"\u06d6", u"\u08f0", u"\u0300", u"\u200c"]
+        for parts in itertools.product(pieces, repeat=3):
+            text = u"".join(parts)
+            tokens = araby.tokenize(text, preserve_special_tokens=True)
+            for cut in normalize._safe_boundaries(text):
+                with self.subTest(text=text, cut=cut):
+                    self.assertEqual(araby.tokenize(text[:cut], preserve_special_tokens=True)
+                                     + araby.tokenize(text[cut:], preserve_special_tokens=True),
+                                     tokens)
+
+    def test_replace_urls_keeps_other_tokens(self):
+        """Test replace_urls keeps text, emails, mentions and hashtags"""
+        for text in [u"", u"اللغة العربية 3.14",
+                     u"راسلني على ali@example.com",
+                     u"info@www.example.com",
+                     u"@userhttps://example.com",
+                     u"شكرا @سارة #مصر"]:
+            self.assertEqual(normalize.replace_urls(text), text)
+
+    def test_replace_urls_one_token(self):
+        """Test the placeholder stays one token in tokenize()"""
+        text = normalize.replace_urls(u"زوروا https://example.com اليوم")
+        self.assertEqual(araby.tokenize(text), [u"زوروا", u"_URL_", u"اليوم"])
 
     def test_normalize_searchtext(self):
         """Test that ALEF MAKSURA becomes YEH, as the docstring states"""
