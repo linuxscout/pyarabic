@@ -81,6 +81,16 @@ class UnshapingTestCase(unittest.TestCase):
         self.assertEqual(unshaping_text(text), "السلام عليكم\nمرحبا")
         self.assertEqual(unshaping_text(""), "")
 
+    def test_unshaping_numbers(self):
+        """ numbers and Latin words are written from left to right in visual order too """
+        year = "2026 \uFEE1\uFE8E\uFECB"   # عام 2026
+        self.assertEqual(unshaping_text(year), "عام 2026")
+        for word in ("2026", "\u0662\u0660\u0662\u0666", "3.14", "12:30", "1,250.75", "PDF"):
+            self.assertEqual(unshaping_word(word), word)
+        # attached to a letter or to punctuation
+        self.assertEqual(unshaping_word("15\uFE8F"), "ب15")
+        self.assertEqual(unshaping_word(".2026"), "2026.")
+
     def test_unshaping_word_forms_a(self):
         """ unshaping_word converts glyphs that are not in its table, like the
         ligature U+FDF2 (Allah), as glyphs_to_letters does """

@@ -11,7 +11,14 @@ Allow to convert standard text to forms in programs which doesn't support arabic
 @version: 0.3
 """
 from __future__ import unicode_literals    # at top of module
+import re
 import unicodedata
+
+# Numbers and Latin words are written from left to right in Arabic text too, so
+# they are not reversed. The separators of a number have a digit on both sides.
+_DIGIT = u'0-9\u0660-\u0669\u06f0-\u06f9'
+LEFT_TO_RIGHT_PATTERN = re.compile(u'([%sA-Za-z]+(?:[.,:/\u066b\u066c][%s]+)*)' % (_DIGIT, _DIGIT))
+
 UNSHAPING_TABLE = {
     u'\uFEA1':u'\u062D',
     u'\uFEA3':u'\u062D',
@@ -186,7 +193,7 @@ def unshaping_word(word):
 
     Glyphs that are not in UNSHAPING_TABLE, such as the ligature
     U+FDF2 (Allah), are replaced with their standard letters, as in
-    glyphs_to_letters().
+    glyphs_to_letters(). Numbers and Latin words keep their order.
 
     Example:
         >>> word = u'العربية'
@@ -198,6 +205,14 @@ def unshaping_word(word):
     @return: unshaped word
     @rtype: unicode
     """
+    unshaped_word = ""
+    # odd parts are the numbers and Latin words
+    for i, part in enumerate(LEFT_TO_RIGHT_PATTERN.split(word)):
+        unshaped_word = (part if i % 2 else _unshaping_letters(part)) + unshaped_word
+    return unshaped_word
+
+
+def _unshaping_letters(word):
     unshaped_word = ""
     for char in word:
         if char in UNSHAPING_TABLE.keys():
