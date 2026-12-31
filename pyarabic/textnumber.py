@@ -78,17 +78,14 @@ class TextNumber():
             word_nm = araby.strip_tashkeel(word)
             key = word_nm
             voc = word
-            # the first word can have prefixes
-            if word_nm and not wordlist and word_nm != u'واحد' \
-                    and word[0] in (u'و', u'ف', u'ل', u'ب', u'ك'):
-                if word_nm[0] in (u'ل', u'ب', u'ك'):
-                    tags += u"مجرور"
-                key = word[1:]
-            elif self.startswith_waw(word_nm):
-            # elif not word_nm.startswith(u'واحد') and word_nm.startswith(u'و'):
+            # the word can have a prefix
+            if word_nm and not word_nm.startswith(u'واحد') \
+                    and word_nm[0] in (u'و', u'ف', u'ل', u'ب', u'ك'):
                 key = word_nm[1:]
+                prefix = self.vocalize_prefix(word_nm[0])
             # تحذب بعض الكلمات لأنها تلتبس مع أسماء الأجزاء مثل خُمس وخمس
-            if key in nbconst.NUMBER_WORDS and \
+            # NUMBER_WORDS has spellings without a vocalized form, such as الف and اربعة
+            if key in nbconst.VOCALIZED_NUMBER_WORDS and \
                     key not in (u'عشر', u'خمس', u'سبع', u'تسع', u'خمسا', \
                                 u'سبعا', u'تسعا', u'عشرا', u'ألفين', u'عشرة', u'صفر', u'ألف'):
                 voc = prefix + nbconst.VOCALIZED_NUMBER_WORDS[key]['i']
@@ -123,14 +120,10 @@ class TextNumber():
                 nextword = u""
             key = word
             # the first word can have prefixes
-            if word and word != u'واحد' and \
+            if word and not word.startswith(u'واحد') and \
                     word[0] in (u'و', u'ف', u'ل', u'ب', u'ك'):
                 key = word[1:]
-                prefix = word[0]
-                if prefix in (u'و', u'ف', u'ك'):
-                    prefix += u'َ'
-                elif prefix in (u'ل', u'ب'):
-                    prefix += u'ِ'
+                prefix = self.vocalize_prefix(word[0])
             else:
                 prefix = u''
             if key in nbconst.VOCALIZED_NUMBER_WORDS:
@@ -168,11 +161,25 @@ class TextNumber():
                               nbconst.VOCALIZED_NUMBER_WORDS[key]['n']
                 else:
                     voc = prefix + nbconst.VOCALIZED_NUMBER_WORDS[key]['i']
+                if voc == prefix:
+                    # some words have no such form, as آلاف with a fathatan
+                    voc = prefix + nbconst.VOCALIZED_NUMBER_WORDS[key]['i']
                 newlist.append(voc)
             else:
                 newlist.append(prefix + key)
             pre_key = key
         return newlist
+
+    @staticmethod
+    def vocalize_prefix(prefix):
+        """
+        Add its haraka to the prefix of a number word
+        @param prefix: one of the letters و ف ك ل ب
+        @type prefix: unicode
+        @return: the vocalized prefix
+        @rtype: unicode
+        """
+        return prefix + (araby.KASRA if prefix in (u'ل', u'ب') else araby.FATHA)
 
     @staticmethod
     def is_unit(word):
@@ -312,6 +319,26 @@ class TextNumber():
         return phrases
 
 
+    @staticmethod
+    def is_number_word(word, nextword):
+        """
+        Test if a word is a number word. Some words, such as أحد, are only a
+        number word before عشر or عشرة, and أحد and إحدى before the tens too.
+        @param word: given word, without tashkeel and prefix
+        @type word: unicode
+        @param nextword: the word after it, without tashkeel, or None
+        @type nextword: unicode
+        @return: True if the word is a number word
+        @rtype: Boolean
+        """
+        if word in (u'أحد', u'إحدى', u'اثنا', u'اثني', u'اثنتي', u'اثنتا'):
+            if nextword in (u'عشر', u'عشرة'):
+                return True
+            if word in (u'أحد', u'إحدى') and nextword and nextword.startswith(araby.WAW):
+                return 20 <= nbconst.NUMBER_WORDS.get(nextword[1:], 0) <= 90
+            return False
+        return word in nbconst.NUMBER_WORDS or word in nbconst.TEXT2NUMBER_WORDS or word.isnumeric()
+
     def detect_number_phrases_position(self, wordlist):
         """
         Detect number words in a text and return positions of each phrase.
@@ -345,17 +372,15 @@ class TextNumber():
             word_nm = araby.strip_tashkeel(word)
             key = word_nm
             # the first word can have prefixes
-            if word_nm and startnumber < 0 and word_nm != u'واحد' \
+            if word_nm and startnumber < 0 and not word_nm.startswith(u'واحد') \
                     and word_nm[0] in (u'و', u'ف', u'ل', u'ب', u'ك'):
                 key = word_nm[1:]
             elif self.startswith_waw(word_nm):
                 key = word_nm[1:]
-            if key in nbconst.NUMBER_WORDS or key.isnumeric():
-                if key not in (u'أحد', u'إحدى', u'اثنا', u'اثني', u'اثنتي', \
-                               u'اثنتا') or nextword in (u'عشر', u'عشرة'):
-                    if startnumber < 0:
-                        startnumber = i
-                    endnumber = i
+            if self.is_number_word(key, nextword):
+                if startnumber < 0:
+                    startnumber = i
+                endnumber = i
                 # phrase.append(word)
             else:
                 if startnumber >= 0:  # There are a previous number phrase.
@@ -396,22 +421,17 @@ class TextNumber():
             word_nm = araby.strip_tashkeel(word)
             key = word_nm
             # the first word can have prefixes
-            if word_nm and not starts and word_nm != u'واحد' \
+            if word_nm and not starts and not word_nm.startswith(u'واحد') \
                     and word_nm[0] in (u'و', u'ف', u'ل', u'ب', u'ك'):
                 key = word_nm[1:]
             elif self.startswith_waw(word_nm):
                 key = word_nm[1:]
-            if key in nbconst.NUMBER_WORDS or key.isnumeric():
-                if key not in (u'أحد', u'إحدى', u'اثنا', u'اثني', u'اثنتي', \
-                               u'اثنتا') or nextword in (u'عشر', u'عشرة'):
-                    if not starts:
-                        taglist.append("DB")
-                        starts = True
-                    else:
-                        taglist.append("DI")
+            if self.is_number_word(key, nextword):
+                if not starts:
+                    taglist.append("DB")
+                    starts = True
                 else:
-                    starts = False
-                    taglist.append("O")
+                    taglist.append("DI")
             else:
                 starts = False
                 taglist.append("O")
