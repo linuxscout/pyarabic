@@ -1335,7 +1335,7 @@ def reduce_tashkeel(text):
         u"%s(?=%s)" % (FATHA, ALEF), \
         # delete fatha from yeh and waw if they are in the word begining.
 
-        r"(?<=\s(%s|%s))%s" % (WAW, YEH, FATHA), \
+        r"(?:(?<=^[%s%s])|(?<=\s[%s%s]))%s" % (WAW, YEH, WAW, YEH, FATHA), \
         # delete kasra if preceded by Hamza below alef.
 
         u"(?<=%s)%s" % (ALEF_HAMZA_BELOW, KASRA), \

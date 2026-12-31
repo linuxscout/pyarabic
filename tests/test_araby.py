@@ -133,6 +133,13 @@ class ArabyTestCase(unittest.TestCase):
         word1 = u"يُتَسََلَّمْنَ"
         word2 = u"يُتسلّمن"
         self.assertEqual(ar.reduce_tashkeel(word1), word2, msg=u"%s :"%ar.reduce_tashkeel(word1))
+
+    def test_reduce_tashkeel_first_word(self):
+        """A word is reduced in the same way at the start of the text and after a space"""
+        self.assertEqual(ar.reduce_tashkeel(u"وَلَدٌ"), u"ولدٌ")
+        self.assertEqual(ar.reduce_tashkeel(u"يَكْتُبُ وَلَدٌ يَكْتُبُ"), u"يكتُبُ ولدٌ يكتُبُ")
+        # the fatha of a Yeh inside the word is kept
+        self.assertEqual(ar.reduce_tashkeel(u"بَيَدِ"), u"بيَدِ")
         
         
     def test_tokenize(self):
