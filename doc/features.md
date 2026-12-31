@@ -342,6 +342,14 @@ This structure will enable us to create functions on the fly and pass them:
 >>> tokenize(text, conditions=lambda x: x.startswith(u'ال'))
         ['البدر', 'الوداع']
 ```
+To drop the punctuation tokens, Arabic or Latin, use `is_punctuation()`. A token is punctuation if all its characters are punctuation marks in Unicode, such as ، ؛ ؟ « » … . ! ?; symbols such as $ + = are not:
+```python
+>>> from pyarabic.araby import tokenize, is_punctuation
+>>> text = u"قال: «مرحبا»؟ نعم!! (حقا) ١٢٫٥ ..."
+>>> tokenize(text, conditions=lambda token: not is_punctuation(token))
+        ['قال', 'مرحبا', 'نعم', 'حقا', '١٢٫٥']
+```
+It filters whole tokens, and does not remove the marks inside a token. Some marks are part of numbers: ٪ and % are punctuation in Unicode, and tokenize() gives them apart from the number, so the percent sign of ٥٠٪ is dropped too.
 URLs, ASCII email addresses, @mentions, #hashtags and numeric expressions are kept as one token each. Trailing punctuation is treated as sentence punctuation. Use `preserve_special_tokens=False` to split them at their punctuation:
 ```python
 >>> from pyarabic.araby import tokenize
@@ -418,6 +426,7 @@ URLs, ASCII email addresses, @mentions, #hashtags and numeric expressions are ke
 إذا كان الحرف المعطى حرف علة يرجع صحيح | is_weak(archar)
 إذا كان الحرف المعطى حرفا قمريا يرجع صحيح | is_moon(archar)
 إذا كان الحرف المعطى حرفا شمسيا يرجع صحيح | is_sun(archar)
+إذا كان الحرف أو النص المعطى علامات ترقيم فقط يرجع صحيح | is_punctuation(text)
 
 ##### مثال
 

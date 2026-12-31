@@ -41,6 +41,21 @@ class ProperNounsTestCase(unittest.TestCase):
         self.assertFalse(named.is_proper_noun(u"كتاب"))
 
 
+class DetectNamedTestCase(unittest.TestCase):
+    """Tests for `named.detect_named`."""
+
+    def test_nisba_after_a_name(self):
+        """A word such as الشامي is part of the name before it"""
+        words = [u"قال", u"خالد", u"بن", u"رافع", u"الشامي", u"ذلك"]
+        self.assertEqual(named.detect_named(words), ["O", "NB", "NI", "NI", "NI", "O"])
+
+    def test_nisba_without_a_name(self):
+        """Without a name before it, the word is not tagged, as in detect_named_position()"""
+        for words in ([u"جلس", u"على", u"الكرسي"], [u"الكرسي", u"جديد"]):
+            self.assertEqual(named.detect_named(words), ["O"] * len(words))
+            self.assertEqual(named.detect_named_position(words), [])
+
+
 class ReadLexiconTestCase(unittest.TestCase):
     """Tests for `propernouns._read_lexicon`."""
 
