@@ -725,8 +725,8 @@ def is_arabicword(word):
     elif re.search(u"%s(?![%s%s%s]*$)" % (ALEF_MAKSURA, TASHKEEL_STRING,
                                           SMALL_ALEF, MADDA_ABOVE), word):
         return False
-    elif re.match(u"^(.)*[%s]([^%s%s%s])(.)+$" % \
-                  (TEH_MARBUTA, DAMMA, KASRA, FATHA), word):
+    #  only harakat may follow a Teh Marbuta
+    elif re.search(u"%s(?![%s]*$)" % (TEH_MARBUTA, TASHKEEL_STRING), word):
         return False
     elif re.search(SHADDA + SHADDA, word):
         return False
