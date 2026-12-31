@@ -31,13 +31,11 @@ try:
     import number_const as nbconst
     import named_const as nmconst
     from numberhelper import ArNumberHelper
-    import arabrepr
 
 except ImportError:
     from . import araby
     from . import number_const as nbconst
     from . import named_const as nmconst
-    from . import arabrepr
     from . import numberhelper
 # WAW_JOINER = u' و '
 WAW_JOINER = u' '+araby.WAW
