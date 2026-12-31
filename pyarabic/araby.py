@@ -734,6 +734,37 @@ def is_arabicword(word):
         return True
 
 
+def is_punctuation(text):
+    """Checks if a character or a token is made of punctuation marks only.
+    A mark is told by its Unicode category, with the same rule as spaCy's
+    Token.is_punct: the Arabic marks ، ؛ ؟ ٪ ٫ ٬ and « » are punctuation,
+    but symbols such as $ + = are not, nor are letters, digits, harakat
+    and tatweel. Unlike spaCy, white space is not counted, as the new line
+    tokenize() keeps after a period, but a token needs at least one mark.
+    The token is checked as a whole: the marks inside a word or a number,
+    as in ١٢٫٥, are not removed.
+
+    Example:
+        >>> is_punctuation(u"؟")
+        True
+        >>> is_punctuation(u"»؟")
+        True
+        >>> is_punctuation(u"١٢٫٥")
+        False
+        >>> text = u"قال: «مرحبا»؟"
+        >>> tokenize(text, conditions=lambda token: not is_punctuation(token))
+        ['قال', 'مرحبا']
+
+    @param text: a character or a token
+    @type text: unicode
+    @return: True if text has a punctuation mark and nothing else but white space
+    @rtype: Boolean
+    """
+    return any(not char.isspace() for char in text) and all(
+        char.isspace() or unicodedata.category(char).startswith("P") for char in text
+    )
+
+
 #####################################
 # {Char functions
 #####################################
