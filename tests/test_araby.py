@@ -79,6 +79,18 @@ class ArabyTestCase(unittest.TestCase):
         self.assertNotEqual(ar.vocalized_similarity(word1, word2), -2)
         self.assertTrue(ar.vocalized_similarity(word1, word2))
 
+    def test_vocalized_similarity_shadda_order(self):
+        # The same vowel can occur before or after the shadda.
+        word = u"مُدَر" + ar.SHADDA + ar.KASRA + u"س"
+        reordered = u"مُدَر" + ar.KASRA + ar.SHADDA + u"س"
+        different = u"مُدَر" + ar.FATHA + ar.SHADDA + u"س"
+        self.assertTrue(ar.vocalizedlike(word, reordered))
+        self.assertTrue(ar.vocalizedlike(different, u"مدرس"))
+        for other in (word, ar.strip_shadda(word)):
+            self.assertEqual(ar.vocalized_similarity(other, different), -1)
+            self.assertEqual(ar.vocalized_similarity(different, other), -1)
+            self.assertFalse(ar.vocalizedlike(other, different))
+
     def test_vocalized_similarity_extra_letters(self):
         """Test that extra leading letters are differences"""
         for word1, word2 in ((u"مكتب", u"كتب"), (u"", u"كتب")):
