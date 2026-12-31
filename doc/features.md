@@ -9,6 +9,7 @@
 حذف الحركة الأخيرة|strip_lastharaka(text)
 حذف التطويل| strip_tatweel(text)
 تقليص الحروف المكررة| reduce_repeated_letters(text)
+استبدال الروابط والبريد الإلكتروني والإشارات والوسوم| replace_urls(text)
 تنميط أشكال الهمزة المختلفة | normalize_hamza(text)
 تفريق كلمات النص |tokenize(text)
 تفريق جمل النص |sentence_tokenize(text)
@@ -91,6 +92,20 @@ Strip emoji, including emoji with a skin tone, joined sequences, flags and keyca
 >>> text = u"عائلة 👨‍👩‍👧‍👦 ومهندس 👩🏽‍💻"
 >>> strip_emoji(text)
 عائلة ومهندس
+```
+* استبدال الروابط والبريد الإلكتروني والإشارات والوسوم
+
+Replace URLs, email addresses, @mentions and #hashtags with a placeholder, as `tokenize()` finds them with `preserve_special_tokens=True`. Each function replaces only its own kind: the `#` of a URL is not a hashtag. The default placeholders, `_URL_`, `_EMAIL_`, `_MENTION_` and `_HASHTAG_`, stay one token in `tokenize()`: a space is added next to a placeholder only where `tokenize()` would otherwise join it to the text around the token, as و in و@علي. Where there is no space within 1,000 characters of a token, only those characters are looked at, and a space may be added where it is not needed, or missed. Nothing else in the text changes. Pass `repl` to use another text, or `repl=""` to remove them: the spaces around them are kept.
+
+```python
+>>> from pyarabic.normalize import replace_urls, replace_emails, replace_mentions, replace_hashtags
+>>> text = u"راسلوا @سارة و@علي على sara@example.com أو زوروا https://example.com/#top #مصر"
+>>> replace_urls(text)
+راسلوا @سارة و@علي على sara@example.com أو زوروا _URL_ #مصر
+>>> replace_hashtags(replace_mentions(replace_emails(replace_urls(text))))
+راسلوا _MENTION_ و _MENTION_ على _EMAIL_ أو زوروا _URL_ _HASHTAG_
+>>> replace_urls(text, repl=u"")
+راسلوا @سارة و@علي على sara@example.com أو زوروا  #مصر
 ```
  * اختزال التشكيل 
 Reduce the Tashkeel, by deleting evident cases.
