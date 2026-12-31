@@ -46,6 +46,9 @@ GENDER_FM = 2
 CASE_RF3 = 1
 CASE_NSB = 2
 CASE_JR  = 3
+
+
+
 class ArNumbers(object):
     '''
     Arabic number class
