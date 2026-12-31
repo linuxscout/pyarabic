@@ -509,6 +509,7 @@ class TextNumber():
                 vocalized_list.append(word)
                 previous = word
         if chunk:
+            previous_tag = self.get_previous_tag(previous)
             vocalized = self.vocalize_number(chunk, previous_tag)
             vocalized_list.extend(vocalized)
             chunk = []
