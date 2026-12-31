@@ -126,14 +126,14 @@ class ArNumbers(object):
     def enable_vocalization(self):
         self.vocalized = True
 
-    def disabble_vocalization(self):
+    def disable_vocalization(self):
         self.vocalized = False
 
     def has_counted_noun(self):
         return self.with_counted_noun
     def enable_counted_noun(self):
         self.with_counted_noun = True
-    def disabble_counted_noun(self):
+    def disable_counted_noun(self):
         self.with_counted_noun = False
     def get_feminine(self):
         """

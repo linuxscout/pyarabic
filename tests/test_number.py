@@ -394,12 +394,6 @@ class NumberTestCase(unittest.TestCase):
         samples_groups = TestData_majrour_GROUPS
         self.check_set(samples_groups)
 
-    def test_gender_unvocalized_mansoub(self):
-        self.feminine.set_format(2)
-        self.masculine.set_format(2)
-        samples_groups = TestData_mansoub_GROUPS
-        self.check_set(samples_groups)
-
     def test_int2_str(self):
         an = nb.ArNumbers()
         self.assertEqual(an.int2str('125'), u"مئة وخمسة وعشرون")

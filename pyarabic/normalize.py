@@ -17,6 +17,7 @@ from __future__ import (
     unicode_literals,
     division,
 )
+import bisect
 import re
 try:
     import araby as arabconst
@@ -384,6 +385,238 @@ def strip_emoji(text):
     if not text:
         return text
     return EMOJI_PATTERN.sub('', text)
+
+# The patterns of the special tokens that can be replaced, in the order of
+# SPECIAL_TOKEN_PATTERN, which tokenize() splits on: the kind of a token it
+# finds is the first of them that matches where the token starts. A new
+# kind of special token should be added here too.
+_SPECIAL_TOKEN_KINDS = [
+    ("url", re.compile(arabconst.URL_PATTERN)),
+    ("email", re.compile(arabconst.EMAIL_PATTERN)),
+    ("mention", re.compile(arabconst.MENTION_PATTERN)),
+    ("hashtag", re.compile(arabconst.HASHTAG_PATTERN)),
+]
+
+# Where there is no safe boundary near a token, as in a long text without
+# spaces, only these many characters on each side of it are checked, so
+# that the time does not grow with the square of the length. There, next
+# to a word or token longer than this, with no space, a space may be added
+# where it is not needed, or missed.
+_MAX_CONTEXT = 1000
+
+def _special_token_kind(match):
+    """Return the kind of a token found by SPECIAL_TOKEN_PATTERN: url,
+    email, mention or hashtag, or None for a numeric expression."""
+    for kind, pattern in _SPECIAL_TOKEN_KINDS:
+        if pattern.match(match.string, match.start()):
+            return kind
+    return None
+
+def _safe_boundaries(text):
+    """Return, in order, the points of text where a run of separators of
+    TOKEN_PATTERN that starts or ends with a space meets a word character.
+    Cut there, a text gives the same tokens in tokenize() as its two parts
+    one after the other: no special token holds a space, the checks of the
+    special token patterns around a token stop at a space, and the run ends
+    at the word character. The runs are the ones tokenize() finds, so the
+    word characters are the same."""
+    boundaries = []
+    for run in arabconst.TOKEN_PATTERN.finditer(text):
+        start, end = run.span()
+        if start > 0 and text[start].isspace():
+            boundaries.append(start)
+        if end < len(text) and text[end - 1].isspace():
+            boundaries.append(end)
+    return boundaries
+
+def _tokenize(text):
+    """Tokenize as tokenize() does by default, with the special tokens kept
+    whole: the text and the replaced text both hold special tokens."""
+    return arabconst.tokenize(text, preserve_special_tokens=True)
+
+def _join_replacement(left, token, right, repl, repl_tokens):
+    """Return repl, with a space added before or after it where tokenize()
+    needs one to give the tokens of left + token + right, with the tokens
+    of repl in place of the token."""
+    if (not left or left[-1].isspace()) and (not right or right[0].isspace()):
+        return repl
+    if repl:
+        spaces = [("", ""), (" ", ""), ("", " "), (" ", " ")]
+    else:
+        spaces = [("", ""), (" ", "")]
+    # the tokens up to the token, as in the whole text: this is its place,
+    # even if the same token comes again
+    before = _tokenize(left + token)
+    if before and before[-1] == token:
+        after = _tokenize(left + token + right)[len(before):]
+        expected = before[:-1] + repl_tokens + after
+        for space_before, space_after in spaces:
+            new = space_before + repl + space_after
+            if _tokenize(left + new + right) == expected:
+                return new
+    # no choice keeps all the tokens: keep repl apart from the text on each
+    # side, as a space always does for a repl that starts and ends with a
+    # word character
+    for space_before, space_after in spaces:
+        new = space_before + repl + space_after
+        if (_tokenize(left + new + right)
+                == _tokenize(left + space_before) + repl_tokens + _tokenize(space_after + right)):
+            return new
+    # no space keeps repl apart either: tokenize() joins runs of punctuation
+    # across spaces ([x] after a period, or repl="" between two periods), so
+    # none is added
+    return repl
+
+def _replace_special_tokens(text, kind, repl):
+    """Replace the special tokens of one kind (url, email, mention or
+    hashtag) with repl, and keep the others.
+    The text keeps its tokens in tokenize(), with the tokens of repl in
+    place of each token: a space is added before or after repl only where
+    it is needed for that (و@سارة gives و _MENTION_, @#وسم gives
+    @ _HASHTAG_). Where no choice keeps them all (١٢٫٥https://x.com), the
+    first one that keeps repl apart from the text on each side is used,
+    or else repl as it is.
+    The tokens are replaced from left to right, each one checked with the
+    text already replaced before it, so that two tokens side by side do
+    not both add a space between them (#وسم#مصر gives
+    _HASHTAG_ _HASHTAG_). Each check looks at the text between the
+    nearest safe boundaries around the token, with the same result as with
+    the whole text, except where there is none within _MAX_CONTEXT
+    characters."""
+    if not text:
+        return text
+    repl_tokens = _tokenize(repl)
+    boundaries = _safe_boundaries(text)
+    pieces = []
+    # the new text since the last boundary, as the text before the next token
+    left = ""
+    end = 0
+    for match in arabconst.SPECIAL_TOKEN_PATTERN.finditer(text):
+        start = match.start()
+        # the last boundary between the token before and this one
+        i = bisect.bisect_left(boundaries, start) - 1
+        if i >= 0 and boundaries[i] > end:
+            left = text[max(boundaries[i], start - _MAX_CONTEXT):start]
+        else:
+            left = (left + text[end:start])[-_MAX_CONTEXT:]
+        pieces.append(text[end:start])
+        token = match.group(0)
+        end = match.end()
+        if _special_token_kind(match) == kind:
+            # the first boundary after the token
+            i = bisect.bisect_right(boundaries, end)
+            limit = boundaries[i] if i < len(boundaries) else len(text)
+            right = text[end:min(limit, end + _MAX_CONTEXT)]
+            token = _join_replacement(left, token, right, repl, repl_tokens)
+        pieces.append(token)
+        left = (left + token)[-_MAX_CONTEXT:]
+    pieces.append(text[end:])
+    return "".join(pieces)
+
+def replace_urls(text, repl="_URL_"):
+    """Replace URLs with a placeholder, _URL_ by default.
+    A URL starts with http://, https:// or www.; punctuation
+    after it, such as a final period, is kept.
+    The placeholder stays one token in tokenize(): a space is added next
+    to it only where tokenize() would otherwise join it to the text
+    around the URL, as زرت in زرتhttps://x.com.
+    Where there is no space within 1,000 characters of the URL, only
+    those characters are looked at, and a space may be added where it is
+    not needed, or missed.
+    Nothing else in the text changes. Pass repl="" to remove them: the
+    spaces around them are kept.
+
+    Example:
+        >>> replace_urls(u"زوروا https://ar.wikipedia.org/wiki/مصر اليوم")
+        زوروا _URL_ اليوم
+
+    @param text: arabic text.
+    @type text: unicode.
+    @param repl: the text that replaces each one.
+    @type repl: unicode.
+    @return: return the text with the replacements.
+    @rtype: unicode.
+    """
+    return _replace_special_tokens(text, "url", repl)
+
+def replace_emails(text, repl="_EMAIL_"):
+    """Replace email addresses with a placeholder, _EMAIL_ by default.
+    Only ASCII addresses are found; an address inside a URL is
+    part of the URL and is kept.
+    The placeholder stays one token in tokenize(): a space is added next
+    to it only where tokenize() would otherwise join it to the text
+    around the address, as راسلوا in راسلواsara@example.com.
+    Where there is no space within 1,000 characters of the address, only
+    those characters are looked at, and a space may be added where it is
+    not needed, or missed.
+    Nothing else in the text changes. Pass repl="" to remove them: the
+    spaces around them are kept.
+
+    Example:
+        >>> replace_emails(u"راسلني على ali@example.com اليوم")
+        راسلني على _EMAIL_ اليوم
+
+    @param text: arabic text.
+    @type text: unicode.
+    @param repl: the text that replaces each one.
+    @type repl: unicode.
+    @return: return the text with the replacements.
+    @rtype: unicode.
+    """
+    return _replace_special_tokens(text, "email", repl)
+
+def replace_mentions(text, repl="_MENTION_"):
+    """Replace @mentions with a placeholder, _MENTION_ by default.
+    The @ of an email address or of a URL is not a mention.
+    The placeholder stays one token in tokenize(): a space is added next
+    to it only where tokenize() would otherwise join it to the text
+    around the mention, as و in و@سارة.
+    Where there is no space within 1,000 characters of the mention, only
+    those characters are looked at, and a space may be added where it is
+    not needed, or missed.
+    Nothing else in the text changes. Pass repl="" to remove them: the
+    spaces around them are kept.
+
+    Example:
+        >>> replace_mentions(u"شكرا @سارة على المقال")
+        شكرا _MENTION_ على المقال
+        >>> replace_mentions(u"شكرا @سارة و@علي")
+        شكرا _MENTION_ و _MENTION_
+
+    @param text: arabic text.
+    @type text: unicode.
+    @param repl: the text that replaces each one.
+    @type repl: unicode.
+    @return: return the text with the replacements.
+    @rtype: unicode.
+    """
+    return _replace_special_tokens(text, "mention", repl)
+
+def replace_hashtags(text, repl="_HASHTAG_"):
+    """Replace #hashtags with a placeholder, _HASHTAG_ by default.
+    A hashtag has at least one letter, so #1 is kept. The # of a
+    URL is not a hashtag.
+    The placeholder stays one token in tokenize(): a space is added next
+    to it only where tokenize() would otherwise join it to the text
+    around the hashtag, as و in و#وسم.
+    Where there is no space within 1,000 characters of the hashtag, only
+    those characters are looked at, and a space may be added where it is
+    not needed, or missed.
+    Nothing else in the text changes. Pass repl="" to remove them: the
+    spaces around them are kept.
+
+    Example:
+        >>> replace_hashtags(u"أخبار #مصر اليوم")
+        أخبار _HASHTAG_ اليوم
+
+    @param text: arabic text.
+    @type text: unicode.
+    @param repl: the text that replaces each one.
+    @type repl: unicode.
+    @return: return the text with the replacements.
+    @rtype: unicode.
+    """
+    return _replace_special_tokens(text, "hashtag", repl)
 
 ######################################################################
 #{ Normalize One Function

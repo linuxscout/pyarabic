@@ -2,7 +2,8 @@
 import unittest
 import random
 
-from pyarabic import araby
+from pyarabic import araby, number_const
+from pyarabic.arnumbers import ArNumbers, GENDER_FM
 from pyarabic.number import (
     number2text,
     text2number,
@@ -11,6 +12,7 @@ from pyarabic.number import (
     extract_number_context,
     detect_numbers,
     vocalize_number,
+    pre_tashkeel_number,
 )
 
 TEST_CASES = [
@@ -170,6 +172,27 @@ class TestNumberFunctions(unittest.TestCase):
 
                 self.assertEqual(actual, expected)
 
+    def test_detect_written_numbers(self):
+        """The words which number2text() writes are found as one phrase"""
+        numbers = [1, 2, 8, 21, 31, 101, 121, 200, 1021, 200000, 1200001, 11000000, 20000000, 3201882, 200000000000]
+        for number in numbers:
+            for converter in (ArNumbers(), ArNumbers(gender=GENDER_FM)):
+                for case in (1, 2):
+                    converter.set_format(case)
+                    phrase = converter.int2str(str(number))
+                    with self.subTest(phrase=phrase):
+                        words = araby.tokenize("قال " + phrase + " فقط")
+                        size = len(words) - 2
+                        self.assertEqual(detect_number_phrases_position(words), [(1, size)])
+                        self.assertEqual(detect_numbers(words), ["O", "DB"] + ["DI"] * (size - 1) + ["O"])
+
+    def test_detect_one_without_a_number(self):
+        """أحد and إحدى alone are not numbers"""
+        for text in ("لم يأت أحد", "جاء أحد وقال ذلك", "إحدى المدن"):
+            words = araby.tokenize(text)
+            self.assertEqual(detect_number_phrases_position(words), [])
+            self.assertEqual(detect_numbers(words), ["O"] * len(words))
+
     def test_vocalize_number(self):
         for case in self.test_cases:
             if "tashkeel" not in case:
@@ -184,6 +207,15 @@ class TestNumberFunctions(unittest.TestCase):
 
                 self.assertEqual(actual, expected)
 
+    def test_pre_tashkeel_number_last_phrase(self):
+        """The case is given by the word before the phrase, also at the end of the text"""
+        words = ["إلى", "مئة", "وثلاثة"]
+        self.assertEqual(pre_tashkeel_number(words + ["رجال"]), ["إلى", "مِئَةٍ", "وَثَلاثَةِ", "رجال"])
+        self.assertEqual(pre_tashkeel_number(words), ["إلى", "مِئَةٍ", "وَثَلاثَةِ"])
+        # it is not the case of an earlier phrase
+        text = "إلى مئة وثلاثة رجال كان مئة وثلاثة"
+        self.assertEqual(pre_tashkeel_number(text.split())[-2:], ["مِئَةٌ", "وَثَلاثَةُ"])
+
     def test_text2number(self):
         for case in self.test_cases:
             if "number" not in case:
@@ -192,6 +224,27 @@ class TestNumberFunctions(unittest.TestCase):
                 with self.subTest(text=phrase):
                     actual = text2number(phrase)
                     self.assertEqual(actual, expected)
+
+    def test_vocalize_number_single_word_prefix(self):
+        """The prefix of a single word is kept, and vocalized as in a longer phrase"""
+        self.assertEqual(vocalize_number(["وسبعة"]), ["وَسَبْعَة"])
+        self.assertEqual(vocalize_number(["بخمسة"]), ["بِخَمْسَة"])
+        self.assertEqual(vocalize_number(["سبعة"]), ["سَبْعَة"])
+        self.assertEqual(pre_tashkeel_number(["خمسة", "رجال", "وسبعة", "أطفال"]),
+                         ["خَمْسَة", "رجال", "وَسَبْعَة", "أطفال"])
+
+    def test_vocalize_number_without_vocalized_form(self):
+        """A spelling that has no vocalized form is kept as it is"""
+        self.assertEqual(pre_tashkeel_number(["معي", "الف", "دينار"]), ["معي", "الف", "دينار"])
+        for word in number_const.NUMBER_WORDS:
+            self.assertEqual([araby.strip_tashkeel(w) for w in vocalize_number([word])], [word])
+
+    def test_vocalize_number_keeps_the_words(self):
+        """Only harakat are added, in each case"""
+        for tag in ("", "مرفوع", "منصوب", "مجرور"):
+            for words in (["ثلاثة", "آلاف", "وخمسة"], ["واحدة", "وثلاثون"], ["أربع", "وخمسين"]):
+                actual = [araby.strip_tashkeel(word) for word in vocalize_number(words, tag)]
+                self.assertEqual(actual, words, tag)
 
     def test_extract_number_context(self):
         for case in self.test_cases:

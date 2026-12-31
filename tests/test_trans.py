@@ -60,6 +60,15 @@ class ArabyTestCase(unittest.TestCase):
         self.assertEqual(trans.normalize_digits(nd_text, source='persian', out='east'), '٠١٢٣٤٥٦٧٨٩ ٠١٢٣٤٥٦٧٨٩ 123456789 نص') 
         self.assertEqual(trans.normalize_digits(nd_text, source='persian', out='west'), '0123456789 ٠١٢٣٤٥٦٧٨٩ 123456789 نص') 
         self.assertEqual(trans.normalize_digits(nd_text, source='persian', out='persian'), '۰۱۲۳۴۵۶۷۸۹ ٠١٢٣٤٥٦٧٨٩ 123456789 نص') 
+    def test_alef_wasla(self):
+        """Alef Wasla has a Buckwalter letter, and is silent in SAMPA"""
+        text = u"ٱلْكِتَٰبُ"
+        self.assertEqual(trans.utf82tim(text), u"{lokita`bu")
+        self.assertEqual(trans.convert(text, "utf8", "sampa"), u"lkitaa:bu")
+        self.assertEqual(trans.utf82latin(u"ٱلكتاب"), trans.utf82latin(u"الكتاب"))
+        # a plain Alef is still written A
+        self.assertEqual(trans.utf82tim(u"الكتاب"), u"AlktAb")
+
     def test_segment_language(self,):
         """ test segment language"""
         text =u"""السلام عليكم how are you, لم اسمع أخبارك منذ مدة, where are you going"""

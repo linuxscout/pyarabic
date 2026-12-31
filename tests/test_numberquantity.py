@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding=utf-8 -*-
 import unittest
+import pyarabic.araby as araby
 import pyarabic.number as nb
 import pyarabic.numberquantity as nq
 import pyarabic.number_const as nbconst
@@ -71,7 +72,7 @@ class NumberQuantityTestCase(unittest.TestCase):
             for unity, number, words, message, expected in test_data:
                 with self.subTest(unity=unity,
                                   number=number):
-                    self.compare(number, unity, words, group, expected)
+                    self.compare(unity, number, words, group, expected)
     @unittest.skip("skipping this test")
     def test_gender_unvocalized_marfou3(self):
         self.converter.set_marfou3()
@@ -112,20 +113,20 @@ class NumberQuantityTestCase(unittest.TestCase):
         ("دينار", '101', u"مئة دينار ودينار"),
         ("دينار", '1001', u"ألف دينار ودينار"),
         ("دينار", '1002', u"ألف دينار وديناران"),
-        # ("دينار", '3001', u"ثلاثة آلاف دينار ودينار"),
-        # ("دينار", '3002', u"ثلاثة آلاف دينار وديناران"),
-        #
-        # ("سنة", '101', u"مئة سنة وسنة"),
-        # ("سنة", '1001', u"ألف سنة وسنة"),
-        # ("سنة", '1002', u"ألف سنة وسنتان"),
-        # ("سنة", '3001', u"ثلاثة آلاف سنة وسنة"),
-        # ("سنة", '3002', u"ثلاثة آلاف سنة وسنتان"),
-        #
-        # ("وحدة", '101', 'مئة وحدة-مفرد-مجرور ووحدة-مفرد-مرفوع',),
-        # ("وحدة", '1001', 'ألف وحدة-مفرد-مجرور ووحدة-مفرد-مرفوع',),
-        # ("وحدة", '1002', 'ألف وحدة-مفرد-مجرور ووحدة-مثنى-مجرور',),
-        # ("وحدة", '3001', 'ثلاثة آلاف وحدة-مفرد-مجرور ووحدة-مفرد-مرفوع',),
-        # ("وحدة", '3002', 'ثلاثة آلاف وحدة-مفرد-مجرور ووحدة-مثنى-مرفوع',),
+        ("دينار", '3001', u"ثلاثة آلاف دينار ودينار"),
+        ("دينار", '3002', u"ثلاثة آلاف دينار وديناران"),
+
+        ("سنة", '101', u"مئة سنة وسنة"),
+        ("سنة", '1001', u"ألف سنة وسنة"),
+        ("سنة", '1002', u"ألف سنة وسنتان"),
+        ("سنة", '3001', u"ثلاثة آلاف سنة وسنة"),
+        ("سنة", '3002', u"ثلاثة آلاف سنة وسنتان"),
+
+        ("وحدة", '101', 'مئة وحدة-مفرد-مجرور ووحدة-مفرد-مرفوع',),
+        ("وحدة", '1001', 'ألف وحدة-مفرد-مجرور ووحدة-مفرد-مرفوع',),
+        ("وحدة", '1002', 'ألف وحدة-مفرد-مجرور ووحدة-مثنى-مرفوع',),
+        ("وحدة", '3001', 'ثلاثة آلاف وحدة-مفرد-مجرور ووحدة-مفرد-مرفوع',),
+        ("وحدة", '3002', 'ثلاثة آلاف وحدة-مفرد-مجرور ووحدة-مثنى-مرفوع',),
 
         ]
         for unity, number, words in cases:
@@ -231,6 +232,32 @@ class NumberQuantityTestCase(unittest.TestCase):
             self.converter.validate_unit(unit)
         )
 
+    def test_number2quantity_vocalized_placeholders(self):
+        """With vocalization, 101 and 1001 keep the unit and no placeholder"""
+        for number in ("101", "102", "1001", "1002", "2001", "3001", "3002"):
+            with self.subTest(number=number):
+                words = nq.NumberQuantity().number2quantity(number, "دينار")
+                vocalized = nq.NumberQuantity().number2quantity(number, "دينار", vocalized=True)
+                self.assertNotIn("<", vocalized)
+                self.assertEqual(araby.strip_tashkeel(vocalized), words)
+
+    def test_number2quantity_vocalized_one_call(self):
+        """vocalized=True vocalizes one call, not the next ones"""
+        converter = nq.NumberQuantity()
+        converter.number2quantity("3", "دينار", vocalized=True)
+        self.assertEqual(converter.number2quantity("3", "دينار"), "ثلاثة دنانير")
+        # enable_vocalization() still vocalizes every call
+        converter.enable_vocalization()
+        converter.number2quantity("3", "دينار", vocalized=True)
+        self.assertTrue(converter.number2quantity("3", "دينار").startswith("ثَلَاثَةُ"))
+
+    def test_number2quantity_vocalized_after_error(self):
+        """vocalized=True is turned off even when the call fails"""
+        converter = nq.NumberQuantity()
+        with self.assertRaises(ValueError):
+            converter.number2quantity("abc", "دينار", vocalized=True)
+        self.assertEqual(converter.number2quantity("3", "دينار"), "ثلاثة دنانير")
+
     # -------------------------
     # Unit template
     # -------------------------
@@ -281,6 +308,21 @@ class NumberQuantityTestCase(unittest.TestCase):
             self.converter.custom_unity_table["دينار"],
             self.dinar
         )
+
+    def test_custom_unit_gender(self):
+        """A feminine custom unit takes a feminine number"""
+        converter = nq.NumberQuantity()
+        hour = converter.make_unit_template("ساعة", "مؤنث", "سَاعَة", "سَاعَات")
+        converter.add_custom_unit("ساعة", hour)
+        converter.select_table = "custom"
+        self.assertEqual(converter.number2quantity("3", "ساعة"), "ثلاث ساعات")
+        self.assertEqual(converter.number2quantity("10", "ساعة"), "عشر ساعات")
+        self.assertEqual(converter.number2quantity("3", "سَاعَة"), "ثلاث ساعات")
+
+    def test_unit_gender_vocalized_name(self):
+        """A unit written with harakat has the gender of the unit"""
+        converter = nq.NumberQuantity()
+        self.assertEqual(converter.number2quantity("3", "لِيرَة"), "ثلاث ليرات")
 
     def test_add_invalid_custom_unit(self):
         self.converter.add_custom_unit("invalid", {})
@@ -344,6 +386,4 @@ class NumberQuantityTestCase(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
-if __name__ == '__main__':
     unittest.main()

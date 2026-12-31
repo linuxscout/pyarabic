@@ -182,5 +182,11 @@ class TestNumberVocalizeFunctions(unittest.TestCase):
                 nstr_unvoc = araby.strip_tashkeel(nstr_voc)
                 actual = "".join(vocalize_number(nstr_unvoc))
                 self.assertNotEqual(actual, expected, f"'{n}' {gender}")
+
+    def test_disable_vocalization(self):
+        """disable_vocalization() turns enable_vocalization() off"""
+        self.converter_male.disable_vocalization()
+        self.assertEqual(self.converter_male.int2str('3'), u"ثلاثة")
+
 if __name__ == "__main__":
     unittest.main()

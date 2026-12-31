@@ -40,6 +40,14 @@ class ArabyTestCase(unittest.TestCase):
         word2=u"ردَّ"
         self.assertTrue(ar.shaddalike(word1, word2))
                 
+    def test_shaddalike_first_letter(self):
+        """The first letters are compared, and no letter is left over"""
+        self.assertFalse(ar.shaddalike(u"مدّ", u"شدَّ"))
+        self.assertFalse(ar.shaddalike(u"دّ", u"شدَّ"))
+        self.assertFalse(ar.shaddalike(u"شدّ", u"دَّ"))
+        self.assertTrue(ar.shaddalike(u"مدرّس", u"مُدَرِّس"))
+        self.assertTrue(ar.shaddalike(u"معلّم", u"مُّعَلِّم"))
+
     def test_joint(self):
         """Test Join function ?"""
         letters = u"العربية"
@@ -133,6 +141,13 @@ class ArabyTestCase(unittest.TestCase):
         word1 = u"يُتَسََلَّمْنَ"
         word2 = u"يُتسلّمن"
         self.assertEqual(ar.reduce_tashkeel(word1), word2, msg=u"%s :"%ar.reduce_tashkeel(word1))
+
+    def test_reduce_tashkeel_first_word(self):
+        """A word is reduced in the same way at the start of the text and after a space"""
+        self.assertEqual(ar.reduce_tashkeel(u"وَلَدٌ"), u"ولدٌ")
+        self.assertEqual(ar.reduce_tashkeel(u"يَكْتُبُ وَلَدٌ يَكْتُبُ"), u"يكتُبُ ولدٌ يكتُبُ")
+        # the fatha of a Yeh inside the word is kept
+        self.assertEqual(ar.reduce_tashkeel(u"بَيَدِ"), u"بيَدِ")
         
         
     def test_tokenize(self):
@@ -189,11 +204,29 @@ class ArabyTestCase(unittest.TestCase):
         sentences2 = [u"انتظر...", u"ثم عاد.", u"وصل"]
         self.assertEqual(ar.sentence_tokenize(text2), sentences2)
 
+    def test_sentence_tokenize_marks(self):
+        """The Arabic semicolon and the exclamation mark end a sentence as the other marks do"""
+        self.assertEqual(ar.sentence_tokenize(u"اجتهد؛ تنجح! أليس كذلك؟ بلى."),
+                         [u"اجتهد؛", u"تنجح!", u"أليس كذلك؟", u"بلى."])
+
+    def test_sentence_tokenize_trailing_space(self):
+        """White space at the end of the text does not add an empty sentence"""
+        for end in (u" ", u"\n", u" \n"):
+            self.assertEqual(ar.sentence_tokenize(u"العربية لغة جميلة. والبلاد بعيدة." + end),
+                             [u"العربية لغة جميلة.", u"والبلاد بعيدة."])
+
     def test_is_arabicword_unicode_variants(self):
         """Words with alef wasla, superscript alef, or NFD-decomposed hamza/madda are still Arabic words"""
         import unicodedata
         for word in (u"ٱللَّهِ", u"الرَّحْمَٰنِ", unicodedata.normalize("NFD", u"أحمد"),
                      unicodedata.normalize("NFD", u"آمن"), unicodedata.normalize("NFD", u"إسلام")):
+            self.assertTrue(ar.is_arabicword(word), word)
+            self.assertTrue(ar.is_arabicstring(word), word)
+
+    def test_is_arabicword_lam_alef_ligatures(self):
+        """The four Lam Alef ligatures are accepted"""
+        for ligature in ar.LIGUATURES:
+            word = u"ا" + ligature + u"سلام"
             self.assertTrue(ar.is_arabicword(word), word)
             self.assertTrue(ar.is_arabicstring(word), word)
 
@@ -205,9 +238,48 @@ class ArabyTestCase(unittest.TestCase):
         word = u"\u0639\u0644" + ar.ALEF_MAKSURA + ar.FATHATAN + ar.ALEF
         self.assertFalse(ar.is_arabicword(word), word)
 
+    def test_is_arabicword_letter_after_teh_marbuta(self):
+        """Teh Marbuta must be at the end of the word, harakat may follow it"""
+        for word in (u"مدرسةب", u"مدرسةَب", u"مدرسةبن", u"مدرسةَبن"):
+            self.assertFalse(ar.is_arabicword(word), word)
+        for word in (u"مدرسة", u"مَدْرَسَةٌ", u"مَدْرَسَةِ", u"مدرسةً"):
+            self.assertTrue(ar.is_arabicword(word), word)
+
     def test_is_arabicword_still_rejects_other_scripts(self):
         for word in (u"abc", u"كتابb", u"١٢٣x"):
             self.assertFalse(ar.is_arabicword(word), word)
+
+    def test_is_punctuation(self):
+        """Arabic and Latin punctuation marks, alone or in a run, as tokenize() gives them"""
+        for text in (u"؟", u"،", u"؛", u"«", u"»", u"٪", u"۔", u"٫", u"٬", u"؍", u"؞", u"٭",
+                     u"﴾", u"﴿", u"…", u".", u",", u"!", u"?", u":", u"%", u"(", u")",
+                     u'"', u"'", u"-", u"—", u"_", u"@", u"#", u"“", u"”", u"¿",
+                     u"؟!", u"...", u":«", u"»؟", u"!!(", u".\n", u"، ", u"؟\n!", u" \n؟\t"):
+            self.assertTrue(ar.is_punctuation(text), text)
+
+    def test_is_punctuation_unicode_categories(self):
+        """A mark of each Unicode punctuation category, and the ASCII marks against the ASCII symbols"""
+        for char, category in ((u"_", "Pc"), (u"-", "Pd"), (u"(", "Ps"), (u")", "Pe"),
+                               (u"«", "Pi"), (u"»", "Pf"), (u"؟", "Po")):
+            self.assertEqual(unicodedata.category(char), category, char)
+            self.assertTrue(ar.is_punctuation(char), char)
+        for char in u"!\"#%&'()*,-./:;?@[\\]_{}":
+            self.assertTrue(ar.is_punctuation(char), char)
+        for char in u"$+<=>^`|~":
+            self.assertFalse(ar.is_punctuation(char), char)
+
+    def test_is_punctuation_other_characters(self):
+        """Letters, digits, harakat, tatweel, white space and symbols are not punctuation marks"""
+        for text in (u"", u" ", u"\n", u"\t", u"كلمة", u"a", u"٥", u"5", ar.TATWEEL, ar.FATHA, ar.SHADDA,
+                     u"٥٠٪", u"؟a", u"“hello”", u"@#$+=", u"@سارة", u"#وسم", u"١٢٫٥",
+                     u"﷼", u"©", u"\U0001F600"):
+            self.assertFalse(ar.is_punctuation(text), text)
+
+    def test_is_punctuation_tokenize(self):
+        """is_punctuation() drops the punctuation tokens of tokenize(), and keeps a number with its marks"""
+        text = u"قال: «مرحبا»؟ نعم!! (حقا) ١٢٫٥ ..."
+        self.assertEqual(ar.tokenize(text, conditions=lambda token: not ar.is_punctuation(token)),
+                         [u"قال", u"مرحبا", u"نعم", u"حقا", u"١٢٫٥"])
 
 if __name__ == '__main__':
     unittest.main()

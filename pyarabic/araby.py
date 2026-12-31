@@ -360,8 +360,7 @@ SPECIAL_TOKEN_PATTERN = re.compile("(%s)" % "|".join([
 # standard letters and marks: U+0600-U+0652, plus the combining madda/hamza marks that NFD produces
 # (U+0653-U+0655), the superscript alef (U+0670) and alef wasla (U+0671)
 STANDARD_RANGE = u"\u0600-\u0652\u0653-\u0655\u0670\u0671"
-ARABIC_STRING = re.compile(r"([^%s%s%s%s\s\d])" \
-                           % (STANDARD_RANGE, LAM_ALEF, LAM_ALEF_HAMZA_ABOVE, LAM_ALEF_MADDA_ABOVE), re.UNICODE)
+ARABIC_STRING = re.compile(r"([^%s%s\s\d])" % (STANDARD_RANGE, u"".join(LIGUATURES)), re.UNICODE)
 
 #ARABIC_STRING = re.compile(r"([^\u0600-\u0652%s%s%s\s\d])" \
 #                           % (LAM_ALEF, LAM_ALEF_HAMZA_ABOVE, LAM_ALEF_MADDA_ABOVE), re.UNICODE)
@@ -714,8 +713,7 @@ def is_arabicword(word):
     """
     if len(word) == 0:
         return False
-    elif re.search(u"([^%s%s%s%s])" \
-                   % (STANDARD_RANGE, LAM_ALEF, LAM_ALEF_HAMZA_ABOVE, LAM_ALEF_MADDA_ABOVE), word):
+    elif re.search(u"([^%s%s])" % (STANDARD_RANGE, u"".join(LIGUATURES)), word):
         return False
     elif len([c for c in word if c not in TASHKEEL and c != TATWEEL]) > MAX_WORD_LENGTH:
         # e.g. a sentence written without spaces
@@ -727,13 +725,44 @@ def is_arabicword(word):
     elif re.search(u"%s(?![%s%s%s]*$)" % (ALEF_MAKSURA, TASHKEEL_STRING,
                                           SMALL_ALEF, MADDA_ABOVE), word):
         return False
-    elif re.match(u"^(.)*[%s]([^%s%s%s])(.)+$" % \
-                  (TEH_MARBUTA, DAMMA, KASRA, FATHA), word):
+    #  only harakat may follow a Teh Marbuta
+    elif re.search(u"%s(?![%s]*$)" % (TEH_MARBUTA, TASHKEEL_STRING), word):
         return False
     elif re.search(SHADDA + SHADDA, word):
         return False
     else:
         return True
+
+
+def is_punctuation(text):
+    """Checks if a character or a token is made of punctuation marks only.
+    A mark is told by its Unicode category, with the same rule as spaCy's
+    Token.is_punct: the Arabic marks ، ؛ ؟ ٪ ٫ ٬ and « » are punctuation,
+    but symbols such as $ + = are not, nor are letters, digits, harakat
+    and tatweel. Unlike spaCy, white space is not counted, as the new line
+    tokenize() keeps after a period, but a token needs at least one mark.
+    The token is checked as a whole: the marks inside a word or a number,
+    as in ١٢٫٥, are not removed.
+
+    Example:
+        >>> is_punctuation(u"؟")
+        True
+        >>> is_punctuation(u"»؟")
+        True
+        >>> is_punctuation(u"١٢٫٥")
+        False
+        >>> text = u"قال: «مرحبا»؟"
+        >>> tokenize(text, conditions=lambda token: not is_punctuation(token))
+        ['قال', 'مرحبا']
+
+    @param text: a character or a token
+    @type text: unicode
+    @return: True if text has a punctuation mark and nothing else but white space
+    @rtype: Boolean
+    """
+    return any(not char.isspace() for char in text) and all(
+        char.isspace() or unicodedata.category(char).startswith("P") for char in text
+    )
 
 
 #####################################
@@ -1299,10 +1328,8 @@ def shaddalike(partial, fully):
         else:
             # if debug: print "+2", Pstack.items, Plast, Vstack.items, Vlast
             break
-    if not (pstack.is_empty() and vstack.is_empty()):
-        return False
-    else:
-        return True
+    # the last letters taken from the stacks must be compared too
+    return plast is None and vlast is None
 
 
 def reduce_tashkeel(text):
@@ -1335,7 +1362,7 @@ def reduce_tashkeel(text):
         u"%s(?=%s)" % (FATHA, ALEF), \
         # delete fatha from yeh and waw if they are in the word begining.
 
-        r"(?<=\s(%s|%s))%s" % (WAW, YEH, FATHA), \
+        r"(?:(?<=^[%s%s])|(?<=\s[%s%s]))%s" % (WAW, YEH, WAW, YEH, FATHA), \
         # delete kasra if preceded by Hamza below alef.
 
         u"(?<=%s)%s" % (ALEF_HAMZA_BELOW, KASRA), \
@@ -1449,8 +1476,11 @@ def sentence_tokenize(text):
     @return: list of sentences.
     @rtype: list.
     """
-    text = re.sub(u"([.,:;،؟?\n]+?)([\n\t\r ])+",r"\1<SPLIT>", text, flags=re.UNICODE)
+    text = re.sub(u"([.,:;،؛؟?!\n]+?)([\n\t\r ])+",r"\1<SPLIT>", text, flags=re.UNICODE)
     sentences = re.split("<SPLIT>", text)
+    # white space after the last mark is not a sentence
+    if len(sentences) > 1 and not sentences[-1]:
+        sentences.pop()
     return sentences 
 
 def tokenize(text="", conditions=[], morphs=[], preserve_special_tokens=True):

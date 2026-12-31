@@ -9,6 +9,7 @@
 حذف الحركة الأخيرة|strip_lastharaka(text)
 حذف التطويل| strip_tatweel(text)
 تقليص الحروف المكررة| reduce_repeated_letters(text)
+استبدال الروابط والبريد الإلكتروني والإشارات والوسوم| replace_urls(text)
 تنميط أشكال الهمزة المختلفة | normalize_hamza(text)
 تفريق كلمات النص |tokenize(text)
 تفريق جمل النص |sentence_tokenize(text)
@@ -91,6 +92,20 @@ Strip emoji, including emoji with a skin tone, joined sequences, flags and keyca
 >>> text = u"عائلة 👨‍👩‍👧‍👦 ومهندس 👩🏽‍💻"
 >>> strip_emoji(text)
 عائلة ومهندس
+```
+* استبدال الروابط والبريد الإلكتروني والإشارات والوسوم
+
+Replace URLs, email addresses, @mentions and #hashtags with a placeholder, as `tokenize()` finds them with `preserve_special_tokens=True`. Each function replaces only its own kind: the `#` of a URL is not a hashtag. The default placeholders, `_URL_`, `_EMAIL_`, `_MENTION_` and `_HASHTAG_`, stay one token in `tokenize()`: a space is added next to a placeholder only where `tokenize()` would otherwise join it to the text around the token, as و in و@علي. Where there is no space within 1,000 characters of a token, only those characters are looked at, and a space may be added where it is not needed, or missed. Nothing else in the text changes. Pass `repl` to use another text, or `repl=""` to remove them: the spaces around them are kept.
+
+```python
+>>> from pyarabic.normalize import replace_urls, replace_emails, replace_mentions, replace_hashtags
+>>> text = u"راسلوا @سارة و@علي على sara@example.com أو زوروا https://example.com/#top #مصر"
+>>> replace_urls(text)
+راسلوا @سارة و@علي على sara@example.com أو زوروا _URL_ #مصر
+>>> replace_hashtags(replace_mentions(replace_emails(replace_urls(text))))
+راسلوا _MENTION_ و _MENTION_ على _EMAIL_ أو زوروا _URL_ _HASHTAG_
+>>> replace_urls(text, repl=u"")
+راسلوا @سارة و@علي على sara@example.com أو زوروا  #مصر
 ```
  * اختزال التشكيل 
 Reduce the Tashkeel, by deleting evident cases.
@@ -327,6 +342,14 @@ This structure will enable us to create functions on the fly and pass them:
 >>> tokenize(text, conditions=lambda x: x.startswith(u'ال'))
         ['البدر', 'الوداع']
 ```
+To drop the punctuation tokens, Arabic or Latin, use `is_punctuation()`. A token is punctuation if all its characters are punctuation marks in Unicode, such as ، ؛ ؟ « » … . ! ?; symbols such as $ + = are not:
+```python
+>>> from pyarabic.araby import tokenize, is_punctuation
+>>> text = u"قال: «مرحبا»؟ نعم!! (حقا) ١٢٫٥ ..."
+>>> tokenize(text, conditions=lambda token: not is_punctuation(token))
+        ['قال', 'مرحبا', 'نعم', 'حقا', '١٢٫٥']
+```
+It filters whole tokens, and does not remove the marks inside a token. Some marks are part of numbers: ٪ and % are punctuation in Unicode, and tokenize() gives them apart from the number, so the percent sign of ٥٠٪ is dropped too.
 URLs, ASCII email addresses, @mentions, #hashtags and numeric expressions are kept as one token each. Trailing punctuation is treated as sentence punctuation. Use `preserve_special_tokens=False` to split them at their punctuation:
 ```python
 >>> from pyarabic.araby import tokenize
@@ -403,6 +426,7 @@ URLs, ASCII email addresses, @mentions, #hashtags and numeric expressions are ke
 إذا كان الحرف المعطى حرف علة يرجع صحيح | is_weak(archar)
 إذا كان الحرف المعطى حرفا قمريا يرجع صحيح | is_moon(archar)
 إذا كان الحرف المعطى حرفا شمسيا يرجع صحيح | is_sun(archar)
+إذا كان الحرف أو النص المعطى علامات ترقيم فقط يرجع صحيح | is_punctuation(text)
 
 ##### مثال
 
@@ -449,6 +473,41 @@ Convert number to words
 مئة و خمسة وعشرون
 
 ```
+* تحويل عدد إلى كلمات مع تحديد الجنس والحالة الإعرابية
+
+Convert a number to words for a feminine counted noun with
+`gender=GENDER_FM`, and in the accusative or genitive case with
+`inflection=CASE_NSB` or `inflection=CASE_JR`. The default is masculine
+and nominative (`GENDER_ML`, `CASE_RF3`). The case can also be given by
+its Arabic name: "مرفوع", "منصوب" or "مجرور".
+
+```python
+>>> from pyarabic.number import number2text, GENDER_FM, CASE_NSB
+>>> number2text(523, gender=GENDER_FM)
+خمسمئة وثلاث وعشرون
+>>> number2text(22, inflection=CASE_NSB)
+اثنين وعشرين
+>>> number2text(12, gender=GENDER_FM, inflection="مجرور")
+اثنتي عشرة
+```
+
+* تشكيل الأعداد المكتوبة بالحروف
+
+Write a number in words with harakat, using the `ArNumbers` class. The
+class takes the same gender and case options as `number2text()`.
+
+```python
+>>> from pyarabic.number import ArNumbers, GENDER_FM, CASE_NSB
+>>> converter = ArNumbers()
+>>> converter.enable_vocalization()
+>>> converter.int2str("523")
+خَمْسُمِئَةٍ وَثَلَاثَةٌ وَعِشْرُونَ
+>>> converter = ArNumbers(gender=GENDER_FM, case=CASE_NSB)
+>>> converter.enable_vocalization()
+>>> converter.int2str("13")
+ثَلَاثَ عَشْرَةَ
+```
+
 * تحويل عدد إلى كلمات ترتيبية
 Convert number to ordinal words
 
@@ -459,6 +518,24 @@ Convert number to ordinal words
 
 ```
 
+* تحويل عدد إلى كلمات ترتيبية مع تحديد الجنس والحالة الإعرابية
+
+`number2ordinal()` gives the feminine ordinal with `feminin=True`, and
+the accusative or genitive case with `case=CASE_NSB` or `case=CASE_JR`.
+The `NumberOrdinal` class does the same conversion.
+
+```python
+>>> from pyarabic.number import number2ordinal, NumberOrdinal, CASE_JR
+>>> number2ordinal(11, feminin=True)
+الحادية عشرة
+>>> number2ordinal(20, case=CASE_JR)
+العشرين
+>>> converter = NumberOrdinal()
+>>> converter.set_feminine()
+>>> converter.number2ordinal(3)
+الثالثة
+```
+
 * تحويل الكلمات إلى أعداد
 Convert arabic text into number, for example convert تسعة وعشرون = >29.
 
@@ -466,6 +543,32 @@ Convert arabic text into number, for example convert تسعة وعشرون = >29
 >>> from pyarabic.number import text2number
 >>> text2number(u"خمسمئة وثلاث وعشرون")
 523
+```
+
+* تصحيح العبارات العددية
+
+`autocorrect_number_phrase()` reads the number in a number phrase and
+writes it again correctly, for the given gender and case. Give it the
+number phrase alone: other words are not kept.
+
+The functions that read numbers in a text are also methods of the
+`TextNumber` class: `text2number()`, `extract_number_phrases()`,
+`extract_number_context()`, `detect_number_phrases_position()`,
+`detect_numbers()` and `pre_tashkeel_number()`.
+`autocorrect_number_phrase()` is its `autocorrect()` method.
+
+```python
+>>> from pyarabic.number import autocorrect_number_phrase, TextNumber
+>>> from pyarabic.number import GENDER_FM, CASE_NSB
+>>> autocorrect_number_phrase("ثلاث الاف وخمسمئة وسبع وعشرين")
+ثلاثة آلاف وخمسمئة وسبعة وعشرون
+>>> autocorrect_number_phrase("اثنا عشر", gender=GENDER_FM, inflection=CASE_NSB)
+اثنتي عشرة
+>>> tn = TextNumber()
+>>> tn.text2number("ثلاثة عشر")
+13
+>>> tn.autocorrect("ثلاثة عشر", gender=GENDER_FM)
+ثلاث عشرة
 ```
 
 * تشكيل جملة كلمات عددية
@@ -556,6 +659,41 @@ Vocalized a number clauses in a text.
 >>> print(u" ".join(vocalized))
 وجدت خَمْسمِئَة وَثَلاثَة وَعِشْرِينَ دينارا فاشتريت ثَلاثَةَ عَشَرَ دفترا
 ```
+* تحويل عدد مع المعدود
+
+`NumberQuantity` writes a number with its unit (the counted noun), and
+makes them agree: the number takes the gender of the unit, and the unit
+takes the form the number calls for (dual, plural, or singular in the
+accusative or genitive). The case is given as for `number2text()`.
+
+The unit must be one of these units:
+
+| النوع | الوحدات |
+|:---|:---|
+| الزمن | يوم، ليلة، أسبوع، شهر، سنة، عام |
+| الطول | شبر، ذراع، بوصة، ميل، فرسخ، كيلومتر |
+| الوزن والحجم | رطل، كيلوغرام، لتر |
+| العملات | دينار، درهم، ريال، جنيه، ليرة، دولار، يورو، قرش، فلس، هللة، سنتيم |
+| أخرى | درجة، صفحة، نقطة |
+
+```python
+>>> from pyarabic.numberquantity import NumberQuantity
+>>> from pyarabic.number import CASE_NSB
+>>> converter = NumberQuantity()
+>>> converter.number2quantity("3", "دينار")
+ثلاثة دنانير
+>>> converter.number2quantity("3", "ليرة")
+ثلاث ليرات
+>>> converter.number2quantity("11", "ليرة")
+إحدى عشرة ليرة
+>>> converter.number2quantity("25", "دينار")
+خمسة وعشرون دينارا
+>>> converter.number2quantity("2000", "دينار", CASE_NSB)
+ألفي دينار
+>>> converter.is_available_unit("دينار")
+True
+```
+
 #### وظائف تنميط الأرقام 
 تستعمل في العربية تنويعتين مشرقية ومغربية، وتنويعات أخرى مثل الفارسية والهندية
 
