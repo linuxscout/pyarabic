@@ -360,8 +360,7 @@ SPECIAL_TOKEN_PATTERN = re.compile("(%s)" % "|".join([
 # standard letters and marks: U+0600-U+0652, plus the combining madda/hamza marks that NFD produces
 # (U+0653-U+0655), the superscript alef (U+0670) and alef wasla (U+0671)
 STANDARD_RANGE = u"\u0600-\u0652\u0653-\u0655\u0670\u0671"
-ARABIC_STRING = re.compile(r"([^%s%s%s%s\s\d])" \
-                           % (STANDARD_RANGE, LAM_ALEF, LAM_ALEF_HAMZA_ABOVE, LAM_ALEF_MADDA_ABOVE), re.UNICODE)
+ARABIC_STRING = re.compile(r"([^%s%s\s\d])" % (STANDARD_RANGE, u"".join(LIGUATURES)), re.UNICODE)
 
 #ARABIC_STRING = re.compile(r"([^\u0600-\u0652%s%s%s\s\d])" \
 #                           % (LAM_ALEF, LAM_ALEF_HAMZA_ABOVE, LAM_ALEF_MADDA_ABOVE), re.UNICODE)
@@ -714,8 +713,7 @@ def is_arabicword(word):
     """
     if len(word) == 0:
         return False
-    elif re.search(u"([^%s%s%s%s])" \
-                   % (STANDARD_RANGE, LAM_ALEF, LAM_ALEF_HAMZA_ABOVE, LAM_ALEF_MADDA_ABOVE), word):
+    elif re.search(u"([^%s%s])" % (STANDARD_RANGE, u"".join(LIGUATURES)), word):
         return False
     elif len([c for c in word if c not in TASHKEEL and c != TATWEEL]) > MAX_WORD_LENGTH:
         # e.g. a sentence written without spaces

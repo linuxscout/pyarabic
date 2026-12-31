@@ -197,6 +197,13 @@ class ArabyTestCase(unittest.TestCase):
             self.assertTrue(ar.is_arabicword(word), word)
             self.assertTrue(ar.is_arabicstring(word), word)
 
+    def test_is_arabicword_lam_alef_ligatures(self):
+        """The four Lam Alef ligatures are accepted"""
+        for ligature in ar.LIGUATURES:
+            word = u"ا" + ligature + u"سلام"
+            self.assertTrue(ar.is_arabicword(word), word)
+            self.assertTrue(ar.is_arabicstring(word), word)
+
     def test_is_arabicword_marks_after_alef_maksura(self):
         for marks in (ar.FATHATAN, ar.SMALL_ALEF, ar.SMALL_ALEF + ar.MADDA_ABOVE):
             word = u"\u0639\u0644" + ar.ALEF_MAKSURA + marks  # ain, lam
