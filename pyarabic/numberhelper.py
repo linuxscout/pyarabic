@@ -384,3 +384,10 @@ class ArNumbersHelper:
             nbconst.NumberTag.PLURAL: "جمع",
         }
         return mapping.get(num_code, num_code)
+    def map_number_tag_to_int(self, str_code):
+        mapping = {
+            "مفرد": nbconst.NumberTag.SINGULAR,
+            "مثنى": nbconst.NumberTag.DUAL,
+            "جمع": nbconst.NumberTag.PLURAL,
+        }
+        return mapping.get(str_code, str_code)
