@@ -592,6 +592,32 @@ def replace_mentions(text, repl="_MENTION_"):
     """
     return _replace_special_tokens(text, "mention", repl)
 
+def replace_hashtags(text, repl="_HASHTAG_"):
+    """Replace #hashtags with a placeholder, _HASHTAG_ by default.
+    A hashtag has at least one letter, so #1 is kept. The # of a
+    URL is not a hashtag.
+    The placeholder stays one token in tokenize(): a space is added next
+    to it only where tokenize() would otherwise join it to the text
+    around the hashtag, as و in و#وسم.
+    Where there is no space within 1,000 characters of the hashtag, only
+    those characters are looked at, and a space may be added where it is
+    not needed, or missed.
+    Nothing else in the text changes. Pass repl="" to remove them: the
+    spaces around them are kept.
+
+    Example:
+        >>> replace_hashtags(u"أخبار #مصر اليوم")
+        أخبار _HASHTAG_ اليوم
+
+    @param text: arabic text.
+    @type text: unicode.
+    @param repl: the text that replaces each one.
+    @type repl: unicode.
+    @return: return the text with the replacements.
+    @rtype: unicode.
+    """
+    return _replace_special_tokens(text, "hashtag", repl)
+
 ######################################################################
 #{ Normalize One Function
 ######################################################################

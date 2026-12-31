@@ -312,6 +312,79 @@ class NormalizeTestCase(unittest.TestCase):
                      u"https://example.com/@user#tag", u"12@user"]:
             self.assertEqual(normalize.replace_mentions(text), text)
 
+    def test_replace_hashtags(self):
+        """Test replace_hashtags on Arabic and Latin hashtags"""
+        cases = [
+            (u"أخبار #مصر اليوم", u"أخبار _HASHTAG_ اليوم"),
+            (u"#اللغة_العربية #NLP", u"_HASHTAG_ _HASHTAG_"),
+            (u"تابعوا و#وسم", u"تابعوا و _HASHTAG_"),        # attached word
+            (u"@#وسم", u"@ _HASHTAG_"),                      # not @_HASHTAG_
+            (u"#وسم#مصر", u"_HASHTAG_ _HASHTAG_"),           # one space, not two
+        ]
+        for text, expected in cases:
+            self.assertEqual(normalize.replace_hashtags(text), expected)
+
+    def test_replace_hashtags_keeps_other_tokens(self):
+        """Test replace_hashtags keeps numbers, C# and the # of a URL"""
+        for text in [u"المركز #1", u"لغة C#", u"https://example.com/#top",
+                     u"https://example.com/@user#tag"]:
+            self.assertEqual(normalize.replace_hashtags(text), text)
+
+    def test_replace_hashtags_long_neighbor(self):
+        """Test replace_hashtags next to a hashtag of more than 100 characters"""
+        # the harakat are part of #مصر, so the second hashtag is attached to it
+        for length in [100, 1200]:
+            text = u"تابعوا #مصر" + u"\u064f" * length + u"#وسم'"
+            self.assertEqual(normalize.replace_hashtags(text, repl=u""), u"تابعوا '")
+            self.assertEqual(normalize.replace_hashtags(text),
+                             u"تابعوا _HASHTAG_ _HASHTAG_ '")
+
+    def test_replace_each_kind(self):
+        """Test each replace function changes only its own kind in one text"""
+        text = u"https://example.com user@example.com @user #tag"
+        cases = [
+            (normalize.replace_urls, u"_URL_ user@example.com @user #tag"),
+            (normalize.replace_emails, u"https://example.com _EMAIL_ @user #tag"),
+            (normalize.replace_mentions, u"https://example.com user@example.com _MENTION_ #tag"),
+            (normalize.replace_hashtags, u"https://example.com user@example.com @user _HASHTAG_"),
+        ]
+        for function, expected in cases:
+            self.assertEqual(function(text), expected)
+
+    def test_replace_keeps_token_boundaries(self):
+        """Test the text tokenizes as before, with the placeholder in place of the token"""
+        kinds = [
+            (normalize.replace_urls, u"_URL_", araby.URL_PATTERN),
+            (normalize.replace_emails, u"_EMAIL_", araby.EMAIL_PATTERN),
+            (normalize.replace_mentions, u"_MENTION_", araby.MENTION_PATTERN),
+            (normalize.replace_hashtags, u"_HASHTAG_", araby.HASHTAG_PATTERN),
+        ]
+        texts = [u"زرتhttps://x.com اليوم", u"راسلواsara@example.comاليوم",
+                 u"شكرا و@سارة وكلمةُ@علي.@user", u"تابعوا و#وسم #مصر",
+                 u"@sara's (https://x.com/#top) ١٢@user", u"@سارة#وسم#مصر",
+                 u"@#وسم .https://x.com.", u"و@user @user@user",
+                 u"ك" * 150 + u"@user", u"@user'" + u"ك" * 150, u"1,2%x@a.com",
+                 u"#م" + u"\u064f" * 99 + u"#م'", u"#" + u"\u0640" * 100 + u"#م'",
+                 u"https://x.com/a@b.com#t@u", u"12.5a@b.com", u"@a@b#c#د",
+                 u"https://x.com).،", u"وhttps://x.comو", u"وa@b.comو", u"و@سارة،و#وسم"]
+        for function, placeholder, pattern in kinds:
+            for text in texts:
+                with self.subTest(placeholder=placeholder, text=text):
+                    expected = [placeholder if re.fullmatch(pattern, token) else token
+                                for token in araby.tokenize(text, preserve_special_tokens=True)]
+                    self.assertEqual(araby.tokenize(function(text), preserve_special_tokens=True),
+                                     expected)
+
+    def test_replace_chained(self):
+        """Test the four replace functions one after the other"""
+        text = u"راسلواsara@x.comو@سارة،و#وسم،https://x.com/#top،@علي#مصر"
+        text = normalize.replace_hashtags(normalize.replace_mentions(
+            normalize.replace_emails(normalize.replace_urls(text))))
+        self.assertEqual(text, u"راسلوا _EMAIL_ و _MENTION_،و _HASHTAG_،_URL_،_MENTION_ _HASHTAG_")
+        self.assertEqual(araby.tokenize(text),
+                         [u"راسلوا", u"_EMAIL_", u"و", u"_MENTION_", u"،", u"و", u"_HASHTAG_",
+                          u"،", u"_URL_", u"،", u"_MENTION_", u"_HASHTAG_"])
+
     def test_normalize_searchtext(self):
         """Test that ALEF MAKSURA becomes YEH, as the docstring states"""
         self.assertEqual(
