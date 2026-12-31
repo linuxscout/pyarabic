@@ -549,15 +549,6 @@ class ArNumbers(object):
         """
         Get word value by tags
         """
-
-        # gender = self.map_gender(tags.get("gender", GENDER_ML))
-        # inflection = self.map_inflection(tags.get("inflection", CASE_RF3))
-        # # variant = tags.get("variant", False)
-        # tags_new = {"gender": gender,
-        #             "inflection": inflection,
-        #             "attached": tags.get("attached", False),
-        #             "variant": tags.get("variant", False),
-        # }
         tags_new = tags.copy()
         tags_new["gender"] = self.map_gender(tags.get("gender", GENDER_ML))
         tags_new["inflection"] = self.map_inflection(tags.get("inflection", CASE_RF3))
@@ -571,10 +562,6 @@ class ArNumbers(object):
         # working on
         elif number < 10:
             nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
-            # if variant == 1:
-            #     nword = self.nbhelper._get_special_unit_word_by_tags(number, tags_new, self.vocalized)
-            # else:
-            #     nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, self.vocalized)
             return nword
 
     def _prepare_complement_tags(self, number, gender=GENDER_ML, inflection=CASE_RF3,

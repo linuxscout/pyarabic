@@ -1,6 +1,6 @@
 
 import unittest
-
+from itertools import product
 from pyarabic.arnumericword import (
     AbstractNumericWord,
     ArDigitWord,
@@ -198,6 +198,41 @@ class TestArDigitWord(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(TypeError):
                     self.digit.ten_power = value
+    def test_get_lemma(self):
+        numbers = [0,1,2,3,8]
+        ten_powers = [0,1,2]
+        genders = [GENDER_ML,GENDER_FM ]
+        vocalizeds = [True, False]
+        combinitions = list(product(numbers, ten_powers, genders, vocalizeds))
+        for digit, ten_power, gender, is_vocalized in combinitions:
+            dword = ArDigitWord(
+                digit=digit,
+                ten_power=ten_power,
+                gender=gender,
+                is_vocalized=is_vocalized,
+            )
+            print(f"A {dword.digit*10**dword.ten_power}: {dword.lemma}")
+
+    @unittest.skip("skip test")
+    def test_inflect(self):
+        numbers = [0,1,2,3,8]
+        ten_powers = [0,1,2]
+        genders = [GENDER_ML,GENDER_FM ]
+        inflections = [CASE_RF3, CASE_NSB, CASE_JR]
+        attacheds = [True, False]
+        vocalizeds = [True, False]
+        combinitions = list(product(numbers, ten_powers, genders, inflections, attacheds, vocalizeds))
+        for digit, ten_power, gender, inflection, attached,is_vocalized in combinitions:
+            dword = ArDigitWord(
+                digit=digit,
+                ten_power=ten_power,
+                gender=gender,
+                inflection=inflection,
+                is_vocalized=is_vocalized,
+            )
+            dword.inflect()
+            print(f"A {dword.digit*10**dword.ten_power}: {dword.word}")
+
 
 
 class TestArThousandsWord(unittest.TestCase):
@@ -223,6 +258,23 @@ class TestArThousandsWord(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(TypeError):
                     self.word.thousand_power = value
+
+    def test_get_lemma(self):
+        numbers = [0,1,2,3,8]
+        th_powers = [0,1,2,3,4]
+        genders = [GENDER_ML,GENDER_FM ]
+        vocalizeds = [True, False]
+        combinitions = list(product(numbers, th_powers, genders, vocalizeds))
+        for digit, th_power, gender, is_vocalized in combinitions:
+            dword = ArThousandsWord(
+                digit=digit,
+                thousand_power= th_power,
+                gender=gender,
+                is_vocalized=is_vocalized,
+            )
+            print(f"A {dword.digit*1000**dword.thousand_power}: '{dword.lemma}'")
+
+
 
 
 if __name__ == "__main__":

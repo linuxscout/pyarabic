@@ -195,6 +195,20 @@ class AbstractNumericWord(ABC):
             raise TypeError("vocalized must be a string")
         self._vocalized = value
 
+    def get_tags(self):
+        """
+        return word tags
+        """
+        return {
+            "inflection": self.inflection,
+            "is_vocalized": self.is_vocalized,
+            "attached": self.attached,
+            "lemma": self.lemma,
+            "word": self.word,
+            "vocalized": self.vocalized,
+            "gender": self.gender,
+            "number_tag": self.number_tag,
+        }
     @abstractmethod
     def inflect(self):
         """Apply grammatical inflection."""
@@ -212,6 +226,7 @@ class AbstractNumericWord(ABC):
             f"inflection={self.inflection}, "
             f"is_vocalized={self.is_vocalized}, "
             f"attached={self.attached})"
+            f"Lemma={self.lemma})"
         )
 
 class ArDigitWord(AbstractNumericWord):
@@ -236,7 +251,7 @@ class ArDigitWord(AbstractNumericWord):
 
         self.digit = digit
         self.ten_power = ten_power
-
+        self.nbhelper = numberhelper.ArNumbersHelper()
         if lemma_variant:
             self.lemma = lemma_variant
         else:
@@ -265,13 +280,45 @@ class ArDigitWord(AbstractNumericWord):
         self._ten_power = value
 
     def inflect(self):
-        pass
+        """
+        inflect word according to tags
+        """
+        number = int(self.digit) * 10**(self.ten_power)
+        tags_new = self.get_tags()
+        nword  = self.lemma
+        if number >= 100:
+            nword = self.nbhelper._get_hundreds_word_by_tags(number, tags_new, vocalized=True)
+        elif number >= 10:
+            nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, vocalized=True)
+        # working on
+        elif number < 10:
+            nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, vocalized=True)
+        self.vocalized = nword
+        self.word = araby.strip_tashkeel(nword)
+        return self.vocalized
+
+
 
     def get_lemma(self):
         # lookup for lemma in a dictonary
         # or using proper methods, using ArNumbersHelper class
-        return ""
-
+        number = self.digit * 10**(self.ten_power)
+        tags = {
+            "inflection": "مرفوع", #CASE_RF3
+            "is_vocalized": True,
+            "attached": False,
+            "gender":  #GENDER_ML,
+                "مؤنث",
+            "number_tag": 0,
+        }
+        if number >= 100:
+            nword = self.nbhelper._get_hundreds_word_by_tags(number, tags, True)
+        elif number >= 10:
+            nword = self.nbhelper._get_tens_word_by_tags(number, tags, True)
+        # working on
+        elif number < 10:
+            nword = self.nbhelper._get_unit_word_by_tags(number, tags, True)
+        return nword
 
 class ArThousandsWord(AbstractNumericWord):
     """
@@ -291,25 +338,27 @@ class ArThousandsWord(AbstractNumericWord):
         is_vocalized=False,
         attached=False,
         lemma_variant="",
-    ):
+         ):
         super().__init__(
         lemma="",
         gender=gender,
         number_tag= 0,
         inflection= inflection,
         is_vocalized=is_vocalized,
-        attached=attached
+        attached=attached,
         )
+        self._digit = digit
+        self._thousand_power = thousand_power
         # use costomized lemma, or a variant firstly,
         #  or, the lemma is extracted from constant for digits
-        if not lemma_variant:
+        self.nbhelper = numberhelper.ArNumbersHelper()
+
+        if lemma_variant:
             self.lemma = lemma_variant
         else:
             # get lemma from dictionary using digit or number
-            self.lemma =self.get_lemma()
+            self.lemma = self.get_lemma()
 
-        self._digit = digit
-        self._thousand_power = thousand_power
 
     @property
     def digit(self):
@@ -341,8 +390,20 @@ class ArThousandsWord(AbstractNumericWord):
         """
         Inflection using other methods, or using tables.
         """
-        pass
+        number = 1000 ** (self.thousand_power)
+        tags = self.get_tags()
+        return self.nbhelper._get_thausands_multiples_word_by_tags(number, tags, self.is_vocalized)
+
     def get_lemma(self):
         # lookup for lemma in a dictonary
         # or using proper methods, using ArNumbersHelper class
-        return ""
+        tags = {
+            "inflection": "مرفوع",
+            "is_vocalized": True,
+            "attached": False,
+            "gender": "مذكر",
+            "number_tag": 1,
+        }
+
+        number = 1000 ** (self.thousand_power)
+        return self.nbhelper._get_thausands_multiples_word_by_tags(number, tags, True)
