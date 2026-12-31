@@ -205,6 +205,13 @@ class ArabyTestCase(unittest.TestCase):
         word = u"\u0639\u0644" + ar.ALEF_MAKSURA + ar.FATHATAN + ar.ALEF
         self.assertFalse(ar.is_arabicword(word), word)
 
+    def test_is_arabicword_letter_after_teh_marbuta(self):
+        """Teh Marbuta must be at the end of the word, harakat may follow it"""
+        for word in (u"مدرسةب", u"مدرسةَب", u"مدرسةبن", u"مدرسةَبن"):
+            self.assertFalse(ar.is_arabicword(word), word)
+        for word in (u"مدرسة", u"مَدْرَسَةٌ", u"مَدْرَسَةِ", u"مدرسةً"):
+            self.assertTrue(ar.is_arabicword(word), word)
+
     def test_is_arabicword_still_rejects_other_scripts(self):
         for word in (u"abc", u"كتابb", u"١٢٣x"):
             self.assertFalse(ar.is_arabicword(word), word)
