@@ -40,6 +40,14 @@ class ArabyTestCase(unittest.TestCase):
         word2=u"ردَّ"
         self.assertTrue(ar.shaddalike(word1, word2))
                 
+    def test_shaddalike_first_letter(self):
+        """The first letters are compared, and no letter is left over"""
+        self.assertFalse(ar.shaddalike(u"مدّ", u"شدَّ"))
+        self.assertFalse(ar.shaddalike(u"دّ", u"شدَّ"))
+        self.assertFalse(ar.shaddalike(u"شدّ", u"دَّ"))
+        self.assertTrue(ar.shaddalike(u"مدرّس", u"مُدَرِّس"))
+        self.assertTrue(ar.shaddalike(u"معلّم", u"مُّعَلِّم"))
+
     def test_joint(self):
         """Test Join function ?"""
         letters = u"العربية"
