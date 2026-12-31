@@ -2,7 +2,7 @@
 import unittest
 import random
 
-from pyarabic import araby
+from pyarabic import araby, number_const
 from pyarabic.number import (
     number2text,
     text2number,
@@ -11,6 +11,7 @@ from pyarabic.number import (
     extract_number_context,
     detect_numbers,
     vocalize_number,
+    pre_tashkeel_number,
 )
 
 TEST_CASES = [
@@ -192,6 +193,27 @@ class TestNumberFunctions(unittest.TestCase):
                 with self.subTest(text=phrase):
                     actual = text2number(phrase)
                     self.assertEqual(actual, expected)
+
+    def test_vocalize_number_single_word_prefix(self):
+        """The prefix of a single word is kept, and vocalized as in a longer phrase"""
+        self.assertEqual(vocalize_number(["وسبعة"]), ["وَسَبْعَة"])
+        self.assertEqual(vocalize_number(["بخمسة"]), ["بِخَمْسَة"])
+        self.assertEqual(vocalize_number(["سبعة"]), ["سَبْعَة"])
+        self.assertEqual(pre_tashkeel_number(["خمسة", "رجال", "وسبعة", "أطفال"]),
+                         ["خَمْسَة", "رجال", "وَسَبْعَة", "أطفال"])
+
+    def test_vocalize_number_without_vocalized_form(self):
+        """A spelling that has no vocalized form is kept as it is"""
+        self.assertEqual(pre_tashkeel_number(["معي", "الف", "دينار"]), ["معي", "الف", "دينار"])
+        for word in number_const.NUMBER_WORDS:
+            self.assertEqual([araby.strip_tashkeel(w) for w in vocalize_number([word])], [word])
+
+    def test_vocalize_number_keeps_the_words(self):
+        """Only harakat are added, in each case"""
+        for tag in ("", "مرفوع", "منصوب", "مجرور"):
+            for words in (["ثلاثة", "آلاف", "وخمسة"], ["واحدة", "وثلاثون"], ["أربع", "وخمسين"]):
+                actual = [araby.strip_tashkeel(word) for word in vocalize_number(words, tag)]
+                self.assertEqual(actual, words, tag)
 
     def test_extract_number_context(self):
         for case in self.test_cases:
