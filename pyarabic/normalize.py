@@ -539,6 +539,32 @@ def replace_urls(text, repl="_URL_"):
     """
     return _replace_special_tokens(text, "url", repl)
 
+def replace_emails(text, repl="_EMAIL_"):
+    """Replace email addresses with a placeholder, _EMAIL_ by default.
+    Only ASCII addresses are found; an address inside a URL is
+    part of the URL and is kept.
+    The placeholder stays one token in tokenize(): a space is added next
+    to it only where tokenize() would otherwise join it to the text
+    around the address, as راسلوا in راسلواsara@example.com.
+    Where there is no space within 1,000 characters of the address, only
+    those characters are looked at, and a space may be added where it is
+    not needed, or missed.
+    Nothing else in the text changes. Pass repl="" to remove them: the
+    spaces around them are kept.
+
+    Example:
+        >>> replace_emails(u"راسلني على ali@example.com اليوم")
+        راسلني على _EMAIL_ اليوم
+
+    @param text: arabic text.
+    @type text: unicode.
+    @param repl: the text that replaces each one.
+    @type repl: unicode.
+    @return: return the text with the replacements.
+    @rtype: unicode.
+    """
+    return _replace_special_tokens(text, "email", repl)
+
 ######################################################################
 #{ Normalize One Function
 ######################################################################

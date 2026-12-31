@@ -225,6 +225,41 @@ class NormalizeTestCase(unittest.TestCase):
         text = normalize.replace_urls(u"زوروا https://example.com اليوم")
         self.assertEqual(araby.tokenize(text), [u"زوروا", u"_URL_", u"اليوم"])
 
+    def test_replace_emails(self):
+        """Test replace_emails on addresses, with the punctuation around them"""
+        cases = [
+            (u"راسلني على ali@example.com اليوم", u"راسلني على _EMAIL_ اليوم"),
+            (u"البريد: first.last+tag@mail.example.org.", u"البريد: _EMAIL_."),
+            (u"(o'brien@example.co.uk)", u"(_EMAIL_)"),
+        ]
+        for text, expected in cases:
+            self.assertEqual(normalize.replace_emails(text), expected)
+
+    def test_replace_emails_attached_word(self):
+        """Test replace_emails separates the placeholder from attached words"""
+        cases = [
+            (u"راسلواsara@example.com", u"راسلوا _EMAIL_"),
+            (u"على sara@example.comاليوم", u"على _EMAIL_ اليوم"),     # after it
+        ]
+        for text, expected in cases:
+            self.assertEqual(normalize.replace_emails(text), expected)
+        self.assertEqual(normalize.replace_emails(u"راسلواsara@example.comاليوم", repl=u""),
+                         u"راسلوا اليوم")
+
+    def test_replace_emails_without_spaces(self):
+        """Test replace_emails in a long text without spaces"""
+        self.assertEqual(normalize.replace_emails(u'{"email":"a@b.com"},' * 60),
+                         u'{"email":"_EMAIL_"},' * 60)
+
+    def test_replace_emails_keeps_other_tokens(self):
+        """Test replace_emails keeps mentions, and addresses inside URLs"""
+        for text in [u"شكرا @سارة",
+                     u"https://example.com/?to=ali@example.com",
+                     u"https://example.com/user@example.com",
+                     u"ali@localhost",
+                     u"1,2%x@a.com"]:    # 1,2 is a number: there is no address
+            self.assertEqual(normalize.replace_emails(text), text)
+
     def test_normalize_searchtext(self):
         """Test that ALEF MAKSURA becomes YEH, as the docstring states"""
         self.assertEqual(
