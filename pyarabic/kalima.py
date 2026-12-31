@@ -24,7 +24,12 @@ from __future__ import (
     unicode_literals,
     division,
     )
-import araby
+if __name__ == "__main__":
+    import sys
+    sys.path.append('../')
+    import pyarabic.araby as araby
+else:
+    from . import araby
 class Kalima(object):
     """
     Kalima : Arabic word module
@@ -52,9 +57,9 @@ class Kalima(object):
     def __hash__(self):
         return hash(self.letters+self.marks)
     def __repr__(self):
-        return (u"(%s, %s)"%(self.letters, self.marks)).encode('utf8')
+        return u"(%s, %s)"%(self.letters, self.marks)
     def __str__(self):
-        return self.word.encode('utf8')
+        return self.word
     def __del__(self):
         pass
     def __eq__(self, other):
@@ -75,9 +80,7 @@ class Kalima(object):
         The two words are greater or equals if have the same letters and
         similar full or partial vocalization
         """
-        if self.letters != other.letters and self.marks != other.marks:
-            return True
-        return False
+        return not self == other
     def __ge__(self, other):
         """
         Compare two vocalized words,
@@ -104,6 +107,7 @@ class Kalima(object):
         The two words are greater or equals if have the same letters and
         similar full or partial vocalization
         """
+        return other >= self
     def __len__(self,):
         """
         Get the word length without harakat.
@@ -112,30 +116,26 @@ class Kalima(object):
 
 
 
-    def __nonzero__(self,):
+    def __bool__(self,):
         """
         Get the word length without harakat.
         """
         return len(self.letters) != 0
 
     def __setitem__(self, key, value):
-        if key <= len(self.letters):
-            self.letters[key] = value
+        letters = list(self.letters)
+        letters[key] = value
+        self.letters = u"".join(letters)
+        self.word = araby.joint(self.letters, self.marks)
 
     def __getitem__(self, key):
-        if key <= len(self.letters):
-            return self.letters[key]
-    def __getslice__(self, i, j):
-        return self.letters[i:j]
-    def __setslice__(self, i, j, seq):
-        self.letters[i:j] = seq
-    def __delslice__(self, i, j):
-        del self.letters[i:j:]
-        del self.marks[i:j:]
+        return self.letters[key]
 
     def __iadd__(self, other):
         self.letters += other.letters
         self.marks += other.marks
+        self.word = araby.joint(self.letters, self.marks)
+        return self
 
     def __add__(self, other):
         return Kalima(self.letters + other.letters,
@@ -169,12 +169,12 @@ class Kalima(object):
 
     def letter(self, key):
         """ get the specific letter by index number"""
-        if key <= len(self.letters):
+        if key < len(self.letters):
             return self.letters[key]
 
     def mark(self, key):
         """ get the specific mark by index number"""
-        if key <= len(self.marks):
+        if key < len(self.marks):
             return self.marks[key]
     #####################################
     #{ Has letter functions
@@ -184,7 +184,7 @@ class Kalima(object):
         @param word: arabic unicode char
         @type word: unicode
         """
-        return araby.hasShadda(self.word)
+        return araby.has_shadda(self.word)
 
     #####################################
     #{ word and text functions
@@ -195,7 +195,7 @@ class Kalima(object):
         @param word: arabic unicode char
         @type word: unicode
         """
-        return araby.isVocalized(self.word)
+        return araby.is_vocalized(self.word)
     def is_arabic(self,):
         """ Checks for an valid Arabic  word.
         An Arabic word not contains spaces, digits and pounctuation
@@ -205,7 +205,7 @@ class Kalima(object):
         @return: True if all charaters are in Arabic block
         @rtype: Boolean
         """
-        return araby.isArabicword(self.word)
+        return araby.is_arabicword(self.word)
 #To DO
 #~ """ How to represent Shadda
 #~ is shadda a letter or a mark
