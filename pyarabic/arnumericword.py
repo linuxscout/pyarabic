@@ -1,4 +1,7 @@
 from abc import ABC, abstractmethod
+
+from typing_extensions import override
+
 from pyarabic.number_const import NumberTag
 try:
     import araby
@@ -13,7 +16,8 @@ from .number_const import (
     GENDER_ML, GENDER_FM,
     CASE_RF3, CASE_NSB, CASE_JR
 )
-
+import math
+from .arnumbers import ArNumbers
 
 class AbstractNumericWord(ABC):
     """
@@ -408,3 +412,205 @@ class ArThousandsWord(AbstractNumericWord):
 
         number = 1000 ** (self.thousand_power)
         return self.nbhelper._get_thausands_multiples_word_by_tags(number, tags, True)
+
+class ModifiedArNumbers(ArNumbers):
+    def __init__(self, gender=GENDER_ML, case=CASE_RF3, type="number", with_counted_noun = False):
+        super.__init__(self, gender=GENDER_ML, case=CASE_RF3, type="number", with_counted_noun = False)
+
+    @override
+    def _int2str(self, number_str):
+        """
+        Spell integer number in Arabic idiom
+        @param number_str: The number you want to spell in Arabic idiom
+        @type number_str: integer.
+        @return: The Arabic idiom that spells inserted number
+        @rtype:string
+        """
+
+        blocks = []
+        items = []
+        string = u''
+        # ~ number = number#trunc(int(number)) #(int)number)
+        try:
+            number = int(number_str)
+        except  ValueError:
+            number = 0
+
+        if int(number) > 0:
+            while len(number_str) > 3:
+                blocks.append(number_str[-3:])
+                number_str = number_str[:len(number_str) - 3]
+            blocks.append(number_str)
+            blocks_num = len(blocks) - 1
+            ### build a table of partial total
+            ## to be used to determine if the block is the last one
+            sums = []
+            sum = 0
+            for i, b in enumerate(blocks):
+                sum += int(b) * 10 ** (3 * i)
+                sums.append(sum)
+            # --------------------
+            i = blocks_num
+            inflection = self.get_inflection()
+            while i >= 0:  # (i = blocks_num i > = 0 i--):
+                is_last_bloc = i == 0 or (i != 0 and sums[i - 1] <= 2)
+                number = math.floor(int(blocks[i]))
+                gender = 1 if i != 0 else self.get_gender()
+
+                complement = True if i != 0 else (self.has_counted_noun() and is_last_bloc)
+                final_complement = self.has_counted_noun() and is_last_bloc
+
+                text = self._written_block_features(number, gender, inflection, complement)
+                complement_tags, repeated_complement_tags = self._prepare_complement_tags(number,
+                                                                                          gender,
+                                                                                          inflection,
+                                                                                          complement,
+                                                                                          final_complement
+                                                                                          )
+                if text:
+                    if i != 0:
+                        # inflect_tag =  complement_tags.get("inflection","مرفوع")
+                        # number_tag =  complement_tags.get("number",1)
+                        thausands_word = self._get_thausands_multiples_words(i, complement_tags)
+
+                        if text == "<EMPTY>":
+                            text = thausands_word
+                        elif text.endswith("<REPEAT>"):
+                            text = text.replace("و<REPEAT>", "")
+                            repeated_thausands_word = self._get_thausands_multiples_words(i, repeated_complement_tags)
+
+                            text += "" + WAW_JOINER.join([thausands_word, repeated_thausands_word])
+                            # print("YYYY-", text, repeated_complement_tags)
+                        else:
+                            text += " " + thausands_word
+
+                    items.append(text)
+                i -= 1
+            string = WAW_JOINER.join(items)
+        else:
+            string = self._get_zero_word()
+            # string = u'صفر'
+        if not self.vocalized:
+            return araby.strip_tashkeel(string)
+        else:
+            # adjust all waw harakat
+            string = string.replace(WAW_JOINER, WAW_JOINER + araby.FATHA)
+        return string
+
+
+    def _written_block_features(self, number, gender=GENDER_ML, inflection=CASE_RF3, complement=False):
+        """
+        Spell sub block number of three digits max in Arabic idiom
+        @param number: number Sub block number of three digits max you want to spell in Arabic idiom
+        @type number: integer
+        @return: The Arabic idiom that spells inserted sub block
+        @rtype: String
+        """
+        tags = {"gender": gender, "inflection": inflection,
+                # "attached": complement
+                }
+        number = int(number)
+        # hundle special cases
+        if  number == 1 :
+            if complement:
+                return "<EMPTY>"
+            else:
+                 return self._get_numerical_word(number, tags)
+        elif complement and   number == 2:
+            return "<EMPTY>"
+
+        items = []
+
+        if number > 99:
+            if 200 <= number <= 202 and complement:
+                tags_200 = {"gender": gender, "inflection": inflection,
+                            "attached": complement
+
+                            }
+                # nword = self._get_numerical_word(200, tags_200)
+                items.append(self._get_numerical_word(200, tags_200))
+            else:
+                hundred = (number // 100) * 100
+                if number % 100 == 0:
+                    tags["attached"]=complement
+
+                items.append(self._get_numerical_word(hundred, tags))
+            tmp_number = number % 100
+        else:
+            tmp_number = number
+
+        # hundle part under hundred
+        if tmp_number==1:
+            # same gender
+            if complement:
+                items.append( "<REPEAT>")
+            else:
+                items.append(self._get_numerical_word(tmp_number, tags))
+        elif complement and  tmp_number == 2:
+            items.append( "<REPEAT>")
+
+        elif tmp_number == 2:
+            # same gender
+            items.append(self._get_numerical_word(tmp_number, tags))
+        elif 3<= tmp_number <= 10:
+            # reverse gender
+            tags["gender"] =  self.reverse(gender)
+            # choose a variant of vocalization 3achra or 3achAra
+            variant = 1 if tmp_number == 10 and gender==GENDER_FM else 0
+            tags["variant"] =  variant
+
+            # if number == tmp_number:
+            #     tags["attached"]=complement
+            tags["attached"]=complement
+
+            items.append(self._get_numerical_word(tmp_number, tags))
+
+        elif 11<=tmp_number <= 19:
+            # same gender,
+            # special form of One and two
+            # the inflection is mansoub, except 12's case
+            infl = CASE_NSB if tmp_number!=12 else inflection
+            tags_unit = {"gender": gender,
+                         "inflection":  infl,
+                         "attached": True,
+                         }
+            unit = tmp_number % 10
+            ten = tmp_number - unit
+            if unit == 1:
+                tags_unit["variant"] = 1
+            if unit >= 3:
+                tags_unit["gender"] = self.reverse(gender)
+
+            nw_unit = self._get_numerical_word(unit, tags_unit)
+            tags_10 = {"gender": gender, "inflection": CASE_NSB,
+                       "attached": True,
+                       # choose a variant of vocalization
+                       "variant":1 if gender==GENDER_FM else 0}
+            nw_ten = self._get_numerical_word(ten, tags_10)
+            items.append(nw_unit+ " "+nw_ten)
+
+        elif 20<=tmp_number <= 99:
+            # same gender,
+            # special form of One and two
+            unit = tmp_number % 10
+            ten = tmp_number - unit
+            if unit != 0:
+                tags_unit = {"gender": gender,
+                             "inflection": inflection,
+                             "attached": False,
+                             }
+                if unit == 1 and gender == GENDER_FM:
+                    tags_unit["variant"] = 1
+                if unit >= 3:
+                    tags_unit["gender"] = self.reverse(gender)
+                nw_unit = self._get_numerical_word(unit, tags_unit)
+                items.append(nw_unit)
+            tags_20 = {"gender": gender, "inflection": inflection, "attached": False}
+            nw_ten = self._get_numerical_word(ten, tags_20)
+            items.append(nw_ten)
+        if u'' in items:
+            items.remove(u'')
+        string_ = WAW_JOINER.join(items)
+
+        return string_
+
