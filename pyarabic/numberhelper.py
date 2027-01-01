@@ -412,7 +412,8 @@ class ModifiedNumberHelper(ArNumbersHelper):
         """
         gender = tags.get("gender",GENDER_ML)
         gender = self.map_gender_to_int(gender)
-        inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
+        inflection = tags.get("inflection",CASE_RF3)
+        inflection = self.map_inflection_to_int(inflection)
         attached = tags.get("attached", False)
         variant = tags.get("variant", False)
         stems = {
@@ -429,7 +430,7 @@ class ModifiedNumberHelper(ArNumbersHelper):
             9: {"vocalized": "تِسْع", "unvocalized": "تسع"},
         }
         stems2 = {
-                1: {"m": "وَاحِد", "f": "إِحْدَى", "m1":"أَحَد", "f1":"وَاحِدَة"},
+                1: {"m": "وَاحِد", "f": "إِحْدَى", "m1":"أَحَدَ", "f1":"وَاحِدَة"},
                 2: {"m": "اِثْنَانِ", "f": "اِثْنَتَانِ"},
                 3: {"m": "ثَلَاثَة", "f": "ثَلَاث"},
                 4: {"m": "أَرْبَعَة", "f": "أَرْبَع"},
@@ -441,21 +442,21 @@ class ModifiedNumberHelper(ArNumbersHelper):
                 10: {"m": "عَشَرَة", "f": "عَشْر"},
               }
         suffixes_table  = {
-            nbconst.InflectionTag.MARFOU3:{
+            CASE_RF3:{
             True:araby.DAMMA,
             False: araby.DAMMATAN,
             },
-            nbconst.InflectionTag.MANSOUB: {
+            CASE_NSB: {
                 True: araby.FATHA,
                 False: araby.FATHATAN,
             },
-            nbconst.InflectionTag.MAJROUR: {
+            CASE_JR: {
                 True: araby.KASRA,
                 False: araby.KASRATAN,
             },
         }
 
-        key = "m" if  gender == nbconst.GenderTag.MASCULINE else "f"
+        key = "m" if  gender == GENDER_ML else "f"
         if variant == 1:
             key  += "1"
         word = stems2.get(number, {}).get(key, "")
@@ -464,7 +465,7 @@ class ModifiedNumberHelper(ArNumbersHelper):
             return word
 
         if number == 2 :
-            if inflection == nbconst.InflectionTag.MARFOU3:
+            if inflection == CASE_RF3:
                 word.replace(araby.YEH, araby.ALEF)
             if attached:
                 if word.endswith(araby.NOON + araby.KASRA):
@@ -479,7 +480,7 @@ class ModifiedNumberHelper(ArNumbersHelper):
                 return word
 
         elif number == 8 and gender == GENDER_FM :
-           if inflection == nbconst.InflectionTag.MARFOU3:
+           if inflection == CASE_RF3:
                word +=  araby.KASRATAN
                return word
         # all other cases
