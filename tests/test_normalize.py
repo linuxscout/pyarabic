@@ -32,6 +32,18 @@ class NormalizeTestCase(unittest.TestCase):
         self.assertEqual(normalize.strip_quranic_marks(u"سَمِيع\u08F0ا"), u"سَمِيعًا")
         self.assertEqual(normalize.strip_quranic_marks(u"عَلِيم\u08F2"), u"عَلِيمٍ")
 
+    def test_strip_quranic_marks_keeps_other_vowel_signs(self):
+        """Test strip_quranic_marks keeps the vowel and tone signs of Arwi, Rohingya and African languages"""
+        for code in itertools.chain(range(0x08E3, 0x08F0), range(0x08F4, 0x08F8),
+                                    (0x08F9, 0x08FA, 0x08FC, 0x08FD, 0x08FE, 0x08FF)):
+            text = u"ب" + chr(code)
+            self.assertEqual(normalize.strip_quranic_marks(text), text, hex(code))
+
+    def test_strip_quranic_marks_arrowhead_damma(self):
+        """Test strip_quranic_marks writes the arrowheads of African Quranic texts as damma and dammatan"""
+        self.assertEqual(normalize.strip_quranic_marks(u"يَقُول\u08F8"), u"يَقُولُ")
+        self.assertEqual(normalize.strip_quranic_marks(u"كِتَاب\u08FB"), u"كِتَابٌ")
+
     def test_strip_quranic_marks_sajdah_overline(self):
         """Test strip_quranic_marks removes the overline over the words of a sajdah verse"""
         # 96:19 in the Quran Academy text, where وَٱسۡجُدۡ is overlined

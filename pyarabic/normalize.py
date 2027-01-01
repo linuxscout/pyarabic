@@ -206,10 +206,12 @@ def normalize_spellerrors(text):
 # Quranic marks: honorific signs, Maddah above, waqf signs and small high
 # letters, small Waw and Yeh, end of ayah, rub el hizb and sajdah signs,
 # the overline that some texts draw over the words of a sajdah verse
-# (U+0305 COMBINING OVERLINE), the Quranic marks of Arabic Extended-A, and
-# the additions for Quranic orthographies of Unicode 14 (U+0898-089F,
-# U+08C9-08D2)
-QURANIC_MARKS = r"[\u0305\u0610-\u061A\u0653\u06D6-\u06ED\u0898-\u089F\u08C9-\u08FF]"
+# (U+0305 COMBINING OVERLINE), the additions for Quranic orthographies of
+# Unicode 14 (U+0898-089F, U+08C9-08D2), and the Quranic annotation signs
+# of Arabic Extended-A (U+08D3-08E2, U+08F3). The vowel and tone signs of
+# Arabic Extended-A for Arwi, Rohingya and African languages are not
+# Quranic marks, and are kept.
+QURANIC_MARKS = r"[\u0305\u0610-\u061A\u0653\u06D6-\u06ED\u0898-\u089F\u08C9-\u08E2\u08F3]"
 # A mark written as a separate word, as waqf signs are in Tanzil text, is
 # removed with one space: the space after it at the start of a line, the
 # space before it elsewhere.
@@ -217,10 +219,14 @@ QURANIC_MARKS_PATTERN = re.compile(r"^%s+(?: |$)| %s+(?= |$)|%s"
                                    % (QURANIC_MARKS, QURANIC_MARKS, QURANIC_MARKS),
                                    re.MULTILINE)
 # Open tanween, which Unicode names successive fathatan, dammatan and
-# kasratan, is written as the usual tanween
+# kasratan, is written as the usual tanween, and so are the arrowheads that
+# Unicode notes are used for damma and dammatan in Quranic text in African
+# orthographies
 QURANIC_HARAKAT = {u"\u08F0": arabconst.FATHATAN,
                    u"\u08F1": arabconst.DAMMATAN,
-                   u"\u08F2": arabconst.KASRATAN}
+                   u"\u08F2": arabconst.KASRATAN,
+                   u"\u08F8": arabconst.DAMMA,
+                   u"\u08FB": arabconst.DAMMATAN}
 QURANIC_HARAKAT_TABLE = str.maketrans(QURANIC_HARAKAT)
 # Alef with Madda used as a prolongation (madd) sign in Uthmani text:
 # before a Hamza, or at the end of a word
@@ -238,7 +244,8 @@ def strip_quranic_marks(text):
           letters, small Waw and small Yeh, end of ayah, rub el hizb and
           sajdah signs, and the overline drawn over the words of a sajdah
           verse.
-        - Open tanween becomes tanween: كِتَٰبࣱ -> كِتَٰبٌ
+        - Open tanween becomes tanween: كِتَٰبࣱ -> كِتَٰبٌ, and so do the
+          arrowheads used for damma and dammatan in African Quranic texts.
         - Alef Wasla becomes Alef: ٱ -> ا
         - Small Alef with Maddah becomes Alef: ٰٓ -> ا
         - Alef with Madda used as a prolongation sign, before a Hamza or
@@ -246,7 +253,8 @@ def strip_quranic_marks(text):
         - Sukun on Alef (silent Alef) is removed: اْ -> ا
         - Tatweel that only carries a Small Alef or a small letter is
           removed: الْعَـٰلَمِينَ -> الْعَٰلَمِينَ
-    The Small Alef alone is kept, as in عَلَىٰ.
+    The Small Alef alone is kept, as in عَلَىٰ, and so are the vowel and
+    tone signs of Arwi, Rohingya and African languages.
     A mark written as a separate word, such as a waqf sign, is removed
     with the space before it.
     Small Waw and small Yeh are removed even where the standard spelling
