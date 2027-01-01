@@ -206,8 +206,10 @@ def normalize_spellerrors(text):
 # Quranic marks: honorific signs, Maddah above, waqf signs and small high
 # letters, small Waw and Yeh, end of ayah, rub el hizb and sajdah signs,
 # the overline that some texts draw over the words of a sajdah verse
-# (U+0305 COMBINING OVERLINE), and the Quranic marks of Arabic Extended-A
-QURANIC_MARKS = r"[\u0305\u0610-\u061A\u0653\u06D6-\u06ED\u08D3-\u08FF]"
+# (U+0305 COMBINING OVERLINE), the Quranic marks of Arabic Extended-A, and
+# the additions for Quranic orthographies of Unicode 14 (U+0898-089F,
+# U+08C9-08D2)
+QURANIC_MARKS = r"[\u0305\u0610-\u061A\u0653\u06D6-\u06ED\u0898-\u089F\u08C9-\u08FF]"
 # A mark written as a separate word, as waqf signs are in Tanzil text, is
 # removed with one space: the space after it at the start of a line, the
 # space before it elsewhere.

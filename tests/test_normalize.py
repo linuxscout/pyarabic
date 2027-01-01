@@ -19,6 +19,13 @@ class NormalizeTestCase(unittest.TestCase):
         self.assertEqual(normalize.strip_quranic_marks(u"أَنَا۠"), u"أَنَا")            # small high zero
         self.assertEqual(normalize.strip_quranic_marks(u"لِلَّهِ۝۞۩"), u"لِلَّهِ")       # ayah, hizb, sajdah
 
+    def test_strip_quranic_marks_unicode_14(self):
+        """Test strip_quranic_marks removes the additions for Quranic orthographies of Unicode 14"""
+        self.assertEqual(normalize.strip_quranic_marks(u"بِسْمِ\u08CC"), u"بِسْمِ")      # small high word sah
+        self.assertEqual(normalize.strip_quranic_marks(u"ٱللَّهِ\u089C"), u"اللَّهِ")    # madda waajib
+        for code in itertools.chain(range(0x0898, 0x08A0), range(0x08C9, 0x08D3)):
+            self.assertEqual(normalize.strip_quranic_marks(u"كَلِمَةٌ" + chr(code)), u"كَلِمَةٌ", hex(code))
+
     def test_strip_quranic_marks_sajdah_overline(self):
         """Test strip_quranic_marks removes the overline over the words of a sajdah verse"""
         # 96:19 in the Quran Academy text, where وَٱسۡجُدۡ is overlined
