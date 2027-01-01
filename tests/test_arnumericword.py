@@ -706,13 +706,13 @@ class TestArDigitWord(unittest.TestCase):
         self.assertEqual(self.digit.digit, 3)
 
     def test_digit_values(self):
-        for value in range(10):
+        for value in range(11):
             with self.subTest(digit=value):
                 self.digit.digit = value
                 self.assertEqual(self.digit.digit, value)
 
     def test_invalid_digit(self):
-        for value in (-1, 10, 1.5, "3", True):
+        for value in (-1,  1.5, "3", True):
             with self.subTest(value=value):
                 with self.assertRaises((ValueError, TypeError)):
                     self.digit.digit = value

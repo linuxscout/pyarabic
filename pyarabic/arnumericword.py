@@ -41,6 +41,11 @@ class AbstractNumericWord(ABC):
         self.attached = attached
         self.word = ""
         self.vocalized = ""
+        # used to hide the numeric word, for example:
+        # 1000 => ألف
+        # 2000 => الفان
+        # 2 => ديناران
+        self.hidden = False
 
     # Gender
 
@@ -182,6 +187,7 @@ class AbstractNumericWord(ABC):
     def word(self):
         return self._word
 
+
     @word.setter
     def word(self, value):
         if not isinstance(value, str):
@@ -191,6 +197,7 @@ class AbstractNumericWord(ABC):
     @property
     def vocalized(self):
         return self._vocalized
+
 
     @vocalized.setter
     def vocalized(self, value):
@@ -216,6 +223,14 @@ class AbstractNumericWord(ABC):
     def inflect(self):
         """Apply grammatical inflection."""
         pass
+
+    def hide(self):
+        self.hidden = True
+    def show(self):
+        self.hidden = False
+    @property
+    def is_hidden(self):
+        return self.hidden
 
     def __str__(self):
         return self.vocalized if self.is_vocalized else self.word
@@ -259,6 +274,8 @@ class ArDigitWord(AbstractNumericWord):
             self.lemma = lemma_variant
         else:
             self.lemma = self.get_lemma()
+        # used to avoid waw on 10 with 11 to 19
+        self.no_waw = False
 
     @property
     def digit(self):
@@ -268,8 +285,8 @@ class ArDigitWord(AbstractNumericWord):
     def digit(self, value):
         if not isinstance(value, int) or isinstance(value, bool):
             raise TypeError("digit must be an integer")
-        if not 0 <= value <= 9:
-            raise ValueError("digit must be between 0 and 9")
+        if not 0 <= value <= 10:
+            raise ValueError("digit must be between 0 and 10")
         self._digit = value
 
     @property
@@ -324,6 +341,18 @@ class ArDigitWord(AbstractNumericWord):
         elif number < 10:
             nword = self.nbhelper._get_unit_word_by_tags(number, tags, True)
         return nword
+
+    def with_waw(self):
+        if not self.no_waw:
+            return araby.WAW + araby.FATHA + self.vocalized
+        else:
+            return self.vocalized
+
+
+
+
+
+
 
 class ArThousandsWord(AbstractNumericWord):
     """
@@ -421,7 +450,10 @@ class ArThousandsWord(AbstractNumericWord):
 
 class ModifiedArNumbers(ArNumbers):
     def __init__(self, gender=GENDER_ML, case=CASE_RF3, type="number", with_counted_noun = False):
-        super.__init__(self, gender=GENDER_ML, case=CASE_RF3, type="number", with_counted_noun = False)
+        super().__init__(gender=gender,
+                       case=case,
+                       type=type,
+                       with_counted_noun = with_counted_noun)
 
     @override
     def _int2str(self, number_str):
@@ -466,31 +498,58 @@ class ModifiedArNumbers(ArNumbers):
                 complement = True if i != 0 else (self.has_counted_noun() and is_last_bloc)
                 final_complement = self.has_counted_noun() and is_last_bloc
 
-                text = self._written_block_features(number, gender, inflection, complement)
-                complement_tags, repeated_complement_tags = self._prepare_complement_tags(number,
-                                                                                          gender,
-                                                                                          inflection,
-                                                                                          complement,
-                                                                                          final_complement
-                                                                                          )
-                if text:
-                    if i != 0:
-                        # inflect_tag =  complement_tags.get("inflection","مرفوع")
-                        # number_tag =  complement_tags.get("number",1)
-                        thausands_word = self._get_thausands_multiples_words(i, complement_tags)
-
-                        if text == "<EMPTY>":
-                            text = thausands_word
-                        elif text.endswith("<REPEAT>"):
-                            text = text.replace("و<REPEAT>", "")
-                            repeated_thausands_word = self._get_thausands_multiples_words(i, repeated_complement_tags)
-
-                            text += "" + WAW_JOINER.join([thausands_word, repeated_thausands_word])
-                            # print("YYYY-", text, repeated_complement_tags)
+                tuple_word_list = self._written_block_features(number, gender, inflection, complement)
+                # update complement with given complement
+                text = ""
+                for dword, thword in tuple_word_list:
+                    d_vocalized = ""
+                    th_vocalized = ""
+                    if thword is not None:
+                        if i!=0:
+                            thword.thousand_power = i
+                            thword.attached = final_complement
+                            # generate thousands word
+                            thword.inflect()
+                    if thword is not None:
+                        if  thword.vocalized != "":
+                            th_vocalized = thword.vocalized
+                    if dword is not None:
+                        if th_vocalized!="" and dword.is_hidden:
+                            d_vocalized = ""
+                            if text :
+                                d_vocalized= dword.with_waw()
                         else:
-                            text += " " + thausands_word
+                            d_vocalized = dword.inflect()
+                            if text :
+                                d_vocalized= dword.with_waw()
+                    text = " ".join(filter(None,[text, d_vocalized, th_vocalized]))
 
+                if text:
                     items.append(text)
+                # complement_tags, repeated_complement_tags = self._prepare_complement_tags(number,
+                #                                                                           gender,
+                #                                                                           inflection,
+                #                                                                           complement,
+                #                                                                           final_complement
+                #                                                                           )
+                # if text:
+                #     if i != 0:
+                #         # inflect_tag =  complement_tags.get("inflection","مرفوع")
+                #         # number_tag =  complement_tags.get("number",1)
+                #         thausands_word = self._get_thausands_multiples_words(i, complement_tags)
+                #
+                #         if text == "<EMPTY>":
+                #             text = thausands_word
+                #         elif text.endswith("<REPEAT>"):
+                #             text = text.replace("و<REPEAT>", "")
+                #             repeated_thausands_word = self._get_thausands_multiples_words(i, repeated_complement_tags)
+                #
+                #             text += "" + WAW_JOINER.join([thausands_word, repeated_thausands_word])
+                #             # print("YYYY-", text, repeated_complement_tags)
+                #         else:
+                #             text += " " + thausands_word
+                #
+                #     items.append(text)
                 i -= 1
             string = WAW_JOINER.join(items)
         else:
@@ -514,30 +573,133 @@ class ModifiedArNumbers(ArNumbers):
         """
         if number >= 1000:
             return ((None, None), (None, None), (None, None))
-        unit  = number % 10
-        ten = (number % 100 )//10
+        # unit  = number % 10 if number != 10 else 10
+        # the number ten is considered as unit, in only one case (when number == 10)
+        unit  = number % 10 if number != 10 else 10
+        ten = (number % 100 )//10 if number != 10 else 0
         hundred = number //100
-        unit_dword = ArDigitWord(digit=unit,ten_power=0,
-                                 gender=gender,
-                                 inflection=inflection,
-                                 attached=complement,
-                                 is_vocalized=True,
-                                 )
-        unit_complement = ArThousandsWord()
-        ten_dword = ArDigitWord(digit=ten,ten_power=1,
-                                 gender=gender,
-                                 inflection=inflection,
-                                 attached=complement,
-                                 is_vocalized=True,
-                                 )
-        hundred_dword = ArDigitWord(digit=hundred,ten_power=2,
-                                    gender=gender,
-                                    inflection=inflection,
-                                    attached=complement,
-                                    is_vocalized=True,
-                                    )
+        unit_dword = None
+        unit_complement = None
+        ten_dword = None
+        ten_complement = None
+        hundred_dword = None
+        hundred_complement = None
+        if unit:
+            attached = complement
+            if ten == 1:
+                attached = True
+                if unit == 2:
+                    inflection = inflection
+                else:
+                    inflection = CASE_NSB
 
+            unit_dword = ArDigitWord(digit=unit,ten_power=0,
+                                     gender=gender,
+                                     inflection=inflection,
+                                     attached=attached,
+                                     is_vocalized=True,
+                                     )
+            if unit == 1:
+                number_tag = NumberTag.SINGULAR
+            elif unit == 2:
+                number_tag = NumberTag.DUAL
+            else:
+                number_tag = NumberTag.PLURAL
 
+            unit_complement = ArThousandsWord(
+                                # to be configured out of this function
+                                # thousand_power=thousand_power,
+                                inflection=CASE_JR,
+                                number_tag= number_tag,
+                                # attached, to be fixed later, when the external unt is given
+                                is_vocalized=True,
+                                )
+        if ten:
+
+            attached = complement
+            if ten == 1:
+                inflection = CASE_NSB
+                attached = True
+
+                # if unit == 0:
+                #     inflection = CASE_JR
+                #     attached = complement
+                # else:
+                #     inflection = CASE_NSB
+                #     attached = True
+            ten_dword = ArDigitWord(digit=ten,ten_power=1,
+                                     gender=gender,
+                                     inflection=inflection,
+                                     attached= attached,
+                                     is_vocalized=True,
+                                     )
+            cmp_inflection = inflection
+            cmp_number_tag = NumberTag.SINGULAR
+            if ten == 1:
+                cmp_inflection = CASE_JR
+                cmp_number_tag = NumberTag.PLURAL
+                if unit != 0:
+                    ten_dword.no_waw = True
+                # if unit == 0:
+                #     cmp_inflection = CASE_JR
+                #     cmp_number_tag = NumberTag.PLURAL
+                # else:
+                #     cmp_inflection = CASE_NSB
+                    # cmp_number_tag = NumberTag.SINGULAR
+            ten_complement = ArThousandsWord(
+                                # to be configured out of this function
+                                # thousand_power=thousand_power,
+                                inflection= cmp_inflection,
+                                number_tag=  cmp_number_tag,
+                                # attached, to be fixed later, when the external unt is given
+                                is_vocalized=True,
+                                )
+        if hundred:
+            hundred_dword = ArDigitWord(digit=hundred,ten_power=2,
+                                        gender=gender,
+                                        inflection=inflection,
+                                        attached=complement,
+                                        is_vocalized=True,
+                                        )
+            hundred_complement = ArThousandsWord(
+                                # to be configured out of this function
+                                # thousand_power=thousand_power,
+                                inflection=CASE_JR,
+                                number_tag= NumberTag.SINGULAR,
+                                # attached, to be fixed later, when the external unt is given
+                                is_vocalized=True,
+                                )
+        # filter the complement to be used
+        ############################
+        ##
+        # tens | units | Hund.| used complements
+        # 0    |    0  | 0   |  None
+        # 0    |    0  | 1   |  hundred complement
+        # 0    |    1  | 0   | unit complement
+        # 0    |    1  | 1   | Both if unit in (1,2) else unit complement
+        #----------------------
+        # 1    |    0  | 0   | ten complement
+        # 1    |    0  | 1   | ten complement
+        # 1    |    1  | 0   | ten complement
+        # 1    |    1  | 1   | ten complement
+        print(hundred_complement)
+        if ten:
+            unit_complement =  None
+            hundred_complement = None
+        elif unit:
+            if unit > 2:
+                hundred_complement = None
+            elif 1<=unit<=2:
+                # if unit and complement hide unit
+                unit_dword.hide()
+            ten_complement = None
+        # else:
+        #     unit_complement = None
+        #     ten_complement = None
+
+        nword_list = ((hundred_dword, hundred_complement), (unit_dword, unit_complement), (ten_dword, ten_complement), )
+        print(nword_list)
+        return nword_list
         tags = {"gender": gender, "inflection": inflection,
                 # "attached": complement
                 }
