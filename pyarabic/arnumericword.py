@@ -3,10 +3,12 @@ from abc import ABC, abstractmethod
 from typing_extensions import override
 
 from pyarabic.number_const import NumberTag
+from .araby import is_vocalized
+
 try:
     import araby
     import number_const as nbconst
-    from numberhelper import ArNumberHelper
+    from numberhelper import ArNumberHelper, ModifiedNumberHelper
 
 except ImportError:
     from . import araby
@@ -233,7 +235,7 @@ class AbstractNumericWord(ABC):
         return self.hidden
 
     def __str__(self):
-        return self.vocalized if self.is_vocalized else self.word
+        return self.vocalized  if self.is_vocalized else self.word
 
     def __repr__(self):
         return (
@@ -243,8 +245,10 @@ class AbstractNumericWord(ABC):
             f"number_tag={self.number_tag}, "
             f"inflection={self.inflection}, "
             f"is_vocalized={self.is_vocalized}, "
-            f"attached={self.attached})"
-            f"Lemma={self.lemma})"
+            f"attached={self.attached},"
+            f"vocalized='{self.vocalized}',"
+            f"word='{self.word}',"
+            ")"
         )
 
 class ArDigitWord(AbstractNumericWord):
@@ -255,7 +259,7 @@ class ArDigitWord(AbstractNumericWord):
         ten_power=0,
         gender=GENDER_ML,
         inflection=CASE_RF3,
-        is_vocalized=False,
+        is_vocalized=True,
         attached=False,
         lemma_variant="",
     ):
@@ -269,7 +273,7 @@ class ArDigitWord(AbstractNumericWord):
 
         self.digit = digit
         self.ten_power = ten_power
-        self.nbhelper = numberhelper.ArNumbersHelper()
+        self.nbhelper = numberhelper.ModifiedNumberHelper()
         if lemma_variant:
             self.lemma = lemma_variant
         else:
@@ -386,7 +390,7 @@ class ArThousandsWord(AbstractNumericWord):
         self._thousand_power = thousand_power
         # use costomized lemma, or a variant firstly,
         #  or, the lemma is extracted from constant for digits
-        self.nbhelper = numberhelper.ArNumbersHelper()
+        self.nbhelper = numberhelper.ModifiedNumberHelper()
 
         if lemma_variant:
             self.lemma = lemma_variant
@@ -453,7 +457,8 @@ class ModifiedArNumbers(ArNumbers):
         super().__init__(gender=gender,
                        case=case,
                        type=type,
-                       with_counted_noun = with_counted_noun)
+                       with_counted_noun = with_counted_noun
+                    )
 
     @override
     def _int2str(self, number_str):
@@ -555,6 +560,7 @@ class ModifiedArNumbers(ArNumbers):
         else:
             string = self._get_zero_word()
             # string = u'صفر'
+
         if not self.vocalized:
             return araby.strip_tashkeel(string)
         else:
@@ -584,18 +590,21 @@ class ModifiedArNumbers(ArNumbers):
         ten_complement = None
         hundred_dword = None
         hundred_complement = None
+
         if unit:
+            unit_inflection = inflection
+            cmp_inflection = inflection
             attached = complement
             if ten == 1:
                 attached = True
                 if unit == 2:
-                    inflection = inflection
+                    unit_inflection = inflection
                 else:
-                    inflection = CASE_NSB
+                    unit_inflection = CASE_NSB
 
             unit_dword = ArDigitWord(digit=unit,ten_power=0,
                                      gender=gender,
-                                     inflection=inflection,
+                                     inflection= unit_inflection,
                                      attached=attached,
                                      is_vocalized=True,
                                      )
@@ -605,11 +614,12 @@ class ModifiedArNumbers(ArNumbers):
                 number_tag = NumberTag.DUAL
             else:
                 number_tag = NumberTag.PLURAL
+                cmp_inflection = CASE_JR
 
             unit_complement = ArThousandsWord(
                                 # to be configured out of this function
                                 # thousand_power=thousand_power,
-                                inflection=CASE_JR,
+                                inflection=cmp_inflection,
                                 number_tag= number_tag,
                                 # attached, to be fixed later, when the external unt is given
                                 is_vocalized=True,

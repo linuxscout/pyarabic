@@ -437,12 +437,11 @@ class NumberTestCase(unittest.TestCase):
         """11 and 12 were already correct and must not move with the swap."""
         converter = arw.ModifiedArNumbers()
         converter.enable_vocalization()
-        converter.vocalized = True
         numbers = [0,1,2,3,10,11,12,16,20,21,22,25,95,100,101,102,103,110,111,112,118,
                    100000,300000,
                    102000, 202000, 1985]
         for n in numbers:
-            nword = self.masculine._int2str(str(n))
+            nword = converter.int2str(str(n))
             print(f"({n}, '{nword}')")
 
 
