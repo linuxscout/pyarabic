@@ -221,13 +221,14 @@ class TestArDigitWord(unittest.TestCase):
 
         combinitions = test_cases
         for (digit, ten_power, is_vocalized, gender,  lemma) in combinitions:
-            dword = ArDigitWord(
-                digit=digit,
-                ten_power= ten_power,
-                gender=gender,
-                is_vocalized=is_vocalized,
-            )
-            self.assertEqual(dword.lemma, lemma, f"A ({dword.digit},{dword.ten_power},'{dword.lemma}', {is_vocalized}, {gender}),")
+            with self.subTest(digit=digit, th_power=ten_power):
+                dword = ArDigitWord(
+                    digit=digit,
+                    ten_power= ten_power,
+                    gender=gender,
+                    is_vocalized=is_vocalized,
+                )
+                self.assertEqual(dword.lemma, lemma, f"A ({dword.digit},{dword.ten_power},'{dword.lemma}', {is_vocalized}, {gender}),")
 
     @unittest.skip("skip test")
     def test_generate_test_cases_inflect(self):
@@ -271,26 +272,27 @@ class TestArDigitWord(unittest.TestCase):
 
         for number, gender, inflection, attached, vocalized_word, correct in test_cases[:20]:
             # digit, ten_power = self.separate(number)
-            if number == 0:
-                ten_power, digit = 0,0
-            else:
-                ten_power = int(log10(number))
-                digit = number // 10**ten_power
-            _gender  = self.digit.nbhelper.map_gender_to_int(gender)
-            _attached = True if attached == "مضاف" else False
-            _inflection = self.digit.nbhelper.map_inflection_to_int(inflection)
+            with self.subTest(number=number, gender=gender):
+                if number == 0:
+                    ten_power, digit = 0,0
+                else:
+                    ten_power = int(log10(number))
+                    digit = number // 10**ten_power
+                _gender  = self.digit.nbhelper.map_gender_to_int(gender)
+                _attached = True if attached == "مضاف" else False
+                _inflection = self.digit.nbhelper.map_inflection_to_int(inflection)
 
-            dword = ArDigitWord(
-                digit=digit,
-                ten_power= ten_power,
-                gender=_gender,
-                is_vocalized=True,
-                attached=_attached,
-                inflection=_inflection,
-            )
-            infl = dword.inflect()
-            self.assertEqual(dword.vocalized, vocalized_word,
-                             f"({dword.digit*10**dword.ten_power}, '{gender}', '{inflection}', '{attached}', '{infl}'),")
+                dword = ArDigitWord(
+                    digit=digit,
+                    ten_power= ten_power,
+                    gender=_gender,
+                    is_vocalized=True,
+                    attached=_attached,
+                    inflection=_inflection,
+                )
+                infl = dword.inflect()
+                self.assertEqual(dword.vocalized, vocalized_word,
+                                 f"({dword.digit*10**dword.ten_power}, '{gender}', '{inflection}', '{attached}', '{infl}'),")
 
 
 
@@ -340,13 +342,14 @@ class TestArThousandsWord(unittest.TestCase):
 
         combinitions = test_cases
         for (digit, th_power, is_vocalized, gender,  lemma) in combinitions:
-            dword = ArThousandsWord(
-                digit=digit,
-                thousand_power= th_power,
-                gender=gender,
-                is_vocalized=is_vocalized,
-            )
-            self.assertEqual(dword.lemma, lemma, f"A ({dword.digit},{dword.thousand_power},'{dword.lemma}', {is_vocalized}, {gender}),")
+            with self.subTest(digit=digit, th_power=th_power):
+                dword = ArThousandsWord(
+                    digit=digit,
+                    thousand_power= th_power,
+                    gender=gender,
+                    is_vocalized=is_vocalized,
+                )
+                self.assertEqual(dword.lemma, lemma, f"A ({dword.digit},{dword.thousand_power},'{dword.lemma}', {is_vocalized}, {gender}),")
 
     @unittest.skip("Used only to generate test case for inflection")
     def test_generate_test_cases_inflect(self):

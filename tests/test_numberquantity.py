@@ -5,17 +5,8 @@ import pyarabic.araby as araby
 import pyarabic.number as nb
 import pyarabic.numberquantity as nq
 import pyarabic.number_const as nbconst
-from fixtures.textnumber_cases import *
-# NUMERIC = "number"
-# MASCULINE="masculine"
-# FEMININE = "feminine"
-# CASE_MARFOU3 = "مرفوع"
-# UNVOCALIZED = "unvocalized"
-# VOCALIZED = "vocalized"
-# CORRECT = True
-# INCORRECT = False
-#
-# TestData_GROUPS = {}
+from fixtures.numberquantity_cases import *
+
 class NumberQuantityTestCase(unittest.TestCase):
     """Tests for `number.py`."""
     def setUp(self):
