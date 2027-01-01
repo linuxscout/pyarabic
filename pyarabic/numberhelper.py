@@ -411,6 +411,89 @@ class ModifiedNumberHelper(ArNumbersHelper):
         Get word value by tag
         """
         gender = tags.get("gender",GENDER_ML)
+        gender = self.map_gender_to_int(gender)
+        inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
+        attached = tags.get("attached", False)
+        variant = tags.get("variant", False)
+        stems = {
+             0: {"vocalized": "", "unvocalized": ""},
+            # 0: {"vocalized": "صِفْر", "unvocalized": "صفر"},
+            1: {"مؤنث": "وَاحِد", "unvocalized": "واحد"},
+            2: {"vocalized": "اِثْن", "unvocalized": "اثن"},
+            3: {"vocalized": "ثَلَاث", "unvocalized": "ثلاث"},
+            4: {"vocalized": "أَرْبَع", "unvocalized": "أربع"},
+            5: {"vocalized": "خَمْس", "unvocalized": "خمس"},
+            6: {"vocalized": "سِتّ", "unvocalized": "ست"},
+            7: {"vocalized": "سَبْع", "unvocalized": "سبع"},
+            8: {"vocalized": "ثَمَان", "unvocalized": "ثمان"},
+            9: {"vocalized": "تِسْع", "unvocalized": "تسع"},
+        }
+        stems2 = {
+                1: {"m": "وَاحِد", "f": "إِحْدَى", "m1":"أَحَد", "f1":"وَاحِدَة"},
+                2: {"m": "اِثْنَانِ", "f": "اِثْنَتَانِ"},
+                3: {"m": "ثَلَاثَة", "f": "ثَلَاث"},
+                4: {"m": "أَرْبَعَة", "f": "أَرْبَع"},
+                5: {"m": "خَمْسَة", "f": "خَمْس"},
+                6: {"m": "سِتَّة", "f": "سِتّ"},
+                7: {"m": "سَبْعَة", "f": "سَبْع"},
+                8: {"m": "ثَمَانِيَة", "f": "ثَمَانِي"},
+                9: {"m": "تِسْعَة", "f": "تِسْع"},
+                10: {"m": "عَشَرَة", "f": "عَشْر"},
+              }
+        suffixes_table  = {
+            nbconst.InflectionTag.MARFOU3:{
+            True:araby.DAMMA,
+            False: araby.DAMMATAN,
+            },
+            nbconst.InflectionTag.MANSOUB: {
+                True: araby.FATHA,
+                False: araby.FATHATAN,
+            },
+            nbconst.InflectionTag.MAJROUR: {
+                True: araby.KASRA,
+                False: araby.KASRATAN,
+            },
+        }
+
+        key = "m" if  gender == nbconst.GenderTag.MASCULINE else "f"
+        if variant == 1:
+            key  += "1"
+        word = stems2.get(number, {}).get(key, "")
+
+        if not word:
+            return word
+
+        if number == 2 :
+            if inflection == nbconst.InflectionTag.MARFOU3:
+                word.replace(araby.YEH, araby.ALEF)
+            if attached:
+                if word.endswith(araby.NOON + araby.KASRA):
+                    word = word[:-2]
+
+            return word
+        elif number == 1:
+            if gender == GENDER_FM:
+                # invariant word
+                return word
+            elif variant:
+                return word
+
+        elif number == 8 and gender == GENDER_FM :
+           if inflection == nbconst.InflectionTag.MARFOU3:
+               word +=  araby.KASRATAN
+               return word
+        # all other cases
+        suffix = suffixes_table.get(inflection,{}).get(attached,"")
+        word += suffix
+        return word
+
+
+    @override
+    def _get_unit_word_by_tagsOLD(self, number, tags={}, vocalized=False):
+        """
+        Get word value by tag
+        """
+        gender = tags.get("gender",GENDER_ML)
         inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
         attached = tags.get("attached", False)
         variant = tags.get("variant", False)
