@@ -26,6 +26,12 @@ class NormalizeTestCase(unittest.TestCase):
         for code in itertools.chain(range(0x0898, 0x08A0), range(0x08C9, 0x08D3)):
             self.assertEqual(normalize.strip_quranic_marks(u"كَلِمَةٌ" + chr(code)), u"كَلِمَةٌ", hex(code))
 
+    def test_strip_quranic_marks_open_tanween(self):
+        """Test strip_quranic_marks writes the open tanween as the usual tanween"""
+        self.assertEqual(normalize.strip_quranic_marks(u"كِتَٰب\u08F1"), u"كِتَٰبٌ")
+        self.assertEqual(normalize.strip_quranic_marks(u"سَمِيع\u08F0ا"), u"سَمِيعًا")
+        self.assertEqual(normalize.strip_quranic_marks(u"عَلِيم\u08F2"), u"عَلِيمٍ")
+
     def test_strip_quranic_marks_sajdah_overline(self):
         """Test strip_quranic_marks removes the overline over the words of a sajdah verse"""
         # 96:19 in the Quran Academy text, where وَٱسۡجُدۡ is overlined
@@ -36,6 +42,7 @@ class NormalizeTestCase(unittest.TestCase):
         """Test strip_quranic_marks does not change standard text"""
         for text in [u"القرآن الكريم آية آمنوا",  # Alef Madda as a letter
                      u"الْقُرْآنُ",
+                     u"كِتَابٌ مُبِينٌ سَمِيعًا عَلِيمٍ",  # tanween
                      u"عَلَىٰ هٰذا الرَّحْمٰنُ",     # Small Alef alone
                      u"سألَ",
                      u""]:

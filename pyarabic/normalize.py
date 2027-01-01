@@ -216,6 +216,12 @@ QURANIC_MARKS = r"[\u0305\u0610-\u061A\u0653\u06D6-\u06ED\u0898-\u089F\u08C9-\u0
 QURANIC_MARKS_PATTERN = re.compile(r"^%s+(?: |$)| %s+(?= |$)|%s"
                                    % (QURANIC_MARKS, QURANIC_MARKS, QURANIC_MARKS),
                                    re.MULTILINE)
+# Open tanween, which Unicode names successive fathatan, dammatan and
+# kasratan, is written as the usual tanween
+QURANIC_HARAKAT = {u"\u08F0": arabconst.FATHATAN,
+                   u"\u08F1": arabconst.DAMMATAN,
+                   u"\u08F2": arabconst.KASRATAN}
+QURANIC_HARAKAT_TABLE = str.maketrans(QURANIC_HARAKAT)
 # Alef with Madda used as a prolongation (madd) sign in Uthmani text:
 # before a Hamza, or at the end of a word
 MADD_ALEF_PATTERN = re.compile(r"%s(?=[%s]|[^\u0621-\u064A]|$)"
@@ -232,6 +238,7 @@ def strip_quranic_marks(text):
           letters, small Waw and small Yeh, end of ayah, rub el hizb and
           sajdah signs, and the overline drawn over the words of a sajdah
           verse.
+        - Open tanween becomes tanween: كِتَٰبࣱ -> كِتَٰبٌ
         - Alef Wasla becomes Alef: ٱ -> ا
         - Small Alef with Maddah becomes Alef: ٰٓ -> ا
         - Alef with Madda used as a prolongation sign, before a Hamza or
@@ -263,6 +270,7 @@ def strip_quranic_marks(text):
     text = text.replace(arabconst.ALEF_WASLA, arabconst.ALEF)
     text = TATWEEL_CARRIER_PATTERN.sub('', text)
     text = text.replace(arabconst.SMALL_ALEF + arabconst.MADDA_ABOVE, arabconst.ALEF)
+    text = text.translate(QURANIC_HARAKAT_TABLE)
     text = QURANIC_MARKS_PATTERN.sub('', text)
     text = MADD_ALEF_PATTERN.sub(arabconst.ALEF, text)
     text = text.replace(arabconst.ALEF + arabconst.SUKUN, arabconst.ALEF)
