@@ -780,6 +780,14 @@ if `source = all`, then all digits contained in the text will be
 normalized into `out` writing system. Otherwise digits written in
 `source` will be normalized without affecting the rest of the digits.
 
+Full-width digits (０１２３４５６７８９), as in Chinese and Japanese text, are an
+input source only: they can be converted to west, east or persian
+digits, but cannot be chosen as `out`. `source='all'` converts the digits
+of all the sources, full-width digits too, so that a number such as
+１２.５ is read as one number by `tokenize()` and the other functions,
+and `source='fullwidth'` converts the full-width digits alone. Only digits
+change: full-width punctuation, such as the full stop ．, is kept.
+
 Uniformize Arabic digits normalize_digits(nd_text, source=\'all\',
 out=\'east\')
 
@@ -790,6 +798,8 @@ out=\'east\')
 '0123456789 0123456789 123456789'
 >>> pyarabic.trans.normalize_digits(text, source='persian', out='west')
 '0123456789 ٠١٢٣٤٥٦٧٨٩ 123456789'
+>>> pyarabic.trans.normalize_digits(u'السعر １２.５ دينار', source='all', out='west')
+'السعر 12.5 دينار'
 ```
 
 # وظائف قلب النصوص

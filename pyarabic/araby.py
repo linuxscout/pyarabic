@@ -28,10 +28,6 @@ from __future__ import (
 )
 import re
 import unicodedata
-try:
-    unichr
-except NameError:
-    unichr = chr
 if __name__ == "__main__":
     import stack
 else:
@@ -371,7 +367,7 @@ ARABIC_RANGE = re.compile(
 # Space fixes
 FIX_SPACES_PAT = re.compile(r'\s*([?؟!.,،:]+(?:\s+[?؟!.,،:]+)*)\s*', re.UNICODE)
 
-DIACRITICS = [unichr(x) for x in range(0x0600, 0x06ff) if unicodedata.category(unichr(x)) == "Mn"]
+DIACRITICS = [chr(x) for x in range(0x0600, 0x06ff) if unicodedata.category(chr(x)) == "Mn"]
 #~ \u0610   ARABIC SIGN SALLALLAHOU ALAYHE WASSALLAM
 #~ \u0611   ARABIC SIGN ALAYHE ASSALLAM
 #~ \u0612   ARABIC SIGN RAHMATULLAH ALAYHE
@@ -612,13 +608,7 @@ def arabicrange():
     """
     mylist = []
     for i in range(0x0600, 0x00653):
-        try:
-            mylist.append(unichr(i))
-        except NameError:
-            # python 3 compatible
-            mylist.append(chr(i))
-        except ValueError:
-            pass
+        mylist.append(chr(i))
     return mylist
 
 
