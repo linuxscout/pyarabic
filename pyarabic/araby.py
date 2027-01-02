@@ -1461,7 +1461,7 @@ def vocalized_similarity(word1, word2):
 # ~ mylist = [x for x in mylist if x]
 # ~ return mylist
 
-def sentence_tokenize(text):
+def sentence_tokenize(text, split_clauses=True):
     u"""
     Tokenize text into sentences.
 
@@ -1471,12 +1471,21 @@ def sentence_tokenize(text):
         >>> print(tokens)
         ‎‎['العربية لغة جميلة.', 'والبلاد بعيدة،', 'والشوق زائد']
 
+        >>> tokens = araby.sentence_tokenize(text, split_clauses=False)
+        >>> print(tokens)
+        ['العربية لغة جميلة.', 'والبلاد بعيدة، والشوق زائد']
+
     @param text: the input text.
     @type text: unicode.
+    @param split_clauses: split after commas, colons and semicolons too (default: True).
+    @type split_clauses: bool.
     @return: list of sentences.
     @rtype: list.
     """
-    text = re.sub(u"([.,:;،؛؟?!\n]+?)([\n\t\r ])+",r"\1<SPLIT>", text, flags=re.UNICODE)
+    marks = u".؟?!\n"
+    if split_clauses:
+        marks += u",:;،؛"
+    text = re.sub(u"([%s]+?)([\n\t\r ])+" % marks, r"\1<SPLIT>", text, flags=re.UNICODE)
     sentences = re.split("<SPLIT>", text)
     # white space after the last mark is not a sentence
     if len(sentences) > 1 and not sentences[-1]:

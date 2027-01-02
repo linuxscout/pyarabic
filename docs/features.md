@@ -463,6 +463,9 @@ as a mention. A special token is not made of Arabic letters only, so
 >>> sentences  = araby.sentence_tokenize(text)
 >>> print(sentences)
 ['العربية لغة جميلة.', 'والبلاد بعيدة،', 'والشوق زائد']
+>>> sentences  = araby.sentence_tokenize(text, split_clauses=False)
+>>> print(sentences)
+['العربية لغة جميلة.', 'والبلاد بعيدة، والشوق زائد']
 ```
 
 - تفريق النص إلى كلمات ومواضعها Tokenize text into tokens with location.
