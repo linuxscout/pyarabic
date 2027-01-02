@@ -29,6 +29,22 @@ except:
 #{ Indivudual Functions
 ######################################################################
 
+# ``ALEFAT`` holds every letter written in the shape of an Alef. Two of them
+# are not Hamza forms and must not become a bare Alef: Alef Maksura (ى) and the
+# superscript Alef (ٰ) change the word when they are (على would become علا).
+# Alef Wasla is folded on purpose, as ``strip_quranic_marks`` does.
+#
+# The pattern lives here rather than in the public ``ALEFAT_PATTERN``, whose
+# behaviour code outside this module may rely on.
+HAMZA_ALEFAT_PATTERN = re.compile(
+    u"[" + u"".join(
+        letter
+        for letter in arabconst.ALEFAT
+        if letter not in (arabconst.ALEF_MAKSURA, arabconst.SMALL_ALEF)
+    ) + u"]",
+    re.UNICODE,
+)
+
 #--------------------------------------
 def strip_tashkeel(text):
     """Strip vowel from a text and return a result text.
@@ -142,7 +158,11 @@ def normalize_hamza(text):
     The converted letters are :
         - The converted lettersinto HAMZA are: WAW_HAMZA,YEH_HAMZA
         - The converted lettersinto ALEF are: ALEF_MADDA,
-        ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW ,HAMZA_ABOVE, HAMZA_BELOW
+        ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW ,HAMZA_ABOVE, HAMZA_BELOW,
+        ALEF_WASLA
+
+    Alef Maksura and the superscript Alef are Alef-shaped letters but not
+    Hamza forms, so they are left as they are.
 
     Example:
         >>> text=u"أهؤلاء من أولئكُ"
@@ -154,7 +174,7 @@ def normalize_hamza(text):
     @return: return a converted text.
     @rtype: unicode.
     """
-    text = arabconst.ALEFAT_PATTERN.sub(arabconst.ALEF, text)
+    text = HAMZA_ALEFAT_PATTERN.sub(arabconst.ALEF, text)
     return arabconst.HAMZAT_PATTERN.sub(arabconst.HAMZA, text)
 
 #--------------------------------------
@@ -644,6 +664,7 @@ def normalize_searchtext(text):
     """Normalize input text and return a result text.
     Normalize a text by :
         - strip tashkeel
+        - drop the superscript Alef
         - strip tatweel
         - normalize  Hamza
         - normalize Lam Alef.
@@ -659,6 +680,10 @@ def normalize_searchtext(text):
     @rtype: unicode.
     """
     text = strip_tashkeel(text)
+    # The superscript Alef is not a vowel, so ``strip_tashkeel`` keeps it, and
+    # it is not a Hamza form either. Drop it here, so a word written with it
+    # still matches the same word written without it (هٰذا matches هذا).
+    text = text.replace(arabconst.SMALL_ALEF, u"")
     text = strip_tatweel(text)
     text = normalize_lamalef(text)
     text = normalize_spellerrors(text)
