@@ -6,13 +6,15 @@ import pyarabic.arnumericword as arw
 from fixtures.number_cases import  *
 
 
-
+# @unittest.skip("skip test")
 class NumberTestCase(unittest.TestCase):
     """Tests for `number.py`."""
     def setUp(self):
         self.masculine = arw.ModifiedArNumbers()
         self.feminine = arw.ModifiedArNumbers()
         self.feminine.set_feminine()
+        self.feminine.disable_counted_noun()
+        self.masculine.disable_counted_noun()
         self.test_data = TestData_GROUPS
 
     def compare(self,gender, number, words, message=None, expected_match=True):
@@ -28,17 +30,17 @@ class NumberTestCase(unittest.TestCase):
                 with self.subTest(gender=gender,
                                   number=number):
                     self.compare(gender, number,words, group, expected)
-    @unittest.skip("Skip test")
+    # @unittest.skip("Skip test")
     def test_gender_unvocalized_marfou3(self):
         self.feminine.set_format(1)
         self.masculine.set_format(1)
         samples_groups = TestData_GROUPS
         self.check_set(samples_groups)
 
-    @unittest.skip("Skip test")
+    # @unittest.skip("Skip test")
     def test_gender_unvocalized_mansoub(self):
-        self.feminine.set_format(2)
-        self.masculine.set_format(2)
+        self.feminine.set_mansoub()
+        self.masculine.set_mansoub()
         samples_groups = TestData_mansoub_GROUPS
         self.check_set(samples_groups)
 
@@ -91,7 +93,8 @@ class NumberTestCase(unittest.TestCase):
         converter.enable_vocalization()
         numbers = [0,1,2,3,10,11,12,16,20,21,22,25,95,100,101,102,103,110,111,112,118,
                    100000,300000,
-                   102000, 202000, 1985]
+                   102000, 202000, 1985,
+                   13000]
         for n in numbers:
             nword = converter.int2str(str(n))
             print(f"({n}, '{nword}')")

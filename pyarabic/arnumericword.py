@@ -261,7 +261,7 @@ class ArDigitWord(AbstractNumericWord):
         inflection=CASE_RF3,
         is_vocalized=True,
         attached=False,
-        lemma_variant="",
+        lemma_variant=0,
     ):
         super().__init__(
             gender=gender,
@@ -274,10 +274,8 @@ class ArDigitWord(AbstractNumericWord):
         self.digit = digit
         self.ten_power = ten_power
         self.nbhelper = numberhelper.ModifiedNumberHelper()
-        if lemma_variant:
-            self.lemma = lemma_variant
-        else:
-            self.lemma = self.get_lemma()
+        self.lemma_variant = lemma_variant
+        self.lemma = self.get_lemma()
         # used to avoid waw on 10 with 11 to 19
         self.no_waw = False
 
@@ -309,15 +307,17 @@ class ArDigitWord(AbstractNumericWord):
         """
         number = int(self.digit) * 10**(self.ten_power)
         tags_new = self.get_tags()
-        tags_new["inflection"] = self.nbhelper.map_inflection(self.inflection)
-        tags_new["gender"] = self.nbhelper.map_gender(self.gender)
+        tags_new["inflection"] = self.inflection
+        # tags_new["inflection"] = self.nbhelper.map_inflection(self.inflection)
+        tags_new["variant"] = self.lemma_variant
+        # tags_new["gender"] = self.nbhelper.map_gender(self.gender)
         nword  = self.lemma
-        if number >= 100:
+        if self.ten_power == 2:
             nword = self.nbhelper._get_hundreds_word_by_tags(number, tags_new, vocalized=True)
-        elif number >= 10:
+        elif self.ten_power == 1:
             nword = self.nbhelper._get_tens_word_by_tags(number, tags_new, vocalized=True)
         # working on
-        elif number < 10:
+        elif self.ten_power == 0:
             nword = self.nbhelper._get_unit_word_by_tags(number, tags_new, vocalized=True)
         self.vocalized = nword
         self.word = araby.strip_tashkeel(nword)
@@ -333,22 +333,22 @@ class ArDigitWord(AbstractNumericWord):
             "inflection": "مرفوع", #CASE_RF3
             "is_vocalized": True,
             "attached": False,
-            "gender":  #GENDER_ML,
-                "مؤنث",
+            "gender":  self.gender,
             "number_tag": 0,
+            "variant": self.lemma_variant,
         }
         if number >= 100:
             nword = self.nbhelper._get_hundreds_word_by_tags(number, tags, True)
-        elif number >= 10:
+        elif number > 10:
             nword = self.nbhelper._get_tens_word_by_tags(number, tags, True)
         # working on
-        elif number < 10:
+        elif number <= 10:
             nword = self.nbhelper._get_unit_word_by_tags(number, tags, True)
         return nword
 
     def with_waw(self):
         if not self.no_waw:
-            return araby.WAW + araby.FATHA + self.vocalized
+            return araby.WAW +araby.FATHA+ self.vocalized
         else:
             return self.vocalized
 
@@ -506,28 +506,33 @@ class ModifiedArNumbers(ArNumbers):
                 tuple_word_list = self._written_block_features(number, gender, inflection, complement)
                 # update complement with given complement
                 text = ""
+
                 for dword, thword in tuple_word_list:
                     d_vocalized = ""
                     th_vocalized = ""
+
                     if thword is not None:
-                        if i!=0:
+                        if i != 0:
                             thword.thousand_power = i
                             thword.attached = final_complement
-                            # generate thousands word
                             thword.inflect()
-                    if thword is not None:
-                        if  thword.vocalized != "":
-                            th_vocalized = thword.vocalized
+
+                        th_vocalized = thword.vocalized
+
                     if dword is not None:
-                        if th_vocalized!="" and dword.is_hidden:
-                            d_vocalized = ""
-                            if text :
-                                d_vocalized= dword.with_waw()
+                        if th_vocalized and dword.is_hidden:
+                            if text:
+                                d_vocalized = dword.with_waw()
                         else:
                             d_vocalized = dword.inflect()
-                            if text :
-                                d_vocalized= dword.with_waw()
-                    text = " ".join(filter(None,[text, d_vocalized, th_vocalized]))
+                            if text:
+                                d_vocalized = dword.with_waw()
+
+                    text = " ".join(filter(None, [
+                        text,
+                        d_vocalized,
+                        th_vocalized,
+                    ]))
 
                 if text:
                     items.append(text)
@@ -565,7 +570,7 @@ class ModifiedArNumbers(ArNumbers):
             return araby.strip_tashkeel(string)
         else:
             # adjust all waw harakat
-            string = string.replace(WAW_JOINER, WAW_JOINER + araby.FATHA)
+            string = string.replace(WAW_JOINER+araby.FATHA+" ", WAW_JOINER+araby.FATHA)
         return string
 
 
@@ -590,8 +595,11 @@ class ModifiedArNumbers(ArNumbers):
         ten_complement = None
         hundred_dword = None
         hundred_complement = None
-
+        unit_variant = 0
         if unit:
+            if unit == 1 and gender == GENDER_FM:
+                if number == 1 or ten == 0:
+                    unit_variant = 1
             unit_inflection = inflection
             cmp_inflection = inflection
             attached = complement
@@ -599,6 +607,8 @@ class ModifiedArNumbers(ArNumbers):
                 attached = True
                 if unit == 2:
                     unit_inflection = inflection
+                if unit == 1 and gender == GENDER_ML:
+                    unit_variant = 1
                 else:
                     unit_inflection = CASE_NSB
 
@@ -607,6 +617,7 @@ class ModifiedArNumbers(ArNumbers):
                                      inflection= unit_inflection,
                                      attached=attached,
                                      is_vocalized=True,
+                                     lemma_variant=unit_variant,
                                      )
             if unit == 1:
                 number_tag = NumberTag.SINGULAR
@@ -643,11 +654,12 @@ class ModifiedArNumbers(ArNumbers):
                                      attached= attached,
                                      is_vocalized=True,
                                      )
-            cmp_inflection = inflection
+            cmp_inflection = CASE_NSB
             cmp_number_tag = NumberTag.SINGULAR
             if ten == 1:
-                cmp_inflection = CASE_JR
-                cmp_number_tag = NumberTag.PLURAL
+                # this case is handled as unit (number == 10 as unit)
+                # cmp_inflection = CASE_JR
+                # cmp_number_tag = NumberTag.PLURAL
                 if unit != 0:
                     ten_dword.no_waw = True
                 # if unit == 0:
@@ -668,7 +680,8 @@ class ModifiedArNumbers(ArNumbers):
             hundred_dword = ArDigitWord(digit=hundred,ten_power=2,
                                         gender=gender,
                                         inflection=inflection,
-                                        attached=complement,
+                                        # attached or not, will be decided later
+                                        # attached= attached,
                                         is_vocalized=True,
                                         )
             hundred_complement = ArThousandsWord(
@@ -692,23 +705,29 @@ class ModifiedArNumbers(ArNumbers):
         # 1    |    0  | 1   | ten complement
         # 1    |    1  | 0   | ten complement
         # 1    |    1  | 1   | ten complement
-        print(hundred_complement)
+        # print(hundred_complement)
         if ten:
             unit_complement =  None
             hundred_complement = None
+            if hundred_dword:
+                hundred_dword.attached = False
         elif unit:
             if unit > 2:
                 hundred_complement = None
+                if hundred_dword:
+                    hundred_dword.attached = False
             elif 1<=unit<=2:
                 # if unit and complement hide unit
                 unit_dword.hide()
             ten_complement = None
-        # else:
+        else:
+            if hundred_dword:
+                hundred_dword.attached = complement
         #     unit_complement = None
         #     ten_complement = None
 
         nword_list = ((hundred_dword, hundred_complement), (unit_dword, unit_complement), (ten_dword, ten_complement), )
-        print(nword_list)
+        # print(nword_list)
         return nword_list
         tags = {"gender": gender, "inflection": inflection,
                 # "attached": complement

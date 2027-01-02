@@ -1,5 +1,6 @@
 from typing_extensions import override
 
+from tests.test_araby import ArabyTestCase
 from . import araby
 from . import number_const as nbconst
 from .number_const import (
@@ -204,7 +205,9 @@ class ArNumbersHelper:
         Get word value by tag
         """
         # gender = tags.get("gender",1)
-        inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
+        inflection = tags.get("inflection",CASE_RF3)
+        inflection = self.map_inflection_to_int(inflection)
+        variant = tags.get("variant", 0)
         attached = tags.get("attached", False)
         stems = {
             0: {"vocalized": "", "unvocalized": ""},
@@ -223,7 +226,7 @@ class ArNumbersHelper:
             return word
         # feminin no effect
         hundred = "مِئَة"
-        if inflection == nbconst.InflectionTag.MARFOU3:
+        if inflection == CASE_RF3:
             if number == 100:
                 suffix = araby.DAMMA if attached else araby.DAMMATAN
             elif number == 200:
@@ -232,7 +235,7 @@ class ArNumbersHelper:
                 suffix = araby.DAMMA + hundred
                 suffix += araby.KASRA if attached else araby.KASRATAN
             word += suffix
-        elif inflection == nbconst.InflectionTag.MANSOUB:
+        elif inflection == CASE_NSB:
             if number == 100:
                 suffix = araby.FATHA if attached else araby.FATHATAN
             elif number == 200:
@@ -241,7 +244,7 @@ class ArNumbersHelper:
                 suffix = araby.FATHA + hundred
                 suffix += araby.KASRA if attached else araby.KASRATAN
             word += suffix
-        elif inflection == nbconst.InflectionTag.MAJROUR:
+        elif inflection == CASE_JR:
             if number == 100:
                 suffix = araby.KASRA if attached else araby.KASRATAN
             elif number == 200:
@@ -261,7 +264,8 @@ class ArNumbersHelper:
         Get word value by tag
         """
         gender = tags.get("gender",1)
-        inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
+        inflection = tags.get("inflection", CASE_RF3)
+        inflection = self.map_inflection_to_int(inflection)
         attached = tags.get("attached", False)
         number_tag = tags.get("number_tag", nbconst.NumberTag.SINGULAR)
         stems = {
@@ -278,7 +282,7 @@ class ArNumbersHelper:
             word = stems.get(number, {}).get("plural")
         # feminin no effect
 
-        if inflection == nbconst.InflectionTag.MARFOU3:
+        if inflection == CASE_RF3:
             if number_tag == 1:
                 suffix = araby.DAMMA if attached else araby.DAMMATAN
             elif number_tag == 2:
@@ -294,7 +298,7 @@ class ArNumbersHelper:
                 else:
                     suffix = ""
             word += suffix
-        elif inflection == nbconst.InflectionTag.MANSOUB:
+        elif inflection == CASE_NSB:
             if number_tag == 1:
                 suffix = araby.FATHA if attached else araby.FATHATAN + araby.ALEF
             elif number_tag == 2:
@@ -310,7 +314,7 @@ class ArNumbersHelper:
                 else:
                     suffix = ""
             word += suffix
-        elif inflection == nbconst.InflectionTag.MAJROUR:
+        elif inflection == CASE_JR:
             if number_tag == 1:
                 suffix = araby.KASRA if attached else araby.KASRATAN
             elif number_tag == 2:
@@ -326,6 +330,7 @@ class ArNumbersHelper:
                 else:
                     suffix = ""
             word += suffix
+
         if vocalized:
             return word
         else:
@@ -369,16 +374,18 @@ class ArNumbersHelper:
         """
         Convert gender code
         """
-        gender_map = {
-            "m":GENDER_ML,
-            "مذكر":GENDER_ML,
-            nbconst.GenderTag.MASCULINE:GENDER_ML,
-            "f": GENDER_FM,
-            "مؤنث": GENDER_FM,
-            nbconst.GenderTag.FEMININE: GENDER_FM,
-        }
-        return gender_map.get(str(str_code).lower(),GENDER_ML)
-
+        if type(str_code) == str:
+            gender_map = {
+                "m":GENDER_ML,
+                "مذكر":GENDER_ML,
+                nbconst.GenderTag.MASCULINE:GENDER_ML,
+                "f": GENDER_FM,
+                "مؤنث": GENDER_FM,
+                nbconst.GenderTag.FEMININE: GENDER_FM,
+            }
+            return gender_map.get(str(str_code).lower(),GENDER_ML)
+        else:
+            return str_code
     def map_number_tag(self, num_code):
         mapping = {
             nbconst.NumberTag.SINGULAR:"مفرد",
@@ -410,8 +417,10 @@ class ModifiedNumberHelper(ArNumbersHelper):
         """
         Get word value by tag
         """
+
         gender = tags.get("gender",GENDER_ML)
-        gender = self.map_gender_to_int(gender)
+        # print(number, gender)
+        # gender = self.map_gender_to_int(gender)
         inflection = tags.get("inflection",CASE_RF3)
         inflection = self.map_inflection_to_int(inflection)
         attached = tags.get("attached", False)
@@ -441,6 +450,7 @@ class ModifiedNumberHelper(ArNumbersHelper):
                 9: {"m": "تِسْعَة", "f": "تِسْع"},
                 10: {"m": "عَشَرَة", "f": "عَشْر"},
               }
+
         suffixes_table  = {
             CASE_RF3:{
             True:araby.DAMMA,
@@ -448,7 +458,7 @@ class ModifiedNumberHelper(ArNumbersHelper):
             },
             CASE_NSB: {
                 True: araby.FATHA,
-                False: araby.FATHATAN,
+                False: f"{araby.FATHATAN}{araby.ALEF if gender==GENDER_FM else ''}",
             },
             CASE_JR: {
                 True: araby.KASRA,
@@ -470,7 +480,6 @@ class ModifiedNumberHelper(ArNumbersHelper):
             if attached:
                 if word.endswith(araby.NOON + araby.KASRA):
                     word = word[:-2]
-
             return word
         elif number == 1:
             if gender == GENDER_FM:
@@ -480,8 +489,16 @@ class ModifiedNumberHelper(ArNumbersHelper):
                 return word
 
         elif number == 8 and gender == GENDER_FM :
-           if inflection == CASE_RF3:
-               word +=  araby.KASRATAN
+           if not attached:
+               if inflection in (CASE_RF3, CASE_JR):
+                   # remove Fatha and Yeh at the end
+                   word = word[:-2] +  araby.KASRATAN
+                   return word
+               else: # nsb
+                   word += araby.FATHATAN + araby.ALEF
+                   return word
+           elif attached:
+               # return ثماني
                return word
         # all other cases
         suffix = suffixes_table.get(inflection,{}).get(attached,"")
@@ -490,85 +507,48 @@ class ModifiedNumberHelper(ArNumbersHelper):
 
 
     @override
-    def _get_unit_word_by_tagsOLD(self, number, tags={}, vocalized=False):
+    def _get_tens_word_by_tags(self, number, tags = {}, vocalized = False):
         """
         Get word value by tag
         """
-        gender = tags.get("gender",GENDER_ML)
-        inflection = tags.get("inflection",nbconst.InflectionTag.MARFOU3)
+        gender = tags.get("gender",1)
+        inflection = tags.get("inflection",CASE_RF3)
+        inflection = self.map_inflection_to_int(inflection)
         attached = tags.get("attached", False)
-        variant = tags.get("variant", False)
+        variant = tags.get("variant", 0)
+
         stems = {
-             0: {"vocalized": "", "unvocalized": ""},
-            # 0: {"vocalized": "صِفْر", "unvocalized": "صفر"},
-            1: {"vocalized": "وَاحِد", "unvocalized": "واحد"},
-            2: {"vocalized": "اِثْن", "unvocalized": "اثن"},
-            3: {"vocalized": "ثَلَاث", "unvocalized": "ثلاث"},
-            4: {"vocalized": "أَرْبَع", "unvocalized": "أربع"},
-            5: {"vocalized": "خَمْس", "unvocalized": "خمس"},
-            6: {"vocalized": "سِتّ", "unvocalized": "ست"},
-            7: {"vocalized": "سَبْع", "unvocalized": "سبع"},
-            8: {"vocalized": "ثَمَان", "unvocalized": "ثمان"},
-            9: {"vocalized": "تِسْع", "unvocalized": "تسع"},
+            0: {"vocalized": "", "unvocalized": ""},
+            10: {"vocalized": "عَشَر", "unvocalized": "عشر"},
+            20: {"vocalized": "عِشْر", "unvocalized": "عشر"},
+            30: {"vocalized": "ثَلَاث", "unvocalized": "ثلاث"},
+            40: {"vocalized": "أَرْبَع", "unvocalized": "أربع"},
+            50: {"vocalized": "خَمْس", "unvocalized": "خمس"},
+            60: {"vocalized": "سِتّ", "unvocalized": "ست"},
+            70: {"vocalized": "سَبْع", "unvocalized": "سبع"},
+            80: {"vocalized": "ثَمَان", "unvocalized": "ثمان"},
+            90: {"vocalized": "تِسْع", "unvocalized": "تسع"},
         }
-        if variant == 1:
-            return self._get_special_unit_word_by_tags(number, tags, vocalized)
-        word = stems.get(number, {}).get("vocalized", "")
-        if not word:
+        stems2 = {
+            # the ten as unit is handled in get_unit
+            10: {"m": "عَشَرَ", "f": "عَشْرَةَ"},
+            0: {"rf3": "", "nsb_jr": ""},
+            20: {"rf3": "عِشْرُونَ", "nsb_jr": "عِشْرِينَ"},
+            30: {"rf3": "ثَلَاثُونَ", "nsb_jr": "ثَلَاثِينَ"},
+            40: {"rf3": "أَرْبَعُونَ", "nsb_jr": "أَرْبَعِينَ"},
+            50: {"rf3": "خَمْسُونَ", "nsb_jr": "خَمْسِينَ"},
+            60: {"rf3": "سِتُّونَ", "nsb_jr": "سِتِّينَ"},
+            70: {"rf3": "سَبْعُونَ", "nsb_jr": "سَبْعِينَ"},
+            80: {"rf3": "ثَمَانُونَ", "nsb_jr": "ثَمَانِينَ"},
+            90: {"rf3": "تِسْعُونَ", "nsb_jr": "تِسْعِينَ"},
+        }
+
+        if number == 10:
+            key = "m" if gender == GENDER_ML else "f"
+            word = stems2.get(number, {}).get(key, "")
             return word
-        print(f"{number}: Gender:{gender}")
-        if number > 2:
-            gender = self.reverse(gender)
-
-        # feminin
-        if gender == nbconst.GenderTag.FEMININE:
-            haraka = araby.FATHA
-
-            # adapt 8's stem to be feminine
-            if number == 8:
-                word += araby.KASRA + araby.YEH
-
-            if number == 2:
-                suffix = haraka + araby.TEH
-            elif number in (1, 3, 4, 5, 6, 7, 8, 9):
-                suffix = haraka + araby.TEH_MARBUTA
-            else:
-                suffix = ""
-            word += suffix
-
-        if inflection == nbconst.InflectionTag.MARFOU3:
-            if number == 2:
-                suffix = araby.FATHA + araby.ALEF if attached else araby.FATHA + araby.ALEF + araby.NOON + araby.KASRA
-            elif number == 8 and gender == nbconst.GenderTag.MASCULINE:
-                suffix = araby.KASRA + araby.YEH if attached else araby.KASRATAN
-            elif number in (0, 1, 3, 4, 5, 6, 7, 8, 9):
-                suffix = araby.DAMMA if attached else araby.DAMMATAN
-            else:
-                suffix = ""
-            word += suffix
-        elif inflection == nbconst.InflectionTag.MANSOUB:
-            if number == 8 and gender == nbconst.GenderTag.MASCULINE:
-                word += araby.KASRA + araby.YEH
-            if number == 2:
-                suffix = araby.FATHA + araby.YEH if attached else araby.FATHA + araby.YEH + araby.NOON + araby.KASRA
-            elif number in (0, 1, 3, 4, 5, 6, 7, 8, 9):
-                suffix = araby.FATHA if attached else araby.FATHATAN
-                if gender == nbconst.GenderTag.MASCULINE and not attached:
-                    suffix += araby.ALEF
-            else:
-                suffix = ""
-            word += suffix
-        elif inflection == nbconst.InflectionTag.MAJROUR:
-            if number == 2:
-                suffix = araby.FATHA + araby.YEH if attached else araby.FATHA + araby.YEH + araby.NOON + araby.KASRA
-            elif number == 8 and gender == nbconst.GenderTag.MASCULINE:
-                suffix = araby.KASRA + araby.YEH if attached else araby.KASRATAN
-            elif number in (0, 1, 3, 4, 5, 6, 7, 8, 9):
-                suffix = araby.KASRA if attached else araby.KASRA
-            else:
-                suffix = ""
-            word += suffix
-        if vocalized:
-            return word
+        # other numbers has same form for gender
+        if inflection == CASE_RF3 or inflection == nbconst.InflectionTag.MARFOU3:
+            return stems2.get(number, {}).get("rf3", "")
         else:
-            return araby.strip_tashkeel(word)
+            return stems2.get(number, {}).get("nsb_jr", "")

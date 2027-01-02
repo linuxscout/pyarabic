@@ -220,15 +220,17 @@ class TestArDigitWord(unittest.TestCase):
         test_cases = TEST_CASE_LEMMA
 
         combinitions = test_cases
-        for (digit, ten_power, is_vocalized, gender,  lemma) in combinitions:
-            with self.subTest(digit=digit, th_power=ten_power):
+        for (digit, ten_power, gender,  lemma) in combinitions:
+            with self.subTest(digit=digit, th_power=ten_power, gender=gender):
                 dword = ArDigitWord(
                     digit=digit,
                     ten_power= ten_power,
                     gender=gender,
-                    is_vocalized=is_vocalized,
+                    is_vocalized=True,
                 )
-                self.assertEqual(dword.lemma, lemma, f"A ({dword.digit},{dword.ten_power},'{dword.lemma}', {is_vocalized}, {gender}),")
+                self.assertEqual(dword.lemma, lemma, f"A ({dword.digit},{dword.ten_power},"
+                                                     f"'{dword.lemma}', {gender}),"
+                                                    )
 
     @unittest.skip("skip test")
     def test_generate_test_cases_inflect(self):
