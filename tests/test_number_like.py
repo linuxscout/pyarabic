@@ -32,6 +32,20 @@ class NumberLikeTestCase(unittest.TestCase):
                       u"abc", u"؟"):
             self.assertFalse(is_number_like(token), token)
 
+    def test_number_words(self):
+        """Number words that text2number() reads, vocalized or not, and ordinals"""
+        for token in (u"صفر", u"واحد", u"واحدة", u"اثنان", u"إثنان", u"اثنتين", u"ثلاثة", u"ثلاثه",
+                      u"ثَلَاثَةُ", u"اربعة", u"عشر", u"عشرة", u"عشرون", u"عشرين", u"مئة", u"مائة",
+                      u"مئتان", u"خمسمئة", u"خَمْسُمِئَةٍ", u"ألف", u"الف", u"آلاف", u"مليون", u"مليار",
+                      u"اثنا", u"اثنتي", u"أول", u"أولى", u"ثاني", u"ثالث", u"عاشرة", u"حادي",
+                      u"ثَالِثٌ", u"ثَالِثَةٌ", u"حَادِيَ", u"عَاشِرَةَ"):
+            self.assertTrue(is_number_like(token), token)
+
+    def test_not_number_words(self):
+        """أحد and إحدى alone, a number phrase, and other words"""
+        for token in (u"أحد", u"احد", u"إحدى", u"أحد عشر", u"كتاب", u"مدرسة", u"الله"):
+            self.assertFalse(is_number_like(token), token)
+
 
 if __name__ == "__main__":
     unittest.main()
