@@ -628,6 +628,24 @@ The `NumberOrdinal` class does the same conversion.
 523
 ```
 
+- معرفة إن كانت الكلمة عددا أو رقما
+
+Check if a token looks like a number, as `Token.like_num` does in spaCy:
+a number in digits (Arabic-Indic, Persian or Latin, with a sign and the
+separators . , ٫ ٬ between digits), or a number word or an ordinal,
+vocalized or not, with the prefixes و ف ب ك ل ال taken off. The
+separators are not checked for a number format. The token is read alone
+and out of context: a number phrase such as أحد عشر is read by
+`text2number()`, and أحد and إحدى alone are not counted.
+
+``` python
+>>> from pyarabic.araby import tokenize
+>>> from pyarabic.number import is_number_like
+>>> text = u"دفع خمسمئة وعشرين دينارا في ٣ أيام، أي ١٢٫٥ في المئة"
+>>> [token for token in tokenize(text) if is_number_like(token)]
+['خمسمئة', 'وعشرين', '٣', '١٢٫٥', 'المئة']
+```
+
 - تصحيح العبارات العددية
 
 `autocorrect_number_phrase()` reads the number in a number phrase and

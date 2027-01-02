@@ -1,4 +1,8 @@
+import itertools
+import re
+
 from . import araby
+from . import normalize
 from . import number_const as nbconst
 from . import named_const as nmconst
 from . import arnumbers
@@ -569,6 +573,82 @@ def text2number(text):
     """
     tn = TextNumber()
     return tn.text2number(text)
+
+
+# A number in digits, as is_number_like() reads it: Arabic-Indic, Persian or
+# Latin digits, the digits of tokenize() and normalize_digits(), with a sign,
+# the separators . , ٫ ٬ between digits and one fraction bar, as in -3,
+# 1,000.5, ١٢٫٥ and ١/٢. The separators are not checked for a number format:
+# 1.2,3 is read as a number too.
+_DIGIT = u"[%s]" % u"".join(araby.NUMBERS_WEST + araby.NUMBERS_EAST + araby.NUMBERS_PERS)
+_NUMBER_LIKE_DIGITS = re.compile(u"[+\\-\u2212±~]?%s+(?:[.,\u066b\u066c]%s+)*(?:/%s+)?"
+                                 % (_DIGIT, _DIGIT, _DIGIT))
+# Number words, as is_number_like() reads them, in the form that
+# normalize_searchtext() gives: the cardinals that text2number() reads, and
+# the ordinals. أحد and إحدى are left out: they are number words only before
+# عشر or a ten, as in أحد عشر, and mean someone and one of elsewhere.
+_NUMBER_LIKE_WORDS = frozenset(
+    normalize.normalize_searchtext(word) for word in itertools.chain(
+        nbconst.NUMBER_WORDS, nbconst.TEXT2NUMBER_WORDS,
+        nbconst.UNITS_ORDINAL_WORDS.values(), nbconst.UNITS_ORDINAL_WORDS_FEMININ.values(),
+        (u"أول", u"أولى"))
+) - {normalize.normalize_searchtext(u"أحد"), normalize.normalize_searchtext(u"إحدى")}
+# The prefixes taken off a number word: the conjunctions و ف, then the
+# prepositions ب ك ل, then the article ال, written لل after ل
+_NUMBER_LIKE_PREFIXES = tuple(conj + rest for conj in (u"", u"و", u"ف")
+                              for rest in (u"", u"ال", u"ب", u"بال", u"ك", u"كال", u"ل", u"لل"))
+
+
+def is_number_like(token):
+    """Checks if a token looks like a number, as Token.like_num does in
+    spaCy. The token is a number:
+        - in digits: Arabic-Indic, Persian or Latin digits, as in
+          tokenize(), with a sign, the separators . , ٫ ٬ between digits
+          and one fraction bar, such as 5, ٥ and ۵, -3, 1,000.5, ١٢٫٥ or
+          ١/٢. The separators are not checked for a number format.
+          A time such as 10:30, a date such as 2026/12/31 and a percentage
+          such as ٥٠٪ are not numbers.
+        - or in words: a number word that text2number() reads, or an
+          ordinal from أول to عاشر, and حادي, masculine or feminine,
+          vocalized or not, with the Hamza and Teh Marbuta forms that
+          normalize_searchtext() unifies, such as ثلاثة, ثلاثه, ثَلَاثَةُ,
+          مئة, مائة, أول or ثالثة.
+    The conjunctions و ف, the prepositions ب ك ل and the article ال are
+    taken off a number word when three letters or more are left, as in
+    والعشرين, بخمسة or للعشرين, so لست is not read as ل + ست.
+    The token is read alone and out of context, as in spaCy: a number
+    phrase such as أحد عشر is read by text2number(), not here. أحد and
+    إحدى are number words only before عشر or a ten, and mean someone and
+    one of elsewhere, so they are not counted. Words such as ست, سبع or
+    خمس are counted, though they are not numbers everywhere.
+
+    Example:
+        >>> is_number_like(u"١٢٫٥")
+        True
+        >>> is_number_like(u"ثَلَاثَةُ")
+        True
+        >>> is_number_like(u"والعشرين")
+        True
+        >>> is_number_like(u"10:30")
+        False
+        >>> from pyarabic.araby import tokenize
+        >>> text = u"دفع خمسمئة وعشرين دينارا في ٣ أيام، أي ١٢٫٥ في المئة"
+        >>> [token for token in tokenize(text) if is_number_like(token)]
+        ['خمسمئة', 'وعشرين', '٣', '١٢٫٥', 'المئة']
+
+    @param token: a token, as tokenize() gives it
+    @type token: unicode
+    @return: True if the token looks like a number
+    @rtype: Boolean
+    """
+    if _NUMBER_LIKE_DIGITS.fullmatch(token):
+        return True
+    word = normalize.normalize_searchtext(token)
+    # a prefix is taken off only when three letters or more of the
+    # normalized word are left, so that لست is not read as ل + ست
+    return any(word.startswith(prefix) and word[len(prefix):] in _NUMBER_LIKE_WORDS
+               and (not prefix or len(word) - len(prefix) >= 3)
+               for prefix in _NUMBER_LIKE_PREFIXES)
 
 
 def vocalize_number(wordlist, syn_tags=""):
