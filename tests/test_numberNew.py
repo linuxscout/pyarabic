@@ -3,7 +3,7 @@
 import unittest
 import pyarabic.arnumericword as arw
 
-from fixtures.number_cases import  *
+from fixtures.number_new_cases import  *
 
 
 # @unittest.skip("skip test")

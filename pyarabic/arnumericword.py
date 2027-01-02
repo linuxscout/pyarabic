@@ -567,7 +567,8 @@ class ModifiedArNumbers(ArNumbers):
             # string = u'صفر'
 
         if not self.vocalized:
-            return araby.strip_tashkeel(string)
+            string = araby.strip_tashkeel(string)
+            string = string.replace(WAW_JOINER+" ", WAW_JOINER)
         else:
             # adjust all waw harakat
             string = string.replace(WAW_JOINER+araby.FATHA+" ", WAW_JOINER+araby.FATHA)
@@ -586,8 +587,12 @@ class ModifiedArNumbers(ArNumbers):
             return ((None, None), (None, None), (None, None))
         # unit  = number % 10 if number != 10 else 10
         # the number ten is considered as unit, in only one case (when number == 10)
-        unit  = number % 10 if number != 10 else 10
-        ten = (number % 100 )//10 if number != 10 else 0
+        unit  = number % 10
+        ten = (number % 100 )//10
+        # a 10 is considered as unit
+        if ten == 1 and unit ==  0:
+            ten = 0
+            unit = 10
         hundred = number //100
         unit_dword = None
         unit_complement = None
@@ -607,7 +612,7 @@ class ModifiedArNumbers(ArNumbers):
                 attached = True
                 if unit == 2:
                     unit_inflection = inflection
-                if unit == 1 and gender == GENDER_ML:
+                elif unit == 1 and gender == GENDER_ML:
                     unit_variant = 1
                 else:
                     unit_inflection = CASE_NSB
@@ -662,9 +667,9 @@ class ModifiedArNumbers(ArNumbers):
                 # cmp_number_tag = NumberTag.PLURAL
                 if unit != 0:
                     ten_dword.no_waw = True
-                # if unit == 0:
-                #     cmp_inflection = CASE_JR
-                #     cmp_number_tag = NumberTag.PLURAL
+                else:
+                    cmp_inflection = CASE_JR
+                    cmp_number_tag = NumberTag.PLURAL
                 # else:
                 #     cmp_inflection = CASE_NSB
                     # cmp_number_tag = NumberTag.SINGULAR
@@ -707,7 +712,7 @@ class ModifiedArNumbers(ArNumbers):
         # 1    |    1  | 1   | ten complement
         # print(hundred_complement)
         if ten:
-            unit_complement =  None
+            unit_complement = None
             hundred_complement = None
             if hundred_dword:
                 hundred_dword.attached = False
@@ -723,117 +728,12 @@ class ModifiedArNumbers(ArNumbers):
         else:
             if hundred_dword:
                 hundred_dword.attached = complement
+
         #     unit_complement = None
         #     ten_complement = None
 
         nword_list = ((hundred_dword, hundred_complement), (unit_dword, unit_complement), (ten_dword, ten_complement), )
-        # print(nword_list)
+        if number == 110:
+            print(f"number= {number}, hundred {hundred}, ten {ten} unit={unit}\n",nword_list)
         return nword_list
-        tags = {"gender": gender, "inflection": inflection,
-                # "attached": complement
-                }
-        number = int(number)
-        # hundle special cases
-        if  number == 1 :
-            if complement:
-                return "<EMPTY>"
-            else:
-                 return self._get_numerical_word(number, tags)
-        elif complement and   number == 2:
-            return "<EMPTY>"
-
-        items = []
-
-        if number > 99:
-            if 200 <= number <= 202 and complement:
-                tags_200 = {"gender": gender, "inflection": inflection,
-                            "attached": complement
-
-                            }
-                # nword = self._get_numerical_word(200, tags_200)
-                items.append(self._get_numerical_word(200, tags_200))
-            else:
-                hundred = (number // 100) * 100
-                if number % 100 == 0:
-                    tags["attached"]=complement
-
-                items.append(self._get_numerical_word(hundred, tags))
-            tmp_number = number % 100
-        else:
-            tmp_number = number
-
-        # hundle part under hundred
-        if tmp_number==1:
-            # same gender
-            if complement:
-                items.append( "<REPEAT>")
-            else:
-                items.append(self._get_numerical_word(tmp_number, tags))
-        elif complement and  tmp_number == 2:
-            items.append( "<REPEAT>")
-
-        elif tmp_number == 2:
-            # same gender
-            items.append(self._get_numerical_word(tmp_number, tags))
-        elif 3<= tmp_number <= 10:
-            # reverse gender
-            tags["gender"] =  self.reverse(gender)
-            # choose a variant of vocalization 3achra or 3achAra
-            variant = 1 if tmp_number == 10 and gender==GENDER_FM else 0
-            tags["variant"] =  variant
-
-            # if number == tmp_number:
-            #     tags["attached"]=complement
-            tags["attached"]=complement
-
-            items.append(self._get_numerical_word(tmp_number, tags))
-
-        elif 11<=tmp_number <= 19:
-            # same gender,
-            # special form of One and two
-            # the inflection is mansoub, except 12's case
-            infl = CASE_NSB if tmp_number!=12 else inflection
-            tags_unit = {"gender": gender,
-                         "inflection":  infl,
-                         "attached": True,
-                         }
-            unit = tmp_number % 10
-            ten = tmp_number - unit
-            if unit == 1:
-                tags_unit["variant"] = 1
-            if unit >= 3:
-                tags_unit["gender"] = self.reverse(gender)
-
-            nw_unit = self._get_numerical_word(unit, tags_unit)
-            tags_10 = {"gender": gender, "inflection": CASE_NSB,
-                       "attached": True,
-                       # choose a variant of vocalization
-                       "variant":1 if gender==GENDER_FM else 0}
-            nw_ten = self._get_numerical_word(ten, tags_10)
-            items.append(nw_unit+ " "+nw_ten)
-
-        elif 20<=tmp_number <= 99:
-            # same gender,
-            # special form of One and two
-            unit = tmp_number % 10
-            ten = tmp_number - unit
-            if unit != 0:
-                tags_unit = {"gender": gender,
-                             "inflection": inflection,
-                             "attached": False,
-                             }
-                if unit == 1 and gender == GENDER_FM:
-                    tags_unit["variant"] = 1
-                if unit >= 3:
-                    tags_unit["gender"] = self.reverse(gender)
-                nw_unit = self._get_numerical_word(unit, tags_unit)
-                items.append(nw_unit)
-            tags_20 = {"gender": gender, "inflection": inflection, "attached": False}
-            nw_ten = self._get_numerical_word(ten, tags_20)
-            items.append(nw_ten)
-        if u'' in items:
-            items.remove(u'')
-        string_ = WAW_JOINER.join(items)
-
-        return string_
 

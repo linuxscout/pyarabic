@@ -450,7 +450,9 @@ class ModifiedNumberHelper(ArNumbersHelper):
                 9: {"m": "تِسْعَة", "f": "تِسْع"},
                 10: {"m": "عَشَرَة", "f": "عَشْر"},
               }
-
+        tanwin_nsb = araby.FATHATAN
+        if gender==GENDER_FM  or gender==GENDER_ML and number == 1:
+            tanwin_nsb += araby.ALEF
         suffixes_table  = {
             CASE_RF3:{
             True:araby.DAMMA,
@@ -458,7 +460,7 @@ class ModifiedNumberHelper(ArNumbersHelper):
             },
             CASE_NSB: {
                 True: araby.FATHA,
-                False: f"{araby.FATHATAN}{araby.ALEF if gender==GENDER_FM else ''}",
+                False: tanwin_nsb,
             },
             CASE_JR: {
                 True: araby.KASRA,
@@ -475,8 +477,8 @@ class ModifiedNumberHelper(ArNumbersHelper):
             return word
 
         if number == 2 :
-            if inflection == CASE_RF3:
-                word.replace(araby.YEH, araby.ALEF)
+            if inflection in (CASE_NSB, CASE_JR):
+                word = word.replace(araby.ALEF+araby.NOON, araby.YEH + araby.NOON)
             if attached:
                 if word.endswith(araby.NOON + araby.KASRA):
                     word = word[:-2]
