@@ -10,6 +10,7 @@
 | حذف التطويل (الكشيدة) | `strip_tatweel(text)` |
 | تقليص الحروف المكررة | `reduce_repeated_letters(text)` |
 | استبدال الروابط والبريد الإلكتروني والإشارات والوسوم | `replace_urls(text)` |
+| حذف علامات الترقيم | `strip_punctuation(text)` |
 | توحيد أشكال الهمزة المختلفة | `normalize_hamza(text)` |
 | تقسيم النص إلى كلمات | `tokenize(text)` |
 | تقسيم النص إلى جمل | `sentence_tokenize(text)` |
@@ -99,6 +100,26 @@ shown as emoji.
 >>> text = u"عائلة 👨‍👩‍👧‍👦 ومهندس 👩🏽‍💻"
 >>> strip_emoji(text)
 عائلة ومهندس
+```
+
+- حذف علامات الترقيم
+
+Strip punctuation marks, Arabic or Latin, as `is_punctuation()` tells
+them, such as ، ؛ ؟ « » . ! ( ) - _ @ #. Symbols such as $ + = are kept,
+and so are harakat, tatweel and new lines. The separators of a number
+are kept between two digits, as in ١٢٫٥, ١٬٠٠٠, 3.14, 1,000 and 12:30. A
+mark between two words is replaced with a space, and a mark next to a
+space is removed with the spaces around it, so no double or trailing
+spaces remain. Other spaces are not changed. A date written with hyphens
+is split: 2026-12-28 gives 2026 12 28. URLs, email addresses, @mentions
+and #hashtags lose their marks too: call `replace_urls()` and the other
+functions below first to keep them.
+
+``` python
+>>> from pyarabic.normalize import strip_punctuation
+>>> text = u"قال:«ثمن الكتاب ١٢٫٥ دينار»، أليس كذلك؟"
+>>> strip_punctuation(text)
+قال ثمن الكتاب ١٢٫٥ دينار أليس كذلك
 ```
 
 - استبدال الروابط والبريد الإلكتروني والإشارات والوسوم
