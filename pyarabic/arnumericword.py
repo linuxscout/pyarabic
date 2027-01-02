@@ -1,7 +1,5 @@
 from abc import ABC, abstractmethod
 
-from typing_extensions import override
-
 from pyarabic.number_const import NumberTag
 from .araby import is_vocalized
 
@@ -460,7 +458,6 @@ class ModifiedArNumbers(ArNumbers):
                        with_counted_noun = with_counted_noun
                     )
 
-    @override
     def _int2str(self, number_str):
         """
         Spell integer number in Arabic idiom

@@ -1,6 +1,3 @@
-from typing_extensions import override
-
-from tests.test_araby import ArabyTestCase
 from . import araby
 from . import number_const as nbconst
 from .number_const import (
@@ -412,7 +409,7 @@ class ModifiedNumberHelper(ArNumbersHelper):
     def __init__(self,):
         super().__init__()
 
-    @override
+
     def _get_unit_word_by_tags(self, number, tags={}, vocalized=False):
         """
         Get word value by tag
@@ -508,7 +505,7 @@ class ModifiedNumberHelper(ArNumbersHelper):
         return word
 
 
-    @override
+
     def _get_tens_word_by_tags(self, number, tags = {}, vocalized = False):
         """
         Get word value by tag
