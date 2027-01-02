@@ -115,6 +115,25 @@ class StripPunctuationTestCase(unittest.TestCase):
                     ("%50", "50"),
                     ("a%b", "a b")])
 
+    def test_minus_before_number(self):
+        # a hyphen-minus before a digit, at the start of a word, is a minus sign
+        self.check([("الحرارة -5.", "الحرارة -5"),
+                    ("-3.5", "-3.5"),
+                    ("(-١٢٫٥)", "-١٢٫٥"),
+                    ("بين -5 و -3", "بين -5 و -3"),
+                    ("مُدَرِّس -5", "مُدَرِّس -5"),
+                    ("كِتَابٌ -٣", "كِتَابٌ -٣"),
+                    # not after a letter or a digit, with or without harakat
+                    ("1-5", "1 5"),
+                    ("2026-12-28", "2026 12 28"),
+                    ("ص-5", "ص 5"),
+                    ("مُدَرِّس-5", "مُدَرِّس 5"),
+                    ("مَ-5", "مَ 5"),
+                    ("كِتَابٌ-٣", "كِتَابٌ ٣"),
+                    ("مُدَرِّسٌ-5", "مُدَرِّسٌ 5"),
+                    ("عَدَدْ-٧", "عَدَدْ ٧"),
+                    ("- 5", "5")])
+
     def test_symbols_kept(self):
         for text in ["$5 + 3 = 8 < 9 > 1", "^ ` | ~", "★ ✓ ©", "۞ ۩"]:
             with self.subTest(text=text):

@@ -20,6 +20,7 @@ from __future__ import (
 import bisect
 import itertools
 import re
+import unicodedata
 try:
     import araby as arabconst
 
@@ -418,6 +419,9 @@ _NUMBER_DIGITS = u"".join(arabconst.NUMBERS_WEST + arabconst.NUMBERS_EAST
 # The percent signs, kept right after a digit, as in ٥٠٪ and 50%: ٪ % and
 # the per mille and per ten thousand signs ؉ ‰ ؊ ‱.
 _PERCENT_SIGNS = u"\u066a%\u0609\u2030\u060a\u2031"
+# The hyphen-minus, kept as a minus sign right before a digit at the start
+# of a word, as in -5, but not in 1-5, ص-5 or مَ-5.
+_MINUS_SIGN = u"-"
 # The line breaks of str.splitlines(). They are kept, and a mark at the
 # start or the end of a line is removed with the spaces around it.
 _LINE_BREAKS = u"\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029"
@@ -435,7 +439,8 @@ _PUNCTUATION_RUN_PATTERN = re.compile(r"(?<!%s)%s*%s(?:%s|%s)*" % (
 def _is_stripped_mark(text, index):
     """True if the character of text at index is a punctuation mark that
     strip_punctuation() removes. The marks of a number are kept: a
-    separator between two digits and a percent sign after a digit."""
+    separator between two digits, a percent sign after a digit and a
+    minus sign before a digit, at the start of a word."""
     char = text[index]
     if not arabconst.is_punctuation(char):
         return False
@@ -445,6 +450,13 @@ def _is_stripped_mark(text, index):
         return not (digit_before and digit_after)
     if char in _PERCENT_SIGNS:
         return not digit_before
+    if char == _MINUS_SIGN and digit_after:
+        # after a word it is a hyphen: the character before it is a
+        # letter, a digit or a mark on a letter, such as a haraka
+        if index == 0:
+            return False
+        before = text[index - 1]
+        return before.isalnum() or unicodedata.category(before).startswith("M")
     return True
 
 def _strip_marks(match):
@@ -479,8 +491,9 @@ def strip_punctuation(text):
     tells: a character of a Unicode punctuation category. Symbols such
     as $ + = < > are kept, and so are harakat, tatweel and new lines.
     The separators of a number are kept between two digits, as in
-    ١٢٫٥, ١٬٠٠٠, 3.14, 1,000, 12:30 and ١٢/٥/٢٠٢٦, and so is a percent
-    sign after a digit, as in ٥٠٪ and 50%.
+    ١٢٫٥, ١٬٠٠٠, 3.14, 1,000, 12:30 and ١٢/٥/٢٠٢٦, and so are a percent
+    sign after a digit, as in ٥٠٪ and 50%, and a minus sign before a
+    digit at the start of a word, as in -5.
     Marks are removed with the spaces around them, and one space is
     left between the words they separated, even where there was none:
     قال:«مرحبا» gives قال مرحبا. At the start or the end of a line,
@@ -499,6 +512,8 @@ def strip_punctuation(text):
         قال ثمن الكتاب ١٢٫٥ دينار أليس كذلك
         >>> strip_punctuation(u"خصم ٥٠٪!")
         خصم ٥٠٪
+        >>> strip_punctuation(u"الحرارة -5.")
+        الحرارة -5
 
     @param text: arabic text.
     @type text: unicode.

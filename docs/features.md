@@ -108,13 +108,14 @@ Strip punctuation marks, Arabic or Latin, as `is_punctuation()` tells
 them, such as ، ؛ ؟ « » . ! ( ) - _ @ #. Symbols such as $ + = are kept,
 and so are harakat, tatweel and new lines. The separators of a number
 are kept between two digits, as in ١٢٫٥, ١٬٠٠٠, 3.14, 1,000 and 12:30,
-and so is a percent sign after a digit, as in ٥٠٪ and 50%. A mark
-between two words is replaced with a space, and a mark next to a space
-is removed with the spaces around it, so no double or trailing spaces
-remain. Other spaces are not changed. A date written with hyphens is
-split: 2026-12-28 gives 2026 12 28. URLs, email addresses, @mentions and
-#hashtags lose their marks too: call `replace_urls()` and the other
-functions below first to keep them.
+and so are a percent sign after a digit, as in ٥٠٪ and 50%, and a minus
+sign before a digit at the start of a word, as in -5. A mark between two
+words is replaced with a space, and a mark next to a space is removed
+with the spaces around it, so no double or trailing spaces remain. Other
+spaces are not changed. A date written with hyphens is split: 2026-12-28
+gives 2026 12 28. URLs, email addresses, @mentions and #hashtags lose
+their marks too: call `replace_urls()` and the other functions below
+first to keep them.
 
 ``` python
 >>> from pyarabic.normalize import strip_punctuation
@@ -123,6 +124,8 @@ functions below first to keep them.
 قال ثمن الكتاب ١٢٫٥ دينار أليس كذلك
 >>> strip_punctuation(u"خصم ٥٠٪!")
 خصم ٥٠٪
+>>> strip_punctuation(u"الحرارة -5.")
+الحرارة -5
 ```
 
 - استبدال الروابط والبريد الإلكتروني والإشارات والوسوم
