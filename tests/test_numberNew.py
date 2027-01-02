@@ -50,40 +50,6 @@ class NumberTestCase(unittest.TestCase):
         self.masculine.set_format(3)
         samples_groups = TestData_majrour_GROUPS
         self.check_set(samples_groups)
-    @unittest.skip("Skip test")
-    def test_int2_str(self):
-        an = arw.ModifiedArNumbers()
-        self.assertEqual(an.int2str('125'), u"مئة وخمسة وعشرون")
-    @unittest.skip("Skip test")
-    def test_int2_str_number(self):
-        """int2str() takes an int or a float, as number2text() does"""
-        an = arw.ModifiedArNumbers()
-        self.assertEqual(an.int2str(125), u"مئة وخمسة وعشرون")
-        self.assertEqual(an.int2str(12.5), an.int2str('12.5'))
-    @unittest.skip("Skip test")
-    def test_int2_str_feminine(self):
-        """The default is a masculine counted object, set_feminine(2) a feminine one."""
-        self.compare("masculine",'3', u"ثلاثة")
-        self.compare("masculine",'10', u"عشرة")
-        self.compare("masculine",'13', u"ثلاثة عشر")
-        self.compare("masculine",'25', u"خمسة وعشرون")
-        self.compare("masculine",'3000', u"ثلاثة آلاف")
-
-        self.compare("feminine",'3', u"ثلاث")
-        self.compare("feminine",'10', u"عشر")
-        self.compare("feminine",'13', u"ثلاث عشرة")
-        self.compare("feminine",'25', u"خمس وعشرون")
-        self.compare("feminine",'3000', u"ثلاثة آلاف")
-        self.compare("feminine",'3000', u"ثلاثة آلاف")
-        self.compare("feminine",'3000000', u"ثلاثة ملايين")
-        self.compare("feminine",'3000000000', u"ثلاثة مليارات")
-    @unittest.skip("Skip test")
-    def test_int2_str_eleven_and_twelve_unchanged(self):
-        """11 and 12 were already correct and must not move with the swap."""
-        self.compare("masculine",'11', u"أحد عشر")
-        self.compare("masculine",'12', u"اثنا عشر")
-        self.compare("feminine",'11', u"إحدى عشرة")
-        self.compare("feminine",'12', u"اثنتا عشرة")
 
 
 
@@ -91,13 +57,18 @@ class NumberTestCase(unittest.TestCase):
         """11 and 12 were already correct and must not move with the swap."""
         converter = arw.ModifiedArNumbers()
         converter.enable_vocalization()
+        test_small_case = TEST_CASE_SMALL
         numbers = [0,1,2,3,10,11,12,16,20,21,22,25,95,100,101,102,103,110,111,112,118,
                    100000,300000,
                    102000, 202000, 1985,
                    13000]
-        for n in numbers:
+        # for n in numbers:
+        #     nword = converter.int2str(str(n))
+        #     print(f"({n}, '{nword}')")
+        for n, expected in test_small_case:
             nword = converter.int2str(str(n))
-            print(f"({n}, '{nword}')")
+            self.assertEqual(nword, expected,
+                             f"{n} - expected {expected}: output {nword}")
 
 
 

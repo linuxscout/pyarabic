@@ -735,7 +735,6 @@ class ModifiedArNumbers(ArNumbers):
         #     ten_complement = None
 
         nword_list = ((hundred_dword, hundred_complement), (unit_dword, unit_complement), (ten_dword, ten_complement), )
-        if number == 110:
-            print(f"number= {number}, hundred {hundred}, ten {ten} unit={unit}\n",nword_list)
+
         return nword_list
 
