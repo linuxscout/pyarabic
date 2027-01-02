@@ -18,7 +18,9 @@ from __future__ import (
     division,
 )
 import bisect
+import itertools
 import re
+import unicodedata
 try:
     import araby as arabconst
 
@@ -403,6 +405,124 @@ def strip_emoji(text):
     if not text:
         return text
     return EMOJI_PATTERN.sub('', text)
+
+#--------------------------------------
+# Punctuation marks are told by is_punctuation() in araby: a mark is a
+# character of a Unicode punctuation category (P).
+# The separators of numbers, as in tokenize() with
+# preserve_special_tokens=True, are kept between two digits: . , : / ٫
+# (Arabic decimal separator) and ٬ (Arabic thousands separator). The
+# digits are ASCII, Arabic-Indic or Persian.
+_NUMBER_SEPARATORS = u".,:/\u066b\u066c"
+_NUMBER_DIGITS = u"".join(arabconst.NUMBERS_WEST + arabconst.NUMBERS_EAST
+                          + arabconst.NUMBERS_PERS)
+# The percent signs, kept right after a digit, as in ٥٠٪ and 50%: ٪ % and
+# the per mille and per ten thousand signs ؉ ‰ ؊ ‱.
+_PERCENT_SIGNS = u"\u066a%\u0609\u2030\u060a\u2031"
+# The hyphen-minus, kept as a minus sign right before a digit at the start
+# of a word, as in -5, but not in 1-5, ص-5 or مَ-5.
+_MINUS_SIGN = u"-"
+# The line breaks of str.splitlines(). They are kept, and a mark at the
+# start or the end of a line is removed with the spaces around it.
+_LINE_BREAKS = u"\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029"
+# A run of characters that may be marks, with the spaces around them,
+# where marks are looked for: characters other than letters, digits,
+# white space and harakat, which are many in vocalized text. The
+# underscore is a word character in regular expressions, but a
+# punctuation mark. A run starts after a character that is not a space,
+# so that a long run of spaces is checked once.
+_BLANK = r"[^\S" + _LINE_BREAKS + "]"
+_MAYBE_MARK = r"(?:[^\w\s\u064b-\u065f\u0670]|_)"
+_PUNCTUATION_RUN_PATTERN = re.compile(r"(?<!%s)%s*%s(?:%s|%s)*" % (
+    _BLANK, _BLANK, _MAYBE_MARK, _BLANK, _MAYBE_MARK))
+
+def _is_stripped_mark(text, index):
+    """True if the character of text at index is a punctuation mark that
+    strip_punctuation() removes. The marks of a number are kept: a
+    separator between two digits, a percent sign after a digit and a
+    minus sign before a digit, at the start of a word."""
+    char = text[index]
+    if not arabconst.is_punctuation(char):
+        return False
+    digit_before = index > 0 and text[index - 1] in _NUMBER_DIGITS
+    digit_after = index < len(text) - 1 and text[index + 1] in _NUMBER_DIGITS
+    if char in _NUMBER_SEPARATORS:
+        return not (digit_before and digit_after)
+    if char in _PERCENT_SIGNS:
+        return not digit_before
+    if char == _MINUS_SIGN and digit_after:
+        # after a word it is a hyphen: the character before it is a
+        # letter, a digit or a mark on a letter, such as a haraka
+        if index == 0:
+            return False
+        before = text[index - 1]
+        return before.isalnum() or unicodedata.category(before).startswith("M")
+    return True
+
+def _strip_marks(match):
+    """Strip the marks of a run found by _PUNCTUATION_RUN_PATTERN. A
+    stretch of marks and spaces is replaced with one space between two
+    words, the first space it has, and with nothing at the start or the
+    end of a line."""
+    text = match.string
+
+    def removable(index):
+        return text[index].isspace() or _is_stripped_mark(text, index)
+
+    pieces = []
+    start = match.start()
+    for removed, group in itertools.groupby(range(start, match.end()), removable):
+        end = start + len(list(group))
+        stretch = text[start:end]
+        if removed and not stretch.isspace():
+            before = text[start - 1] if start else u"\n"
+            after = text[end] if end < len(text) else u"\n"
+            if before in _LINE_BREAKS or after in _LINE_BREAKS:
+                stretch = u""
+            else:
+                stretch = next((char for char in stretch if char.isspace()), u" ")
+        pieces.append(stretch)
+        start = end
+    return u"".join(pieces)
+
+def strip_punctuation(text):
+    """Strip punctuation marks from a text, Arabic or Latin, such as
+    ، ؛ ؟ « » ﴾ ﴿ . ! ? ( ) " ' - _ @ #. A mark is what is_punctuation()
+    tells: a character of a Unicode punctuation category. Symbols such
+    as $ + = < > are kept, and so are harakat, tatweel and new lines.
+    The separators of a number are kept between two digits, as in
+    ١٢٫٥, ١٬٠٠٠, 3.14, 1,000, 12:30 and ١٢/٥/٢٠٢٦, and so are a percent
+    sign after a digit, as in ٥٠٪ and 50%, and a minus sign before a
+    digit at the start of a word, as in -5.
+    Marks are removed with the spaces around them, and one space is
+    left between the words they separated, even where there was none:
+    قال:«مرحبا» gives قال مرحبا. At the start or the end of a line,
+    nothing is left, so no double or trailing spaces remain. Other
+    spaces are not changed. Marks inside words are removed too: don't
+    gives don t, and a date written with hyphens is split: 2026-12-28
+    gives 2026 12 28.
+    URLs, email addresses, @mentions and #hashtags lose their marks as
+    well: call replace_urls(), replace_emails(), replace_mentions() or
+    replace_hashtags() first to keep them. Their placeholders lose
+    their underscores: _URL_ gives URL.
+
+    Example:
+        >>> text = u"قال:«ثمن الكتاب ١٢٫٥ دينار»، أليس كذلك؟"
+        >>> strip_punctuation(text)
+        قال ثمن الكتاب ١٢٫٥ دينار أليس كذلك
+        >>> strip_punctuation(u"خصم ٥٠٪!")
+        خصم ٥٠٪
+        >>> strip_punctuation(u"الحرارة -5.")
+        الحرارة -5
+
+    @param text: arabic text.
+    @type text: unicode.
+    @return: return a stripped text.
+    @rtype: unicode.
+    """
+    if not text:
+        return text
+    return _PUNCTUATION_RUN_PATTERN.sub(_strip_marks, text)
 
 # The patterns of the special tokens that can be replaced, in the order of
 # SPECIAL_TOKEN_PATTERN, which tokenize() splits on: the kind of a token it
