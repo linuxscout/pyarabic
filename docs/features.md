@@ -11,6 +11,7 @@
 | تقليص الحروف المكررة | `reduce_repeated_letters(text)` |
 | استبدال الروابط والبريد الإلكتروني والإشارات والوسوم | `replace_urls(text)` |
 | توحيد أشكال الهمزة المختلفة | `normalize_hamza(text)` |
+| تحويل علامات الترقيم اللاتينية إلى عربية بعد النص العربي | `normalize_punctuation(text)` |
 | تقسيم النص إلى كلمات | `tokenize(text)` |
 | تقسيم النص إلى جمل | `sentence_tokenize(text)` |
 | تقسيم النص إلى كلمات مع تحديد مواضعها | `tokenize_with_location(text)` |
@@ -125,6 +126,31 @@ spaces around them are kept.
 راسلوا _MENTION_ و _MENTION_ على _EMAIL_ أو زوروا _URL_ _HASHTAG_
 >>> replace_urls(text, repl=u"")
 راسلوا @سارة و@علي على sara@example.com أو زوروا  #مصر
+```
+
+- تحويل علامات الترقيم اللاتينية إلى عربية بعد النص العربي
+
+Replace the Latin marks `,` `;` `?` with the Arabic marks ، ؛ ؟ where
+they follow Arabic text: where the last letter, digit or symbol before
+the mark is a letter of the Arabic script. Spaces, other punctuation
+marks and harakat in between are skipped, so a mark after a closing
+bracket or quote, as in «نعم», is replaced too, and so is each mark of a
+run, as in ماذا?! A mark after a Latin letter, a digit or a symbol is
+kept, so Latin text, numbers (1,000 and ٣,٥) and HTML entities (&amp;)
+do not change. An Arabic sentence that ends with a Latin word keeps the
+Latin mark: هل تعرف ChatGPT? does not change. URLs and email addresses,
+as `tokenize()` finds them with `preserve_special_tokens=True`, are kept
+as they are, and so is a mark right after one. Nothing else changes: the
+other marks, the digits and the spaces around the marks are kept.
+
+``` python
+>>> from pyarabic.normalize import normalize_punctuation
+>>> normalize_punctuation(u"هل قرأت «الأيام», لطه حسين?")
+هل قرأت «الأيام»، لطه حسين؟
+>>> normalize_punctuation(u"Hello, world? العدد 1,000 والرابط https://x.com/?a=1,2")
+Hello, world? العدد 1,000 والرابط https://x.com/?a=1,2
+>>> normalize_punctuation(u"هل تعرف ChatGPT?")
+هل تعرف ChatGPT?
 ```
 
 - اختزال التشكيل Reduce the Tashkeel, by deleting evident cases.
