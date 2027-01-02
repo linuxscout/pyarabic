@@ -102,6 +102,19 @@ class StripPunctuationTestCase(unittest.TestCase):
                     # digits of other systems, as in tokenize()
                     ("१२.५", "१२ ५")])
 
+    def test_percent_after_number(self):
+        # a percent sign right after a digit is part of the number
+        self.check([("خصم ٥٠٪!", "خصم ٥٠٪"),
+                    ("50% off.", "50% off"),
+                    ("نسبة ٣٫٥٪، ثم", "نسبة ٣٫٥٪ ثم"),
+                    ("۲۵٪", "۲۵٪"),
+                    ("نسبة ٥‰ و٣؉", "نسبة ٥‰ و٣؉"),
+                    # not after a digit
+                    ("نسبة ٥٠ ٪", "نسبة ٥٠"),
+                    ("٪ وحدها", "وحدها"),
+                    ("%50", "50"),
+                    ("a%b", "a b")])
+
     def test_symbols_kept(self):
         for text in ["$5 + 3 = 8 < 9 > 1", "^ ` | ~", "★ ✓ ©", "۞ ۩"]:
             with self.subTest(text=text):

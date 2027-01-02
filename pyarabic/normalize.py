@@ -415,6 +415,9 @@ def strip_emoji(text):
 _NUMBER_SEPARATORS = u".,:/\u066b\u066c"
 _NUMBER_DIGITS = u"".join(arabconst.NUMBERS_WEST + arabconst.NUMBERS_EAST
                           + arabconst.NUMBERS_PERS)
+# The percent signs, kept right after a digit, as in ٥٠٪ and 50%: ٪ % and
+# the per mille and per ten thousand signs ؉ ‰ ؊ ‱.
+_PERCENT_SIGNS = u"\u066a%\u0609\u2030\u060a\u2031"
 # The line breaks of str.splitlines(). They are kept, and a mark at the
 # start or the end of a line is removed with the spaces around it.
 _LINE_BREAKS = u"\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029"
@@ -431,13 +434,17 @@ _PUNCTUATION_RUN_PATTERN = re.compile(r"(?<!%s)%s*%s(?:%s|%s)*" % (
 
 def _is_stripped_mark(text, index):
     """True if the character of text at index is a punctuation mark that
-    strip_punctuation() removes: a separator between two digits is kept."""
+    strip_punctuation() removes. The marks of a number are kept: a
+    separator between two digits and a percent sign after a digit."""
     char = text[index]
     if not arabconst.is_punctuation(char):
         return False
-    if char in _NUMBER_SEPARATORS and 0 < index < len(text) - 1:
-        return not (text[index - 1] in _NUMBER_DIGITS
-                    and text[index + 1] in _NUMBER_DIGITS)
+    digit_before = index > 0 and text[index - 1] in _NUMBER_DIGITS
+    digit_after = index < len(text) - 1 and text[index + 1] in _NUMBER_DIGITS
+    if char in _NUMBER_SEPARATORS:
+        return not (digit_before and digit_after)
+    if char in _PERCENT_SIGNS:
+        return not digit_before
     return True
 
 def _strip_marks(match):
@@ -472,7 +479,8 @@ def strip_punctuation(text):
     tells: a character of a Unicode punctuation category. Symbols such
     as $ + = < > are kept, and so are harakat, tatweel and new lines.
     The separators of a number are kept between two digits, as in
-    ١٢٫٥, ١٬٠٠٠, 3.14, 1,000, 12:30 and ١٢/٥/٢٠٢٦.
+    ١٢٫٥, ١٬٠٠٠, 3.14, 1,000, 12:30 and ١٢/٥/٢٠٢٦, and so is a percent
+    sign after a digit, as in ٥٠٪ and 50%.
     Marks are removed with the spaces around them, and one space is
     left between the words they separated, even where there was none:
     قال:«مرحبا» gives قال مرحبا. At the start or the end of a line,
@@ -489,6 +497,8 @@ def strip_punctuation(text):
         >>> text = u"قال:«ثمن الكتاب ١٢٫٥ دينار»، أليس كذلك؟"
         >>> strip_punctuation(text)
         قال ثمن الكتاب ١٢٫٥ دينار أليس كذلك
+        >>> strip_punctuation(u"خصم ٥٠٪!")
+        خصم ٥٠٪
 
     @param text: arabic text.
     @type text: unicode.
