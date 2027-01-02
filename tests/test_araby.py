@@ -209,6 +209,16 @@ class ArabyTestCase(unittest.TestCase):
         self.assertEqual(ar.sentence_tokenize(u"اجتهد؛ تنجح! أليس كذلك؟ بلى."),
                          [u"اجتهد؛", u"تنجح!", u"أليس كذلك؟", u"بلى."])
 
+    def test_sentence_tokenize_without_clauses(self):
+        """Commas, colons and semicolons stay inside the sentence"""
+        text = (u"افتتحت الجامعة مكتبة جديدة، وحضر الطلاب. قال المدير: المكتبة مفتوحة! "
+                u"هل تفتح يوم الجمعة؟ لا أعرف... اجتهد؛ تنجح.\n\nشكرا")
+        sentences = [u"افتتحت الجامعة مكتبة جديدة، وحضر الطلاب.", u"قال المدير: المكتبة مفتوحة!",
+                     u"هل تفتح يوم الجمعة؟", u"لا أعرف...", u"اجتهد؛ تنجح.", u"شكرا"]
+        self.assertEqual(ar.sentence_tokenize(text, split_clauses=False), sentences)
+        self.assertEqual(ar.sentence_tokenize(u"one, two; three: four. five", split_clauses=False),
+                         [u"one, two; three: four.", u"five"])
+
     def test_sentence_tokenize_trailing_space(self):
         """White space at the end of the text does not add an empty sentence"""
         for end in (u" ", u"\n", u" \n"):
