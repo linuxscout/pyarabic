@@ -593,6 +593,10 @@ _NUMBER_LIKE_WORDS = frozenset(
         nbconst.UNITS_ORDINAL_WORDS.values(), nbconst.UNITS_ORDINAL_WORDS_FEMININ.values(),
         (u"أول", u"أولى"))
 ) - {normalize.normalize_searchtext(u"أحد"), normalize.normalize_searchtext(u"إحدى")}
+# The prefixes taken off a number word: the conjunctions و ف, then the
+# prepositions ب ك ل, then the article ال, written لل after ل
+_NUMBER_LIKE_PREFIXES = tuple(conj + rest for conj in (u"", u"و", u"ف")
+                              for rest in (u"", u"ال", u"ب", u"بال", u"ك", u"كال", u"ل", u"لل"))
 
 
 def is_number_like(token):
@@ -609,6 +613,9 @@ def is_number_like(token):
           vocalized or not, with the Hamza and Teh Marbuta forms that
           normalize_searchtext() unifies, such as ثلاثة, ثلاثه, ثَلَاثَةُ,
           مئة, مائة, أول or ثالثة.
+    The conjunctions و ف, the prepositions ب ك ل and the article ال are
+    taken off a number word when three letters or more are left, as in
+    والعشرين, بخمسة or للعشرين, so لست is not read as ل + ست.
     The token is read alone and out of context, as in spaCy: a number
     phrase such as أحد عشر is read by text2number(), not here. أحد and
     إحدى are number words only before عشر or a ten, and mean someone and
@@ -620,8 +627,14 @@ def is_number_like(token):
         True
         >>> is_number_like(u"ثَلَاثَةُ")
         True
+        >>> is_number_like(u"والعشرين")
+        True
         >>> is_number_like(u"10:30")
         False
+        >>> from pyarabic.araby import tokenize
+        >>> text = u"دفع خمسمئة وعشرين دينارا في ٣ أيام، أي ١٢٫٥ في المئة"
+        >>> [token for token in tokenize(text) if is_number_like(token)]
+        ['خمسمئة', 'وعشرين', '٣', '١٢٫٥', 'المئة']
 
     @param token: a token, as tokenize() gives it
     @type token: unicode
@@ -630,7 +643,12 @@ def is_number_like(token):
     """
     if _NUMBER_LIKE_DIGITS.fullmatch(token):
         return True
-    return normalize.normalize_searchtext(token) in _NUMBER_LIKE_WORDS
+    word = normalize.normalize_searchtext(token)
+    # a prefix is taken off only when three letters or more of the
+    # normalized word are left, so that لست is not read as ل + ست
+    return any(word.startswith(prefix) and word[len(prefix):] in _NUMBER_LIKE_WORDS
+               and (not prefix or len(word) - len(prefix) >= 3)
+               for prefix in _NUMBER_LIKE_PREFIXES)
 
 
 def vocalize_number(wordlist, syn_tags=""):

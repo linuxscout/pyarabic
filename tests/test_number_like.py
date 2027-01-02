@@ -46,6 +46,27 @@ class NumberLikeTestCase(unittest.TestCase):
         for token in (u"أحد", u"احد", u"إحدى", u"أحد عشر", u"كتاب", u"مدرسة", u"الله"):
             self.assertFalse(is_number_like(token), token)
 
+    def test_number_words_with_prefixes(self):
+        """The conjunctions و ف, the prepositions ب ك ل and the article ال are taken off"""
+        for token in (u"وعشرون", u"والعشرين", u"العشرين", u"الأول", u"الأولى", u"المئة", u"بخمسة",
+                      u"لثلاثة", u"للعشرين", u"كالألف", u"فالثالث", u"وبخمسة", u"وَالعِشْرِينَ",
+                      u"والحادية", u"والف", u"الثَّالِثَةُ", u"والحادي", u"العشرون"):
+            self.assertTrue(is_number_like(token), token)
+
+    def test_prefix_needs_three_letters(self):
+        """A prefix is taken off only when three letters or more are left"""
+        self.assertTrue(is_number_like(u"ست"))
+        self.assertTrue(is_number_like(u"واحد"))  # a number word that starts with و
+        # وست (and six) is left out too: a known limit of the rule
+        for token in (u"لست", u"بست", u"وست"):
+            self.assertFalse(is_number_like(token), token)
+
+    def test_tokenize(self):
+        """is_number_like() picks the numbers of tokenize(), in digits and in words"""
+        text = u"دفع خمسمئة وعشرين دينارا في ٣ أيام، أي ١٢٫٥ في المئة"
+        self.assertEqual([token for token in araby.tokenize(text) if is_number_like(token)],
+                         [u"خمسمئة", u"وعشرين", u"٣", u"١٢٫٥", u"المئة"])
+
 
 if __name__ == "__main__":
     unittest.main()
