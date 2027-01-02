@@ -636,6 +636,115 @@ def replace_hashtags(text, repl="_HASHTAG_"):
     """
     return _replace_special_tokens(text, "hashtag", repl)
 
+#--------------------------------------
+# The marks that find_word() ignores, with the harakat, Shadda and tatweel:
+# the Quranic marks of strip_quranic_marks() and the other combining marks.
+_SEARCH_MARKS_PATTERN = re.compile(r"%s|[%s]" % (QURANIC_MARKS, _COMBINING_MARKS))
+# In find_word(), Small Alef matches an Alef or nothing: it stands for an
+# Alef that the standard spelling writes in some words (ٱلْكِتَٰبُ, الكتاب)
+# and not in others (ٱلرَّحْمَٰنِ, الرحمن).
+_SEARCH_LETTERS = {arabconst.ALEF: r"[\u0627\u0670]",
+                   arabconst.SMALL_ALEF: r"[\u0627\u0670]?"}
+# The pause signs of the Quran: the waqf signs, the end of ayah, the rub
+# el hizb and the sajda sign. They follow a word but are not marks of its
+# last letter, so a match ends before them.
+_PAUSE_MARKS = u"\u06d6\u06d7\u06d8\u06d9\u06da\u06db\u06dc\u06dd\u06de\u06e9"
+
+def _search_char(char):
+    """Return a character as find_word() compares it: nothing for a mark,
+    Small Alef as it is, and the others as normalize_searchtext() gives
+    them."""
+    if char == arabconst.SMALL_ALEF:
+        return char
+    if _SEARCH_MARKS_PATTERN.match(char):
+        return ""
+    return normalize_searchtext(char)
+
+def _search_normalize(text):
+    """Return text as find_word() compares it, and the position in text of
+    each of its characters."""
+    chars = {}
+    pieces = []
+    index = []
+    for i, char in enumerate(text):
+        norm = chars.get(char)
+        if norm is None:
+            norm = chars[char] = _search_char(char)
+        pieces.append(norm)
+        index += [i] * len(norm)
+    return "".join(pieces), index
+
+def find_word(text, word, whole_word=True):
+    """Find a word in a text, ignoring harakat, and return where it is in
+    the text: text[start:end] is the word as it is written in the text.
+    The end is exclusive, as in Python slices and re.Match.span().
+    The text and the word are compared as normalize_searchtext() gives
+    them, so these are ignored:
+        - Harakat, Shadda and tatweel: كتاب finds كِتَـابٌ
+        - Hamza forms and Alef Wasla: اسلام finds إسلام, الله finds ٱللَّهِ
+        - Teh Marbuta and Heh, Alef Maksura and Yeh: على finds علي
+        - Lam Alef ligatures: لا finds ﻻ
+    Quranic marks are ignored too, as small Waw, small Yeh and waqf
+    signs, so the Uthmani text of the Quran can be searched. There, a
+    Small Alef matches an Alef or nothing: الكتاب finds ٱلْكِتَٰبُ and
+    الرحمن finds ٱلرَّحْمَٰنِ. A word that the Uthmani text spells with
+    other letters is not found: القرآن does not find ٱلْقُرْءَانُ, nor
+    الصلاة ٱلصَّلَوٰةَ.
+    The word may have harakat too, and may be more than one word: the
+    spaces between the words match any spaces, but not punctuation.
+    Only whole words are found: الله does not find والله, اللهم or
+    الله_. Pass whole_word=False to find the word inside other words too.
+    An empty word, or one with no letters, finds nothing.
+    A match ends after the marks of its last letter, so a letter is never
+    cut from its harakat, but before a pause sign, such as a waqf sign:
+    الله finds اللَّهِ in اللَّهِۖ.
+
+    Example:
+        >>> text = u"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+        >>> find_word(text, u"الله")
+        [(7, 14)]
+        >>> [text[start:end] for start, end in find_word(text, u"الرحمن")]
+        ['ٱلرَّحْمَٰنِ']
+
+    @param text: arabic text.
+    @type text: unicode.
+    @param word: the word to find.
+    @type word: unicode.
+    @param whole_word: find whole words only. Default True.
+    @type whole_word: bool.
+    @return: the (start, end) position of each match, in order.
+    @rtype: list of tuple.
+    """
+    if not text or not word:
+        return []
+    norm_text, index = _search_normalize(text)
+    words = [part.strip(arabconst.SMALL_ALEF) for part in _search_normalize(word)[0].split()]
+    words = [part for part in words if part]
+    if not words:
+        return []
+    # a Small Alef of the text may come after each letter
+    pattern = r"\u0670*\s+".join(r"\u0670?".join(_SEARCH_LETTERS.get(char, re.escape(char))
+                                                  for char in part)
+                                 for part in words) + r"\u0670*"
+    if whole_word:
+        pattern = r"(?<![\w\u0670])%s(?![\w\u0670])" % pattern
+    spans = []
+    for match in re.finditer(pattern, norm_text):
+        start, end = match.span()
+        # the match ends where the next letter starts, after the marks of
+        # its last letter, or after its last letter if both come from one
+        # Lam Alef ligature
+        if end < len(index):
+            last = max(index[end - 1] + 1, index[end])
+        else:
+            last = len(text)
+        for i in range(index[end - 1] + 1, last):
+            if text[i] in _PAUSE_MARKS:
+                last = i
+                break
+        spans.append((index[start], last))
+    return spans
+
 ######################################################################
 #{ Normalize One Function
 ######################################################################

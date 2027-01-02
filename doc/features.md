@@ -14,6 +14,7 @@
 تفريق كلمات النص |tokenize(text)
 تفريق جمل النص |sentence_tokenize(text)
 تفريق النص إلى كلمات مع مواضع الكلمات| ar.tokenize_with_location(text)
+البحث عن كلمة مع تجاهل الحركات وإرجاع مواضعها| find_word(text, word)
 
 * حذف الحركات
 
@@ -403,6 +404,30 @@ URLs, ASCII email addresses, @mentions, #hashtags and numeric expressions are ke
 ```python
 >>> araby.tokenize_with_location("راسلونا info@example.com")
 [{'token': 'راسلونا', 'start': 0, 'end': 7}, {'token': 'info@example.com', 'start': 8, 'end': 24}]
+```
+* البحث عن كلمة مع تجاهل الحركات، وإرجاع مواضعها في النص الأصلي
+
+Find a word in a text while ignoring harakat, and return where each match is in the original text, as `(start, end)` positions: `text[start:end]` is the word as it is written, with its harakat. The text and the word are compared as `normalize_searchtext()` gives them, so harakat, Shadda, tatweel, Hamza forms, Alef Wasla, Teh Marbuta, Alef Maksura and Lam Alef ligatures are ignored. Quranic marks are ignored too, so the Uthmani text of the Quran can be searched. There, a Small Alef matches an Alef or nothing: الكتاب finds ٱلْكِتَٰبُ and الرحمن finds ٱلرَّحْمَٰنِ. A word that the Uthmani text spells with other letters is not found: القرآن does not find ٱلْقُرْءَانُ, nor الصلاة ٱلصَّلَوٰةَ. The word may have harakat too, and may be more than one word.
+
+```python
+>>> from pyarabic.normalize import find_word
+>>> text = u"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+>>> find_word(text, u"الله")
+[(7, 14)]
+>>> [text[start:end] for start, end in find_word(text, u"الرحمن")]
+['ٱلرَّحْمَٰنِ']
+>>> text = u"ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ"
+>>> [text[start:end] for start, end in find_word(text, u"ريب فيه")]
+['رَيْبَ ۛ فِيهِ']
+```
+Only whole words are found: الله does not find والله or اللهم. Pass `whole_word=False` to find the word inside other words too:
+
+```python
+>>> text = u"وَٱللَّهُ سَمِيعٌ عَلِيمٌ"
+>>> find_word(text, u"الله")
+[]
+>>> [text[start:end] for start, end in find_word(text, u"الله", whole_word=False)]
+['ٱللَّهُ']
 ```
 #### وظائف الحروف
 دوال الحروف وهي تعيد صواب إذا انتمى الحرف إلى المجموعة المطلوبة
