@@ -19,6 +19,7 @@ from __future__ import (
 )
 import bisect
 import re
+import unicodedata
 try:
     import araby as arabconst
 
@@ -664,3 +665,85 @@ def normalize_searchtext(text):
     text = normalize_spellerrors(text)
     text = normalize_hamza(text)
     return text
+
+# The Latin punctuation marks that have an Arabic form, and that form
+_ARABIC_PUNCTUATION = {u",": u"\u060C", u";": u"\u061B", u"?": u"\u061F"}
+_LATIN_PUNCTUATION_PATTERN = re.compile(u"[,;?]")
+# The Unicode blocks of the Arabic script: Arabic, Arabic Supplement,
+# Arabic Extended-B, Arabic Extended-A and the presentation forms
+_ARABIC_BLOCK_PATTERN = re.compile(u"[\u0600-\u06FF\u0750-\u077F\u0870-\u08FF"
+                                   u"\uFB50-\uFDFF\uFE70-\uFEFF]")
+
+def _follows_arabic(text, start, end, default):
+    """Tell whether text[start:end] ends with Arabic text: whether its
+    last character, after the spaces, punctuation marks, combining marks
+    (harakat) and format characters (such as the right-to-left mark), is
+    a letter of the Arabic script. A digit or a symbol is not. Return
+    default if there is none: the answer for the text before start."""
+    for i in range(end - 1, start - 1, -1):
+        char = text[i]
+        category = unicodedata.category(char)
+        if char.isspace() or category[0] in "PMZ" or category == "Cf":
+            continue
+        return char.isalpha() and bool(_ARABIC_BLOCK_PATTERN.match(char))
+    return default
+
+def _to_arabic_punctuation(text):
+    """Replace each , ; ? of text that follows Arabic text with ، ؛ ؟"""
+    pieces = []
+    end = 0
+    after_arabic = False
+    for match in _LATIN_PUNCTUATION_PATTERN.finditer(text):
+        start = match.start()
+        # a mark is skipped as punctuation, so the text before the last
+        # mark already has its answer
+        after_arabic = _follows_arabic(text, end, start, after_arabic)
+        mark = match.group()
+        pieces.append(text[end:start])
+        pieces.append(_ARABIC_PUNCTUATION[mark] if after_arabic else mark)
+        end = match.end()
+    pieces.append(text[end:])
+    return "".join(pieces)
+
+def normalize_punctuation(text):
+    """Replace the Latin punctuation marks , ; ? with the Arabic marks
+    ، ؛ ؟ where they follow Arabic text: where the last letter, digit or
+    symbol before them is a letter of the Arabic script.
+    Spaces, other punctuation marks and harakat in between are skipped,
+    so a mark after a closing bracket or quote, as in «نعم», or (حقا)?,
+    is replaced too, and so is each mark of a run, as in ماذا?! A mark
+    with no word of its own, as in مرحبا! ?, follows the last word
+    before it.
+    A mark after a Latin letter, a digit or a symbol is kept, so Latin
+    text (Hello, world), numbers (1,000 and ٣,٥) and HTML entities
+    (&amp;) do not change. This is so for the three marks: ? and ; after
+    a digit are kept too. An Arabic sentence that ends with a Latin word
+    keeps the Latin mark: هل تعرف ChatGPT? does not change. URLs and
+    email addresses, as tokenize() finds them with
+    preserve_special_tokens=True, are kept as they are, and so is a mark
+    right after one.
+    Nothing else changes: the other marks, the digits and the spaces
+    around the marks are kept.
+
+    Example:
+        >>> normalize_punctuation(u"هل قرأت «الأيام», لطه حسين?")
+        هل قرأت «الأيام»، لطه حسين؟
+        >>> normalize_punctuation(u"Hello, world? العدد 1,000")
+        Hello, world? العدد 1,000
+
+    @param text: arabic text.
+    @type text: unicode.
+    @return: return the text with the Arabic marks.
+    @rtype: unicode.
+    """
+    if not text or not _LATIN_PUNCTUATION_PATTERN.search(text):
+        return text
+    pieces = []
+    end = 0
+    for match in arabconst.SPECIAL_TOKEN_PATTERN.finditer(text):
+        if _special_token_kind(match) in ("url", "email"):
+            pieces.append(_to_arabic_punctuation(text[end:match.start()]))
+            pieces.append(match.group())
+            end = match.end()
+    pieces.append(_to_arabic_punctuation(text[end:]))
+    return "".join(pieces)
