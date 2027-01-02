@@ -16,11 +16,7 @@ from __future__ import (
     unicode_literals,
     division,
     )
-import sys
-if sys.version_info < (3, 0):
-    import repr as reprlib
-else:
-    import reprlib
+import reprlib
 class ArabicRepr(reprlib.Repr):
     """ A redifinition of repr fucntion,
     you can use it like this
@@ -46,12 +42,7 @@ class ArabicRepr(reprlib.Repr):
         "Modify unicode display "
         return u"u'%s'" % obj
 
-if sys.version_info < (3, 0):
-    def arepr(data):
-        """ display a dict with arabic text properly """
-        return repr(data).replace('},','},\n').decode('unicode-escape').encode('utf8')
-else:
-    def arepr(data):
-        """ display a dict with arabic text properly """
-        return repr(data).replace('},','},\n')#.decode('unicode-escape').encode('utf8')
+def arepr(data):
+    """ display a dict with arabic text properly """
+    return repr(data).replace('},','},\n')
 
