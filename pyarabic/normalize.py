@@ -669,6 +669,8 @@ def normalize_searchtext(text):
 # The Latin punctuation marks that have an Arabic form, and that form
 _ARABIC_PUNCTUATION = {u",": u"\u060C", u";": u"\u061B", u"?": u"\u061F"}
 _LATIN_PUNCTUATION_PATTERN = re.compile(u"[,;?]")
+# The Arabic marks and their Latin form, for str.translate()
+_TO_LATIN_PUNCTUATION = {ord(arabic): latin for latin, arabic in _ARABIC_PUNCTUATION.items()}
 # The Unicode blocks of the Arabic script: Arabic, Arabic Supplement,
 # Arabic Extended-B, Arabic Extended-A and the presentation forms
 _ARABIC_BLOCK_PATTERN = re.compile(u"[\u0600-\u06FF\u0750-\u077F\u0870-\u08FF"
@@ -705,7 +707,7 @@ def _to_arabic_punctuation(text):
     pieces.append(text[end:])
     return "".join(pieces)
 
-def normalize_punctuation(text):
+def normalize_punctuation(text, to="arabic"):
     """Replace the Latin punctuation marks , ; ? with the Arabic marks
     ، ؛ ؟ where they follow Arabic text: where the last letter, digit or
     symbol before them is a letter of the Arabic script.
@@ -724,18 +726,31 @@ def normalize_punctuation(text):
     right after one.
     Nothing else changes: the other marks, the digits and the spaces
     around the marks are kept.
+    With to="latin", the Arabic marks ، ؛ ؟ are replaced with , ; ?
+    instead, wherever they are, for tools made for Latin punctuation.
+    Unlike the default direction, the text around the marks is not
+    looked at: نعم؛ بالتأكيد. gives نعم; بالتأكيد.
 
     Example:
         >>> normalize_punctuation(u"هل قرأت «الأيام», لطه حسين?")
         هل قرأت «الأيام»، لطه حسين؟
         >>> normalize_punctuation(u"Hello, world? العدد 1,000")
         Hello, world? العدد 1,000
+        >>> normalize_punctuation(u"هل قرأت «الأيام»، لطه حسين؟", to="latin")
+        هل قرأت «الأيام», لطه حسين?
 
     @param text: arabic text.
     @type text: unicode.
-    @return: return the text with the Arabic marks.
+    @param to: the marks to use, "arabic" (default) or "latin".
+    @type to: unicode.
+    @return: return the text with the marks replaced.
     @rtype: unicode.
+    @raise ValueError: if to is not "arabic" or "latin".
     """
+    if to == "latin":
+        return text.translate(_TO_LATIN_PUNCTUATION) if text else text
+    if to != "arabic":
+        raise ValueError('to must be "arabic" or "latin", not %r' % (to,))
     if not text or not _LATIN_PUNCTUATION_PATTERN.search(text):
         return text
     pieces = []

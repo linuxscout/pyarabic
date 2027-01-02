@@ -158,5 +158,40 @@ class NormalizePunctuationTestCase(unittest.TestCase):
                 self.assertTrue(is_fast(normalize_punctuation, text))
 
 
+class NormalizePunctuationToLatinTestCase(unittest.TestCase):
+
+    def test_to_latin(self):
+        for text, expected in [("هل قرأت «الأيام»، لطه حسين؟", "هل قرأت «الأيام», لطه حسين?"),
+                               ("نعم، لا؛ ربما؟", "نعم, لا; ربما?"),
+                               # wherever they are
+                               ("Hello، world؟", "Hello, world?"),
+                               ("١،٢", "١,٢"),
+                               # the other marks and the number separators are kept
+                               ("نعم. لا! ١٢٫٥ و١٬٠٠٠ و٥٠٪", "نعم. لا! ١٢٫٥ و١٬٠٠٠ و٥٠٪"),
+                               ("Hello, world?", "Hello, world?"),
+                               # in Arabic text too: the text around them is not looked at
+                               ("نعم؛ بالتأكيد.", "نعم; بالتأكيد.")]:
+            with self.subTest(text=text):
+                self.assertEqual(normalize_punctuation(text, to="latin"), expected)
+
+    def test_round_trip(self):
+        text = "هل قرأت «الأيام», لطه حسين? نعم; ماذا?!"
+        self.assertEqual(normalize_punctuation(normalize_punctuation(text), to="latin"), text)
+
+    def test_default_is_arabic(self):
+        text = "ماذا, قلت?"
+        self.assertEqual(normalize_punctuation(text, to="arabic"), normalize_punctuation(text))
+
+    def test_empty_text(self):
+        self.assertEqual(normalize_punctuation("", to="latin"), "")
+        self.assertIsNone(normalize_punctuation(None, to="latin"))
+
+    def test_unknown_direction(self):
+        for to in ["english", "Latin", "", None]:
+            with self.subTest(to=to):
+                with self.assertRaises(ValueError):
+                    normalize_punctuation("ماذا?", to=to)
+
+
 if __name__ == "__main__":
     unittest.main()

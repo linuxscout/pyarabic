@@ -141,7 +141,10 @@ do not change. An Arabic sentence that ends with a Latin word keeps the
 Latin mark: هل تعرف ChatGPT? does not change. URLs and email addresses,
 as `tokenize()` finds them with `preserve_special_tokens=True`, are kept
 as they are, and so is a mark right after one. Nothing else changes: the
-other marks, the digits and the spaces around the marks are kept.
+other marks, the digits and the spaces around the marks are kept. Pass
+`to="latin"` to replace the Arabic marks ، ؛ ؟ with `,` `;` `?` instead,
+wherever they are: unlike the default direction, the text around them is
+not looked at. This is for tools made for Latin punctuation.
 
 ``` python
 >>> from pyarabic.normalize import normalize_punctuation
@@ -151,6 +154,8 @@ other marks, the digits and the spaces around the marks are kept.
 Hello, world? العدد 1,000 والرابط https://x.com/?a=1,2
 >>> normalize_punctuation(u"هل تعرف ChatGPT?")
 هل تعرف ChatGPT?
+>>> normalize_punctuation(u"هل قرأت «الأيام»، لطه حسين؟", to="latin")
+هل قرأت «الأيام», لطه حسين?
 ```
 
 - اختزال التشكيل Reduce the Tashkeel, by deleting evident cases.
