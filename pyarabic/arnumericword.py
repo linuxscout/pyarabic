@@ -1,8 +1,5 @@
 from abc import ABC, abstractmethod
-try:
-    from typing import override
-except ImportError:
-    from typing_extensions import override
+
 
 from pyarabic.number_const import NumberTag
 from .araby import is_vocalized
@@ -461,7 +458,7 @@ class ModifiedArNumbers(ArNumbers):
                        type=type,
                        with_counted_noun = with_counted_noun
                     )
-    @override
+    #@override
     def _int2str(self, number_str):
         """
         Spell integer number in Arabic idiom
@@ -577,7 +574,7 @@ class ModifiedArNumbers(ArNumbers):
             string = string.replace(WAW_JOINER+araby.FATHA+" ", WAW_JOINER+araby.FATHA)
         return string
 
-    @override
+    # @override
     def _written_block_features(self, number, gender=GENDER_ML, inflection=CASE_RF3, complement=False):
         """
         Spell sub block number of three digits max in Arabic idiom
