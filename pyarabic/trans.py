@@ -297,10 +297,16 @@ def convert(text, code_from, code_to):
             return tim2utf8(text)
         elif code2 == 'sampa':
             return tim2sampa(text)
-        else: 
+        else:
             return text
-    
-    
+
+    # No conversion is defined from this source code (including
+    # identity conversions such as sampa -> sampa): return the text
+    # unchanged, as above for unknown target codes, instead of
+    # implicitly returning None.
+    return text
+
+
 def segment_language(text):
     """
     Detect language

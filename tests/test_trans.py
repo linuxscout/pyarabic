@@ -19,6 +19,17 @@ class ArabyTestCase(unittest.TestCase):
         self.assertEqual(trans.convert(u"", "tim", "sampa"), u"")
         self.assertEqual(trans.convert(u"", "utf8", "sampa"), u"")
 
+    def test_convert_identity_and_unknown_source(self):
+        # Identity conversions return the text unchanged
+        self.assertEqual(trans.convert(u"abc", "utf", "utf"), u"abc")
+        self.assertEqual(trans.convert(u"abc", "tim", "tim"), u"abc")
+        self.assertEqual(trans.convert(u"abc", "sampa", "sampa"), u"abc")
+        self.assertEqual(trans.convert(u"abc", "latin", "latin"), u"abc")
+        # No conversion is defined from these sources: the text is
+        # returned unchanged (as for unknown target codes), not None
+        self.assertEqual(trans.convert(u"abc", "sampa", "utf"), u"abc")
+        self.assertEqual(trans.convert(u"abc", "unknown", "utf"), u"abc")
+
     def test_shadda_at_word_boundaries(self):
         self.assertEqual(trans.convertShadda(u"~~b"), u"b")
         self.assertEqual(trans.convertShadda(u"~b"), u"b")
