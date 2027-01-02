@@ -58,13 +58,6 @@ class NumberTestCase(unittest.TestCase):
         converter = arw.ModifiedArNumbers()
         converter.enable_vocalization()
         test_small_case = TEST_CASE_SMALL
-        numbers = [0,1,2,3,10,11,12,16,20,21,22,25,95,100,101,102,103,110,111,112,118,
-                   100000,300000,
-                   102000, 202000, 1985,
-                   13000]
-        # for n in numbers:
-        #     nword = converter.int2str(str(n))
-        #     print(f"({n}, '{nword}')")
         for n, expected in test_small_case:
             nword = converter.int2str(str(n))
             self.assertEqual(nword, expected,
