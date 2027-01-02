@@ -177,6 +177,10 @@ a2t_table = {v: k for k, v in t2a_table.items()}
 a2t_table[ar.ALEF] = 'A'
 a2t_table[ar.ALEF_WASLA] = '{'
 
+# Full-width digits (U+FF10-FF19), as in Chinese and Japanese text. They
+# are converted by normalize_digits(), and never produced.
+NUMBERS_FULLWIDTH = tuple(u"\uff10\uff11\uff12\uff13\uff14\uff15\uff16\uff17\uff18\uff19")
+
 T2D_TRANS= str.maketrans(ar.NOT_DEF_HARAKA + ar.TASHKEEL_STRING, "012345678")
 T2A_TRANS= str.maketrans(ar.NOT_DEF_HARAKA + ar.TASHKEEL_STRING, "0AUIauio3")
 D2T_TRANS= str.maketrans("012345678"  , ar.NOT_DEF_HARAKA + ar.TASHKEEL_STRING)
@@ -188,6 +192,9 @@ W2E_TRANS = str.maketrans("".join(ar.NUMBERS_WEST), "".join(ar.NUMBERS_EAST))
 W2P_TRANS = str.maketrans("".join(ar.NUMBERS_WEST), "".join(ar.NUMBERS_PERS))
 P2E_TRANS = str.maketrans("".join(ar.NUMBERS_PERS), "".join(ar.NUMBERS_EAST))
 P2W_TRANS = str.maketrans("".join(ar.NUMBERS_PERS), "".join(ar.NUMBERS_WEST))
+F2W_TRANS = str.maketrans("".join(NUMBERS_FULLWIDTH), "".join(ar.NUMBERS_WEST))
+F2E_TRANS = str.maketrans("".join(NUMBERS_FULLWIDTH), "".join(ar.NUMBERS_EAST))
+F2P_TRANS = str.maketrans("".join(NUMBERS_FULLWIDTH), "".join(ar.NUMBERS_PERS))
 
 def translate(word, table):
     """ translate a word accoring to table"""
@@ -336,11 +343,19 @@ def normalize_digits(text, source='all', out='west'):
     west:    Western Arabic numerals                (0123456789)
     east:    Eastern Arabic (Hindu-Arabic) numerals (٠١٢٣٤٥٦٧٨٩)
     persian: Persian/Urdu numerals                  (۰۱۲۳۴۵۶۷۸۹) 
+    fullwidth: Full-width numerals                  (０１２３４５６７８９)
+             as in Chinese and Japanese text. They are an input source
+             only: they can be converted to west, east or persian
+             digits, but cannot be chosen as `out`.
     
     if `source = all`, then all digits contained in the text 
-    will be normalized into `out` writing system.
+    will be normalized into `out` writing system: the digits of all
+    the sources above, full-width digits too, so that a number such
+    as １２.５ is read as one number by tokenize() and the other
+    functions.
     Otherwise digits written in `source` will be normalized
     without affecting the rest of the digits. 
+    Only digits change: the full-width full stop of １２．５ is kept.
 
     Example:
         >>> text = u'۰۱۲۳۴۵۶۷۸۹ ٠١٢٣٤٥٦٧٨٩ 123456789'
@@ -348,6 +363,8 @@ def normalize_digits(text, source='all', out='west'):
         '0123456789 0123456789 0123456789' 
         >>> normalize_digits(text, source='persian', out='west')
         >>> '0123456789 ٠١٢٣٤٥٦٧٨٩ 0123456789' 
+        >>> normalize_digits(u'السعر １２.５ دينار', source='all', out='west')
+        'السعر 12.5 دينار'
 
     @param text: unnormalized text.
     @type text: unicode.
@@ -361,14 +378,15 @@ def normalize_digits(text, source='all', out='west'):
     """
     source = source.lower()
     out = out.lower()
-    assert source in ['all', 'west', 'east', 'persian'], 'Invalid option for `source`: %s' % source
+    assert source in ['all', 'west', 'east', 'persian', 'fullwidth'], 'Invalid option for `source`: %s' % source
     assert out in ['west', 'east', 'persian'], 'Invalid option for `out`: %s' % out
     if source == out:
         return text
     source_to_out_tbl = {
         'west': {'east': W2E_TRANS, 'persian': W2P_TRANS},
         'east': {'west': E2W_TRANS, 'persian': E2P_TRANS},
-        'persian': {'west': P2W_TRANS, 'east': P2E_TRANS}
+        'persian': {'west': P2W_TRANS, 'east': P2E_TRANS},
+        'fullwidth': {'west': F2W_TRANS, 'east': F2E_TRANS, 'persian': F2P_TRANS}
     }
     if source == 'all':
         del source_to_out_tbl[out]

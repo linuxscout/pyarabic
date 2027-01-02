@@ -9,6 +9,7 @@ from __future__ import (
 import unittest
 import sys
 sys.path.append('../pyarabic')
+import pyarabic.araby as araby
 import pyarabic.trans as trans
 
 class ArabyTestCase(unittest.TestCase):
@@ -60,6 +61,46 @@ class ArabyTestCase(unittest.TestCase):
         self.assertEqual(trans.normalize_digits(nd_text, source='persian', out='east'), '٠١٢٣٤٥٦٧٨٩ ٠١٢٣٤٥٦٧٨٩ 123456789 نص') 
         self.assertEqual(trans.normalize_digits(nd_text, source='persian', out='west'), '0123456789 ٠١٢٣٤٥٦٧٨٩ 123456789 نص') 
         self.assertEqual(trans.normalize_digits(nd_text, source='persian', out='persian'), '۰۱۲۳۴۵۶۷۸۹ ٠١٢٣٤٥٦٧٨٩ 123456789 نص') 
+
+    def test_normalize_digits_fullwidth(self):
+        """Full-width digits are converted with source='all' or source='fullwidth'"""
+        text = u'\uff11\uff12.\uff15 ١٢ 12 ۱۲'
+        self.assertEqual(trans.normalize_digits(text, source='all', out='west'), u'12.5 12 12 12')
+        self.assertEqual(trans.normalize_digits(text, source='all', out='east'), u'١٢.٥ ١٢ ١٢ ١٢')
+        self.assertEqual(trans.normalize_digits(text, source='all', out='persian'), u'۱۲.۵ ۱۲ ۱۲ ۱۲')
+        self.assertEqual(trans.normalize_digits(text, source='fullwidth', out='east'), u'١٢.٥ ١٢ 12 ۱۲')
+        self.assertEqual(trans.normalize_digits(text, source='east', out='west'), u'\uff11\uff12.\uff15 12 12 ۱۲')
+        self.assertEqual(trans.normalize_digits(u'\uff10\uff11\uff12\uff13\uff14\uff15\uff16\uff17\uff18\uff19'),
+                         u'0123456789')
+
+    def test_normalize_digits_mixed_systems(self):
+        """With source='all', the digits of every system end in the same one"""
+        text = u'\uff11\u0662\u0663\u06f4 \uff11\u06f2 \uff11\u0662'   # full-width, Arabic-Indic, Persian
+        self.assertEqual(trans.normalize_digits(text, source='all', out='west'), u'1234 12 12')
+        self.assertEqual(trans.normalize_digits(text, source='all', out='east'),
+                         u'\u0661\u0662\u0663\u0664 \u0661\u0662 \u0661\u0662')
+        self.assertEqual(trans.normalize_digits(text, source='all', out='persian'),
+                         u'\u06f1\u06f2\u06f3\u06f4 \u06f1\u06f2 \u06f1\u06f2')
+
+    def test_normalize_digits_fullwidth_alone(self):
+        """source='fullwidth' keeps the other digits, and only digits change"""
+        self.assertEqual(trans.normalize_digits(u'\uff11 \u0661 \u06f1 1', source='fullwidth', out='west'),
+                         u'1 \u0661 \u06f1 1')
+        self.assertEqual(trans.normalize_digits(u'السعر \uff11\uff12.\uff15 دينار'), u'السعر 12.5 دينار')
+        # full-width punctuation and letters are kept: U+FF0E FULLWIDTH FULL STOP
+        self.assertEqual(trans.normalize_digits(u'\uff11\uff12\uff0e\uff15'), u'12\uff0e5')
+        self.assertEqual(trans.normalize_digits(u'\uff21\uff22\uff11'), u'\uff21\uff221')
+
+    def test_normalize_digits_fullwidth_not_an_output(self):
+        """Full-width digits are a source only"""
+        with self.assertRaises(AssertionError):
+            trans.normalize_digits(u'12', source='all', out='fullwidth')
+
+    def test_normalize_digits_fullwidth_tokenize(self):
+        """A number in full-width digits is one token once its digits are normalized"""
+        text = u'السعر \uff11\uff12.\uff15 دينار'
+        self.assertEqual(araby.tokenize(trans.normalize_digits(text)), [u'السعر', u'12.5', u'دينار'])
+
     def test_alef_wasla(self):
         """Alef Wasla has a Buckwalter letter, and is silent in SAMPA"""
         text = u"ٱلْكِتَٰبُ"
