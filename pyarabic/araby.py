@@ -1404,20 +1404,20 @@ def vocalized_similarity(word1, word2):
         if last1 == last2:
             last1 = stack1.pop()
             last2 = stack2.pop()
+        # A shadda may come before or after its vowel. Skip it first so
+        # that two different vowels are not treated as missing on both sides.
+        elif last1 == SHADDA:
+            last1 = stack1.pop()
+        elif last2 == SHADDA:
+            last2 = stack2.pop()
         elif last1 in vowels and last2 not in vowels:
             last1 = stack1.pop()
         elif last1 not in vowels and last2 in vowels:
             last2 = stack2.pop()
         else:
-            # break
-            if last1 == SHADDA:
-                last1 = stack1.pop()
-            elif last2 == SHADDA:
-                last2 = stack2.pop()
-            else:
-                last1 = stack1.pop()
-                last2 = stack2.pop()
-                err_count += 1
+            last1 = stack1.pop()
+            last2 = stack2.pop()
+            err_count += 1
     # the letters left in the longer word set a minimum of differences
     extra = 0
     for last, rest in ((last1, stack1), (last2, stack2)):
