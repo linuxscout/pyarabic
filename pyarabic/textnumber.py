@@ -1,3 +1,5 @@
+import re
+
 from . import araby
 from . import number_const as nbconst
 from . import named_const as nmconst
@@ -569,6 +571,38 @@ def text2number(text):
     """
     tn = TextNumber()
     return tn.text2number(text)
+
+
+# A number in digits, as is_number_like() reads it: Arabic-Indic, Persian or
+# Latin digits, the digits of tokenize() and normalize_digits(), with a sign,
+# the separators . , ٫ ٬ between digits and one fraction bar, as in -3,
+# 1,000.5, ١٢٫٥ and ١/٢. The separators are not checked for a number format:
+# 1.2,3 is read as a number too.
+_DIGIT = u"[%s]" % u"".join(araby.NUMBERS_WEST + araby.NUMBERS_EAST + araby.NUMBERS_PERS)
+_NUMBER_LIKE_DIGITS = re.compile(u"[+\\-\u2212±~]?%s+(?:[.,\u066b\u066c]%s+)*(?:/%s+)?"
+                                 % (_DIGIT, _DIGIT, _DIGIT))
+
+
+def is_number_like(token):
+    """Checks if a token looks like a number, as Token.like_num does in
+    spaCy. The token is a number in digits: Arabic-Indic, Persian or
+    Latin digits, as in tokenize(), with a sign, the separators . , ٫ ٬
+    between digits and one fraction bar, such as 5, ٥ and ۵, -3, 1,000.5,
+    ١٢٫٥ or ١/٢. The separators are not checked for a number format. A time such as 10:30, a date such as 2026/12/31 and a
+    percentage such as ٥٠٪ are not numbers.
+
+    Example:
+        >>> is_number_like(u"١٢٫٥")
+        True
+        >>> is_number_like(u"10:30")
+        False
+
+    @param token: a token, as tokenize() gives it
+    @type token: unicode
+    @return: True if the token looks like a number
+    @rtype: Boolean
+    """
+    return bool(_NUMBER_LIKE_DIGITS.fullmatch(token))
 
 
 def vocalize_number(wordlist, syn_tags=""):
