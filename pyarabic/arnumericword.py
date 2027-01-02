@@ -524,6 +524,8 @@ class ModifiedArNumbers(ArNumbers):
                             if text:
                                 d_vocalized = dword.with_waw()
                         else:
+                            if th_vocalized:
+                                dword.attached =  True
                             d_vocalized = dword.inflect()
                             if text:
                                 d_vocalized = dword.with_waw()
@@ -726,7 +728,7 @@ class ModifiedArNumbers(ArNumbers):
                 unit_dword.hide()
             ten_complement = None
         else:
-            if hundred_dword:
+            if hundred_complement:
                 hundred_dword.attached = complement
 
         #     unit_complement = None

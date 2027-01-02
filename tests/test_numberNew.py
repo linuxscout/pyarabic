@@ -44,7 +44,7 @@ class NumberTestCase(unittest.TestCase):
         samples_groups = TestData_mansoub_GROUPS
         self.check_set(samples_groups)
 
-    @unittest.skip("Skip test")
+    # @unittest.skip("Skip test")
     def test_gender_unvocalized_majrour(self):
         self.feminine.set_format(3)
         self.masculine.set_format(3)
